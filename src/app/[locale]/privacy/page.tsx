@@ -31,7 +31,7 @@ const PrivacyPage = async (props: PropsInterface) => {
 
       <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
-          <p className="mb-12 text-sm text-ink-500">{t("updated")}</p>
+          <p className="mb-12 text-base text-ink-500">{t("updated")}</p>
 
           <div className="flex flex-col gap-12">
             {sections.map((section, idx) => (
@@ -39,7 +39,7 @@ const PrivacyPage = async (props: PropsInterface) => {
                 <h2 className="text-xl sm:text-2xl font-extrabold text-navy-900 mb-4">
                   {idx + 1}. {section.title}
                 </h2>
-                <div className="space-y-4 text-ink-600 text-base leading-relaxed">
+                <div className="space-y-4 text-ink-600 text-lg leading-relaxed">
                   {section.paragraphs.map((paragraph, pIdx) => (
                     <p key={pIdx}>{paragraph}</p>
                   ))}

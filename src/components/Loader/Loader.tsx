@@ -9,7 +9,7 @@ export default function Loading() {
                 </div>
 
                 {/* Loading Text */}
-                <p className="text-ink-600 text-sm font-medium">Loading...</p>
+                <p className="text-ink-600 text-base font-medium">Loading...</p>
             </div>
         </div>
     );

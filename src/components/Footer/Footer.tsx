@@ -55,14 +55,14 @@ const Footer = () => {
         <div className='flex flex-col gap-5 items-center md:items-start text-center md:text-left'>
           <div className='flex items-center gap-3'>
             <Image alt='Damouli law office logo' placeholder='blur' className='h-12 w-12 rounded-full object-cover ring-1 ring-brass-500/40' src={logo} />
-            <span className='font-display text-base font-semibold leading-snug max-w-[16rem]'>{t('brand')}</span>
+            <span className='font-display text-lg font-semibold leading-snug max-w-[16rem]'>{t('brand')}</span>
           </div>
-          <p className='text-sm text-white/60 leading-relaxed max-w-xs'>{t('text')}</p>
+          <p className='text-base text-white/60 leading-relaxed max-w-xs'>{t('text')}</p>
         </div>
 
         {/* Contact — one distinct line per item */}
         <div className='flex flex-col items-center md:items-start'>
-          <h3 className='text-xs font-semibold uppercase tracking-eyebrow text-brass-300 mb-2'>{t('contact')}</h3>
+          <h3 className='text-sm font-semibold uppercase tracking-eyebrow text-brass-300 mb-2'>{t('contact')}</h3>
           <ul className='w-full max-w-xs divide-y divide-white/10'>
             {contactLines.map(line => (
               <li key={line.key} className='flex items-center gap-4 py-4'>
@@ -70,8 +70,8 @@ const Footer = () => {
                   {line.icon}
                 </span>
                 <span className='flex flex-col gap-0.5 text-left'>
-                  <span className='text-[11px] font-medium uppercase tracking-wider text-white/40'>{line.label}</span>
-                  <span className='text-sm text-white/75'>{line.value}</span>
+                  <span className='text-[13px] font-medium uppercase tracking-wider text-white/40'>{line.label}</span>
+                  <span className='text-base text-white/75'>{line.value}</span>
                 </span>
               </li>
             ))}
@@ -89,7 +89,7 @@ const Footer = () => {
 
       {/* Bottom bar */}
       <div className='border-t border-white/10'>
-        <p className='max-w-7xl mx-auto px-6 lg:px-8 py-5 text-center text-xs text-white/40'>
+        <p className='max-w-7xl mx-auto px-6 lg:px-8 py-5 text-center text-sm text-white/40'>
           © {new Date().getFullYear()} {t('brand')}
           <span className='mx-2' aria-hidden='true'>·</span>
           <Link href={`/${locale}/${ANNULMENT_PATH}`} className='underline underline-offset-2 hover:text-white transition-colors duration-200'>{t('annulment')}</Link>

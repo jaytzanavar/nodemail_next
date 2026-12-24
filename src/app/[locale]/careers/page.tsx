@@ -47,7 +47,7 @@ const CareersPage = async (props: PropsInterface) => {
             <h2 className="font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-900 mb-4">
               {car("openings.title")}
             </h2>
-            <p className="text-ink-600 text-base leading-relaxed max-w-xl mx-auto">
+            <p className="text-ink-600 text-lg leading-relaxed max-w-xl mx-auto">
               {car("openings.subtitle")}
             </p>
           </div>
@@ -65,16 +65,16 @@ const CareersPage = async (props: PropsInterface) => {
                         {position.title}
                       </h3>
                       <div className="mt-2 flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1 text-xs font-semibold text-navy-700">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1 text-sm font-semibold text-navy-700">
                           <Icon name="briefcase" className="h-3.5 w-3.5" />
                           {position.type}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-paper-2 px-3 py-1 text-xs font-semibold text-ink-600">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-paper-2 px-3 py-1 text-sm font-semibold text-ink-600">
                           <Icon name="pin" className="h-3.5 w-3.5" />
                           {position.location}
                         </span>
                       </div>
-                      <p className="mt-4 text-ink-600 text-sm leading-relaxed max-w-2xl">
+                      <p className="mt-4 text-ink-600 text-base leading-relaxed max-w-2xl">
                         {position.summary}
                       </p>
                     </div>
@@ -83,7 +83,7 @@ const CareersPage = async (props: PropsInterface) => {
                       href={`mailto:${FIRM_EMAIL}?subject=${encodeURIComponent(
                         car("apply_subject") + " — " + position.title,
                       )}`}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brass-500 px-5 py-3 text-sm font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brass-500 px-5 py-3 text-base font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 whitespace-nowrap"
                     >
                       {car("apply_btn")}
                       <Icon name="arrow-right" className="h-4 w-4" />
@@ -93,7 +93,7 @@ const CareersPage = async (props: PropsInterface) => {
               ))}
             </ul>
           ) : (
-            <p className="text-center text-ink-500 text-base">
+            <p className="text-center text-ink-500 text-lg">
               {car("openings.empty")}
             </p>
           )}
@@ -107,7 +107,7 @@ const CareersPage = async (props: PropsInterface) => {
             <h2 className="font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-900">
               {car("perks.title")}
             </h2>
-            <p className="mt-4 text-ink-600 text-base leading-relaxed max-w-2xl mx-auto">
+            <p className="mt-4 text-ink-600 text-lg leading-relaxed max-w-2xl mx-auto">
               {car("perks.subtitle")}
             </p>
           </div>
@@ -122,10 +122,10 @@ const CareersPage = async (props: PropsInterface) => {
                   />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-navy-900 mb-2">
+                  <h3 className="text-xl font-bold text-navy-900 mb-2">
                     {perk.title}
                   </h3>
-                  <p className="text-ink-600 text-sm leading-relaxed">
+                  <p className="text-ink-600 text-base leading-relaxed">
                     {perk.text}
                   </p>
                 </div>
@@ -141,14 +141,14 @@ const CareersPage = async (props: PropsInterface) => {
           <h2 className="font-display text-[28px] sm:text-[34px] font-extrabold leading-[1.15] tracking-tight text-[#FBF7EF] mb-4">
             {car("cta.title")}
           </h2>
-          <p className="text-white/85 text-sm sm:text-base mb-8 leading-relaxed">
+          <p className="text-white/85 text-base sm:text-lg mb-8 leading-relaxed">
             {car("cta.text")}
           </p>
           <a
             href={`mailto:${FIRM_EMAIL}?subject=${encodeURIComponent(
               car("cta.subject"),
             )}`}
-            className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-brass-500 px-6 py-3.5 text-base font-semibold text-navy-950 transition-colors duration-200 hover:bg-brass-400"
+            className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-brass-500 px-6 py-3.5 text-lg font-semibold text-navy-950 transition-colors duration-200 hover:bg-brass-400"
           >
             <Icon name="mail" className="h-5 w-5" />
             {car("cta.btn")}

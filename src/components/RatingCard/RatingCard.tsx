@@ -18,8 +18,8 @@ const RatingCard = ({ rev, gvu, ur }: { gvu: string, ur: string, rev: Review }) 
                         width={52} height={52} className="!h-[52px] !w-[52px] aspect-square flex-shrink-0 rounded-full object-cover ring-2 ring-brass-200 ring-offset-2 ring-offset-white" />
 
                     <div className="min-w-0">
-                        <div className="truncate text-base font-bold text-navy-900">{author_name}</div>
-                        <a className="mt-0.5 inline-block truncate text-[10px] font-medium uppercase tracking-wider text-ink-400 transition hover:text-brass-600"
+                        <div className="truncate text-lg font-bold text-navy-900">{author_name}</div>
+                        <a className="mt-0.5 inline-block truncate text-[13px] font-medium uppercase tracking-wider text-ink-400 transition hover:text-brass-600"
                             href={author_url} target="_blank" rel="noopener noreferrer">
                             {gvu}
                         </a>
@@ -31,7 +31,7 @@ const RatingCard = ({ rev, gvu, ur }: { gvu: string, ur: string, rev: Review }) 
                         <FontAwesomeIcon
                             key={index}
                             icon={solidStar}
-                            className={`text-sm ${index < rating ? 'text-brass-500' : 'text-stone-300'}`} />
+                            className={`text-base ${index < rating ? 'text-brass-500' : 'text-stone-300'}`} />
                     ))}
                 </div>
             </div>
@@ -39,7 +39,7 @@ const RatingCard = ({ rev, gvu, ur }: { gvu: string, ur: string, rev: Review }) 
             {/* Review */}
             <FontAwesomeIcon icon={faQuoteLeft} aria-hidden="true" className="mt-7 text-2xl text-brass-300" />
 
-            <p className="mt-3 line-clamp-6 break-words font-display text-lg italic leading-relaxed text-ink-900 sm:text-xl">
+            <p className="mt-3 line-clamp-6 break-words font-display text-xl italic leading-relaxed text-ink-900 sm:text-xl">
                 &ldquo;{text}&rdquo;
             </p>
         </div>

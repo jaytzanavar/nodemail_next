@@ -6,6 +6,11 @@
   "UtilityBar": {
     "address": "3 Karystou & Iteas, Station de métro Panormou, Athènes, 11523"
   },
+  "FloatingContact": {
+    "label": "Coordonnées",
+    "title": "Contactez-nous directement",
+    "message": "Envoyez-nous un message"
+  },
   "Header": {
     "cta": "Contact",
     "responsibilities": {

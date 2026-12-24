@@ -33,7 +33,7 @@ const Strategy = ({ title, subtitle, pillars, ctaTitle, ctaText }: StrategyProps
                     <h2 className='font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-900'>
                         {title}
                     </h2>
-                    <p className='mt-5 text-[17px] leading-relaxed text-ink-700'>
+                    <p className='mt-5 text-[19px] leading-relaxed text-ink-700'>
                         {subtitle}
                     </p>
                 </div>
@@ -58,10 +58,10 @@ const Strategy = ({ title, subtitle, pillars, ctaTitle, ctaText }: StrategyProps
                             }}
                             className='rounded-2xl bg-white p-7'
                         >
-                            <h3 className='font-display text-[22px] font-bold text-ink-900'>
+                            <h3 className='font-display text-[24px] font-bold text-ink-900'>
                                 {pillar.title}
                             </h3>
-                            <p className='mt-2.5 text-base leading-relaxed text-ink-700'>
+                            <p className='mt-2.5 text-lg leading-relaxed text-ink-700'>
                                 {pillar.description}
                             </p>
                         </motion.li>
@@ -75,7 +75,7 @@ const Strategy = ({ title, subtitle, pillars, ctaTitle, ctaText }: StrategyProps
                     <h3 className='font-display text-[28px] sm:text-[34px] font-extrabold leading-[1.15] tracking-tight text-navy-900'>
                         {ctaTitle}
                     </h3>
-                    <p className='max-w-xl text-[17px] leading-relaxed text-ink-700'>
+                    <p className='max-w-xl text-[19px] leading-relaxed text-ink-700'>
                         {ctaText}
                     </p>
                 </div>

@@ -14,17 +14,17 @@ const Hero = ({ locale, heroTitle, heroSub, return_btn, heroText, linkEnabled = 
                 <div>
                     {linkEnabled &&
                         <Link href={`/${locale}`}
-                            className='inline-flex items-center gap-2 text-sm font-medium text-brass-300 transition-colors duration-200 hover:text-brass-200'>
+                            className='inline-flex items-center gap-2 text-base font-medium text-brass-300 transition-colors duration-200 hover:text-brass-200'>
                             <Icon name='arrow-right' className='h-4 w-4 rotate-180' />
                             {return_btn}
                         </Link>}
                     <h1 className={linkEnabled ? 'mt-6' : ''}>
                         <span className='block text-balance font-display text-[32px] sm:text-[40px] lg:text-[46px] font-extrabold leading-[1.08] tracking-tight text-[#FBF7EF]'>{heroTitle}</span>
                         {heroSub &&
-                            <span className='mt-3 block text-lg sm:text-xl font-medium leading-snug text-brass-200'>{heroSub}</span>}
+                            <span className='mt-3 block text-xl sm:text-xl font-medium leading-snug text-brass-200'>{heroSub}</span>}
                     </h1>
                 </div>
-                <div className='max-w-xl space-y-4 text-[17px] sm:text-lg leading-relaxed text-[#EAF1F5]/80'>
+                <div className='max-w-xl space-y-4 text-[19px] sm:text-xl leading-relaxed text-[#EAF1F5]/80'>
                     {paragraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)}
                 </div>
             </div>

@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic'
 // in server components like Footer.
 const LeafletMap = dynamic(() => import('./LeafletMap'), {
     ssr: false,
-    loading: () => <p className='text-sm text-white/50'>Map is loading...</p>
+    loading: () => <p className='text-base text-white/50'>Map is loading...</p>
 })
 
 export default LeafletMap

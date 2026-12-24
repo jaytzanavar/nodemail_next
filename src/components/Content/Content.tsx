@@ -27,7 +27,7 @@ export default function Content() {
 
             <div className='mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-10 py-20 md:py-[110px]'>
                 <div className='max-w-[760px]'>
-                    <div className='mb-6 flex items-center gap-3 text-[12.5px] font-bold uppercase tracking-eyebrow text-brass-400'>
+                    <div className='mb-6 flex items-center gap-3 text-[14px] font-bold uppercase tracking-eyebrow text-brass-400'>
                         <span className='h-0.5 w-[34px] bg-brass-500'></span>
                         {t('eyebrow')}
                     </div>
@@ -38,18 +38,18 @@ export default function Content() {
                         ))}
                     </h1>
 
-                    <p className='mt-6 max-w-[560px] text-lg sm:text-xl leading-relaxed text-[#EAF1F5]/80'>
+                    <p className='mt-6 max-w-[560px] text-xl sm:text-xl leading-relaxed text-[#EAF1F5]/80'>
                         {t('hero')}
                     </p>
 
                     <div className='mt-9 flex flex-wrap gap-3.5'>
                         <a href='#contact'
-                            className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-7 py-4 text-base font-semibold text-navy-950 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 hover:shadow-[0_10px_24px_-12px_rgba(176,141,91,0.8)]'>
+                            className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-7 py-4 text-lg font-semibold text-navy-950 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 hover:shadow-[0_10px_24px_-12px_rgba(176,141,91,0.8)]'>
                             <Icon name='scale' className='h-[17px] w-[17px]' />
                             {t('button-c')}
                         </a>
                         <a href='#practice-areas'
-                            className='inline-flex items-center gap-2 rounded-lg border border-white/35 px-7 py-4 text-base font-semibold text-[#EAF1F5] transition-colors duration-200 hover:border-white/60 hover:bg-white/10'>
+                            className='inline-flex items-center gap-2 rounded-lg border border-white/35 px-7 py-4 text-lg font-semibold text-[#EAF1F5] transition-colors duration-200 hover:border-white/60 hover:bg-white/10'>
                             {t('button-areas')}
                             <Icon name='arrow-down' className='h-[17px] w-[17px]' />
                         </a>
@@ -59,7 +59,7 @@ export default function Content() {
                         {stats.map(stat => (
                             <div key={stat.l}>
                                 <div className='font-display text-[32px] font-bold leading-none text-brass-100'>{stat.n}</div>
-                                <div className='mt-2 text-[12.5px] tracking-wide text-[#EAF1F5]/60'>{stat.l}</div>
+                                <div className='mt-2 text-[14px] tracking-wide text-[#EAF1F5]/60'>{stat.l}</div>
                             </div>
                         ))}
                     </div>

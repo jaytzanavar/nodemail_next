@@ -13,10 +13,10 @@ const Button = ({ type, label = '', disabled = false, size = 'md', link }: { typ
     }
 
     const sizeClass = size === 'xl'
-        ? 'min-h-[56px] min-w-[10rem] px-8 text-base'
+        ? 'min-h-[56px] min-w-[10rem] px-8 text-lg'
         : size === 'lg'
-            ? 'min-h-[48px] px-6 text-[15px]'
-            : 'min-h-[44px] px-5 text-sm'
+            ? 'min-h-[48px] px-6 text-[17px]'
+            : 'min-h-[44px] px-5 text-base'
 
     const buttonClass = `inline-flex items-center justify-center gap-2 rounded-lg bg-brass-500 font-semibold text-navy-950
       transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 active:translate-y-0

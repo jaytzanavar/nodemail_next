@@ -1,6 +1,14 @@
 import type { Metadata } from 'next'
+import { FIRM_EMAIL, FIRM_GEO, FIRM_HOURS, FIRM_MAPS_URL, FIRM_NAME, FIRM_NAME_GREEK, FIRM_PHONE } from '@/lib/firm'
 
 export const SITE_URL = 'https://damoulilawfirm.com'
+
+// Identifier that ties every piece of structured data to the same firm
+export const FIRM_ID = `${SITE_URL}/#firm`
+
+// Picture shown when a page is shared on social media or in a chat app.
+// The address is absolute so it never points at a preview or local host.
+const OG_IMAGE = { url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: FIRM_NAME }
 
 // URL segments used for routing
 export const LOCALES = ['en', 'gr', 'fr'] as const
@@ -61,9 +69,69 @@ export function buildPageMetadata({ locale, path = '', title, description }: {
             title,
             description,
             url: alternates.canonical as string,
-            siteName: 'Damouli Stefanopoulou Antonopoulou & Associates',
+            siteName: FIRM_NAME,
             locale: OG_LOCALES[locale],
-            type: 'website'
+            type: 'website',
+            images: [OG_IMAGE]
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+            images: [OG_IMAGE.url]
         }
     }
+}
+
+/**
+ * Structured data describing the firm and the website. Rendered once per page
+ * by the locale layout; other structured data points at the firm with FIRM_ID.
+ * `practiceAreas` are the practice area names in the page's language.
+ */
+export function buildFirmJsonLd(locale: string, practiceAreas: string[]) {
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'LegalService',
+                '@id': FIRM_ID,
+                name: FIRM_NAME,
+                alternateName: FIRM_NAME_GREEK,
+                url: SITE_URL,
+                logo: `${SITE_URL}/logo.jpeg`,
+                image: OG_IMAGE.url,
+                email: FIRM_EMAIL,
+                telephone: FIRM_PHONE,
+                hasMap: FIRM_MAPS_URL,
+                address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: 'Καρύστου 3 & Ιτέας',
+                    addressLocality: 'Αθήνα',
+                    postalCode: '11523',
+                    addressCountry: 'GR'
+                },
+                geo: { '@type': 'GeoCoordinates', ...FIRM_GEO },
+                openingHoursSpecification: {
+                    '@type': 'OpeningHoursSpecification',
+                    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                    ...FIRM_HOURS
+                },
+                areaServed: { '@type': 'Country', name: 'Greece' },
+                knowsAbout: practiceAreas
+            },
+            {
+                '@type': 'WebSite',
+                '@id': `${SITE_URL}/#website`,
+                url: SITE_URL,
+                name: FIRM_NAME,
+                inLanguage: languageTag(locale),
+                publisher: { '@id': FIRM_ID }
+            }
+        ]
+    }
+}
+
+/** Serialises structured data for a <script type="application/ld+json"> tag. */
+export function jsonLdScript(data: object): string {
+    return JSON.stringify(data).replace(/</g, '\\u003c')
 }

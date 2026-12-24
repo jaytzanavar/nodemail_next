@@ -25,7 +25,7 @@ const Header = ({ locale }: { locale: string }) => {
   const navItems: { key: string; children?: string[] }[] = [
     { key: 'responsibilities' },
     { key: 'advisory', children: [ANNULMENT_PATH] },
-    { key: 'careers' },
+    { key: 'communication', children: ['careers'] },
   ];
   const router = useRouter();
   const pathname = usePathname();
@@ -84,7 +84,7 @@ const Header = ({ locale }: { locale: string }) => {
     }
   }
 
-  const langPillClass = 'inline-flex items-center gap-2 rounded-full border border-stone-200 bg-paper px-4 py-[7px] text-[13px] font-semibold text-ink-700 transition-colors duration-200 hover:border-stone-300 hover:bg-white'
+  const langPillClass = 'inline-flex items-center gap-2 rounded-full border border-stone-200 bg-paper px-4 py-[7px] text-[15px] font-semibold text-ink-700 transition-colors duration-200 hover:border-stone-300 hover:bg-white'
 
   const LangDropdown = ({ flagSize }: { flagSize: string }) => (
     <div className='relative'>
@@ -119,7 +119,7 @@ const Header = ({ locale }: { locale: string }) => {
               <ul className='w-full'>{
                 Object.keys(DEFAULT_COUNTRIES).filter(ct => ct.toLocaleLowerCase() !== currentLocale.toLocaleLowerCase()).map(loc => (
                   <li key={loc}>
-                    <button className='flex w-full items-center gap-2 px-5 py-2 text-sm font-medium text-ink-700 hover:bg-paper transition-colors duration-150' onClick={() => selectLocale(loc)}>
+                    <button className='flex w-full items-center gap-2 px-5 py-2 text-base font-medium text-ink-700 hover:bg-paper transition-colors duration-150' onClick={() => selectLocale(loc)}>
                       <ReactCountryFlag
                         countryCode={loc}
                         svg
@@ -150,7 +150,7 @@ const Header = ({ locale }: { locale: string }) => {
         {/* Logo + Business Name */}
         <Link locale={locale} href={'/' + locale} aria-label={`${t('firmLine1')} ${t('firmLine2')}`} className='flex shrink-0 items-center gap-3'>
           <Image className='h-9 lg:h-[42px] w-auto' placeholder='blur' src={logo} alt='' />
-          <span className='hidden min-[480px]:flex flex-col text-[15px] xl:text-[17px] font-bold leading-[1.25] tracking-[-0.01em] text-navy-900'>
+          <span className='hidden min-[480px]:flex flex-col text-[17px] xl:text-[19px] font-bold leading-[1.25] tracking-[-0.01em] text-navy-900'>
             <span className='whitespace-nowrap'>{t('firmLine1')}</span>
             <span className='whitespace-nowrap'>{t('firmLine2')}</span>
           </span>
@@ -161,7 +161,7 @@ const Header = ({ locale }: { locale: string }) => {
           {navItems.map((item) => (
             <li key={locale + '/' + item.key} className='relative group'>
               <Link locale={locale} aria-current={isActive(item.key) ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[15px] transition-colors duration-200 hover:text-navy-900
+                className={`relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[17px] transition-colors duration-200 hover:text-navy-900
                   after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:bg-brass-500 after:transition-transform after:duration-300 after:ease-lift
                   ${isActive(item.key) ? 'font-semibold text-navy-900 after:scale-x-100' : 'font-medium text-ink-700 after:scale-x-0 hover:after:scale-x-100'}`}
                 href={`/${locale}/${item.key}`}>
@@ -175,7 +175,7 @@ const Header = ({ locale }: { locale: string }) => {
                     {item.children.map((child) => (
                       <li key={child}>
                         <Link locale={locale} aria-current={isActive(child) ? 'page' : undefined}
-                          className={`block px-5 py-2.5 text-sm transition-colors duration-150 hover:bg-paper ${isActive(child) ? 'font-semibold text-navy-900' : 'font-medium text-ink-700'}`}
+                          className={`block px-5 py-2.5 text-base transition-colors duration-150 hover:bg-paper ${isActive(child) ? 'font-semibold text-navy-900' : 'font-medium text-ink-700'}`}
                           href={`/${locale}/${child}`}>
                           {t(`${child}.title`)}
                         </Link>
@@ -192,7 +192,7 @@ const Header = ({ locale }: { locale: string }) => {
         <div className='hidden lg:flex items-center gap-4'>
           <LangDropdown flagSize='1.1rem' />
           <Link locale={locale} href={`/${locale}/communication`}
-            className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-5 py-3 text-[15px] font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 '>
+            className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-5 py-3 text-[17px] font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 '>
             {t('cta')}
           </Link>
         </div>
@@ -250,7 +250,7 @@ const Header = ({ locale }: { locale: string }) => {
             }
             <motion.li variants={itemListVariant}>
               <Link locale={locale} href={`/${locale}/communication`} onClick={() => setOpenBurger(false)}
-                className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-6 py-3.5 text-base font-semibold text-navy-950 shadow-sm'>
+                className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-6 py-3.5 text-lg font-semibold text-navy-950 shadow-sm'>
                 <Icon name='scale' className='h-[17px] w-[17px]' />
                 {t('cta')}
               </Link>

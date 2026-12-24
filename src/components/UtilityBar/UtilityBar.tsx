@@ -7,7 +7,7 @@ const UtilityBar = () => {
     const t = useTranslations('UtilityBar')
 
     return (
-        <div className='hidden md:block bg-navy-950 text-[#EAF1F5]/70 text-[13px]'>
+        <div className='hidden md:block bg-navy-950 text-[#EAF1F5]/70 text-[15px]'>
             <div className='max-w-[1200px] mx-auto px-10 h-11 flex items-center justify-between gap-5'>
                 <div className='flex items-center gap-6'>
                     <a className='inline-flex items-center gap-[7px] hover:text-brass-300 transition-colors duration-200' href={`mailto:${FIRM_EMAIL}`}>

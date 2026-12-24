@@ -44,10 +44,10 @@ const Areas = ({ title, card0, card1, card2, card3, card4, card5, card6, eyebrow
                     <Icon name={CARD_ICONS[idx]} className='h-6 w-6' />
                 </span>
                 <span className={feature ? 'flex-1' : 'mt-auto pt-4'}>
-                    <h3 className={`font-display font-bold ${feature ? 'text-2xl text-[#FBF7EF]' : 'text-[19px] text-ink-900'}`}>{card.title}</h3>
-                    <p className={`mt-2 text-[14.5px] leading-relaxed ${feature ? 'text-[#EAF1F5]/80' : 'text-ink-700'}`}>{card.text}</p>
+                    <h3 className={`font-display font-bold ${feature ? 'text-2xl text-[#FBF7EF]' : 'text-[21px] text-ink-900'}`}>{card.title}</h3>
+                    <p className={`mt-2 text-[16px] leading-relaxed ${feature ? 'text-[#EAF1F5]/80' : 'text-ink-700'}`}>{card.text}</p>
                     {learnMore &&
-                        <span className={`mt-4 inline-flex items-center gap-[7px] text-[13px] font-semibold ${feature ? 'text-brass-400' : 'text-brass-700'}`}>
+                        <span className={`mt-4 inline-flex items-center gap-[7px] text-[15px] font-semibold ${feature ? 'text-brass-400' : 'text-brass-700'}`}>
                             {learnMore}
                             <Icon name='arrow-right' className='h-[15px] w-[15px] transition-transform duration-300 group-hover:translate-x-1' />
                         </span>}
@@ -61,15 +61,15 @@ const Areas = ({ title, card0, card1, card2, card3, card4, card5, card6, eyebrow
             <div className={`mx-auto max-w-[1200px] ${hasIntro ? 'grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16' : ''}`}>
                 <div className={hasIntro ? '' : 'mx-auto mb-12 max-w-2xl text-center'}>
                     {eyebrow &&
-                        <div className={`mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-brass-700 ${hasIntro ? '' : 'justify-center'}`}>
+                        <div className={`mb-4 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-brass-700 ${hasIntro ? '' : 'justify-center'}`}>
                             <span className='h-0.5 w-[30px] bg-brass-500'></span>
                             {eyebrow}
                         </div>}
                     <h2 className='font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-900'>{title}</h2>
-                    {intro && <p className='mt-5 max-w-[420px] text-[16.5px] leading-relaxed text-ink-700'>{intro}</p>}
+                    {intro && <p className='mt-5 max-w-[420px] text-[18px] leading-relaxed text-ink-700'>{intro}</p>}
                     {ctaLabel &&
                         <a href={ctaHref}
-                            className='mt-7 inline-flex items-center gap-2 rounded-lg bg-navy-800 px-5 py-3 text-[15px] font-semibold text-brass-100 transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-900'>
+                            className='mt-7 inline-flex items-center gap-2 rounded-lg bg-navy-800 px-5 py-3 text-[17px] font-semibold text-brass-100 transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-900'>
                             {ctaLabel}
                             <Icon name='arrow-right' className='h-[17px] w-[17px]' />
                         </a>}

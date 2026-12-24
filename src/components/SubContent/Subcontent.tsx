@@ -25,19 +25,19 @@ const Subcontent = () => {
                             className='aspect-[4/3] w-full rounded-2xl object-cover shadow-card' />
                         <div className='absolute -bottom-4 right-3 lg:-right-4 rounded-xl bg-navy-800 px-6 py-5 text-brass-100 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)]'>
                             <div className='font-display text-[32px] font-bold leading-none'>{t('badge_n')}</div>
-                            <div className='mt-2 text-[11.5px] uppercase tracking-[0.14em] text-brass-400'>{t('badge_l')}</div>
+                            <div className='mt-2 text-[14px] uppercase tracking-[0.14em] text-brass-400'>{t('badge_l')}</div>
                         </div>
                     </div>
                     <div>
-                        <div className='mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-brass-700'>
+                        <div className='mb-4 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-brass-700'>
                             <span className='h-0.5 w-[30px] bg-brass-500'></span>
                             {t('eyebrow')}
                         </div>
                         <h2 className='font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-900'>{t('title')}</h2>
-                        <p className='mt-5 text-[17px] leading-relaxed text-ink-700'>{t('lead')}</p>
+                        <p className='mt-5 text-[19px] leading-relaxed text-ink-700'>{t('lead')}</p>
                         <div className='mt-6 flex flex-wrap gap-2.5'>
                             {pills.map(pill => (
-                                <span key={pill} className='inline-flex items-center rounded-full border border-navy-200 px-3.5 py-[7px] text-[13px] font-semibold text-navy-800'>{pill}</span>
+                                <span key={pill} className='inline-flex items-center rounded-full border border-navy-200 px-3.5 py-[7px] text-[15px] font-semibold text-navy-800'>{pill}</span>
                             ))}
                         </div>
                     </div>
@@ -49,8 +49,8 @@ const Subcontent = () => {
                             <span className='mb-4 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-navy-50 text-navy-800'>
                                 <Icon name={card.icon} className='h-6 w-6' />
                             </span>
-                            <h3 className='font-display text-[21px] font-bold text-ink-900'>{card.title}</h3>
-                            <p className='mt-2.5 text-[15px] leading-relaxed text-ink-700'>{card.text}</p>
+                            <h3 className='font-display text-[23px] font-bold text-ink-900'>{card.title}</h3>
+                            <p className='mt-2.5 text-[17px] leading-relaxed text-ink-700'>{card.text}</p>
                         </div>
                     ))}
                 </div>

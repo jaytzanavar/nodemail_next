@@ -1,32 +1,54 @@
-import { Commissioner, Noto_Serif_Display } from "next/font/google";
+import { Hanken_Grotesk, Inter, Playfair_Display, Noto_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import './globals.css'
 import Header from "@/components/Header/Header";
 import UtilityBar from "@/components/UtilityBar/UtilityBar";
 import Footer from "@/components/Footer/Footer";
+import FloatingContact from "@/components/FloatingContact/FloatingContact";
 import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { Suspense } from "react";
 import Loading from "@/components/Loader/Loader";
 import { getTranslations } from "next-intl/server";
 import { SITE_URL, languageTag } from "@/lib/seo";
+import FirmJsonLd from "@/components/FirmJsonLd/FirmJsonLd";
 
-// Both faces cover Latin (incl. French accents) and Greek, so every locale
-// is set in the same typefaces.
+// Latin (English, French) is set in Hanken Grotesk and Playfair Display.
+// Neither has Greek glyphs, so each is paired with a Greek-capable face that
+// the browser picks per character: Inter for text, Noto Serif for headings.
+// adjustFontFallback is off on the Latin faces because the generated local
+// fallback would otherwise catch the Greek characters before the paired face.
 
-// Text face
-const sans = Commissioner({
-  subsets: ['latin', 'latin-ext', 'greek'],
+// Text face (Latin)
+const hanken = Hanken_Grotesk({
+  subsets: ['latin', 'latin-ext'],
   display: 'swap',
+  adjustFontFallback: false,
   variable: '--font-sans'
 })
 
-// Display serif for headings, via the `font-display` Tailwind utility
-const display = Noto_Serif_Display({
-  subsets: ['latin', 'latin-ext', 'greek'],
+// Text face (Greek)
+const inter = Inter({
+  subsets: ['greek'],
+  display: 'swap',
+  variable: '--font-sans-greek'
+})
+
+// Heading face (Latin), via the `font-display` Tailwind utility
+const playfair = Playfair_Display({
+  subsets: ['latin', 'latin-ext'],
   style: ['normal', 'italic'],
   display: 'swap',
+  adjustFontFallback: false,
   variable: '--font-display'
+})
+
+// Heading face (Greek)
+const notoSerif = Noto_Serif({
+  subsets: ['greek'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-display-greek'
 })
 
 
@@ -41,7 +63,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     title: t("title"),
     description: t("description"),
     keywords: t("keywords"),
-    icons: { icon: '/favicon.ico' },
+    icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
+    manifest: '/site.webmanifest',
+    // Google Search Console's "HTML tag" verification. Set the variable in
+    // Vercel to the content value of the tag Google gives you.
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   }
 }
 
@@ -63,12 +89,14 @@ export default function RootLayout({
   return (
     <html lang={languageTag(locale)}>
 
-      <body className={`${sans.className} ${sans.variable} ${display.variable} font-sans bg-paper min-h-screen overflow-x-hidden`}>
+      <body className={`${hanken.variable} ${inter.variable} ${playfair.variable} ${notoSerif.variable} font-sans bg-paper min-h-screen overflow-x-hidden`}>
+        <FirmJsonLd locale={locale} />
         <Suspense fallback={<Loading />}>
           <NextIntlClientProvider locale={locale} messages={messages} >
             <UtilityBar />
             <Header locale={locale}
             />
+            <FloatingContact locale={locale} />
           </NextIntlClientProvider>
           <section>
             {children}

@@ -8,9 +8,9 @@ const DynamicButton = dynamic(() => import('../../components/Button/Button'), {
     loading: () => <p>Loading...</p>,
 })
 
-const inputClass = "w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-base text-ink-900 transition-colors duration-200 hover:border-stone-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-700/20"
-const labelClass = "mb-1.5 block text-sm font-semibold text-ink-800"
-const errorClass = "mt-1.5 text-sm text-red-700"
+const inputClass = "w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-lg text-ink-900 transition-colors duration-200 hover:border-stone-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-700/20"
+const labelClass = "mb-1.5 block text-base font-semibold text-ink-800"
+const errorClass = "mt-1.5 text-base text-red-700"
 
 interface FormsProps {
     title: string
@@ -42,7 +42,7 @@ const Forms = ({ title, subtitle, name, email, phone, subject, message, btn, suc
 
                 <div className="mb-10 text-center">
                     <h2 className="font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-900">{title}</h2>
-                    {subtitle && <p className="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-ink-700">{subtitle}</p>}
+                    {subtitle && <p className="mx-auto mt-4 max-w-xl text-[19px] leading-relaxed text-ink-700">{subtitle}</p>}
                 </div>
 
                 <Formik
@@ -134,9 +134,9 @@ const Forms = ({ title, subtitle, name, email, phone, subject, message, btn, suc
                             </div>
 
                             {status === 'success' &&
-                                <p className="mt-6 rounded-lg border border-navy-200 bg-navy-50 px-4 py-3 text-[15px] font-medium text-navy-800">{success}</p>}
+                                <p className="mt-6 rounded-lg border border-navy-200 bg-navy-50 px-4 py-3 text-[17px] font-medium text-navy-800">{success}</p>}
                             {status === 'error' &&
-                                <p className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-[15px] font-medium text-red-700">{error}</p>}
+                                <p className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-[17px] font-medium text-red-700">{error}</p>}
 
                             <div className="mt-8 flex justify-center">
                                 <DynamicButton link={null} type="submit" size="xl"
