@@ -1,14 +1,17 @@
 import Image from 'next/image'
 import React from 'react'
 import logo from '../../../public/logo.jpeg';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import Link from 'next/link';
 import Map from '@/components/Map/Map';
 import { FIRM_EMAIL } from '@/lib/firm';
+import { ANNULMENT_PATH } from '@/lib/routes';
 
 const MAPS_URL = 'https://www.google.com/maps/place/%CE%94%CE%B9%CE%BA%CE%B7%CE%B3%CE%BF%CF%81%CE%B9%CE%BA%CE%AE+%CE%95%CF%84%CE%B1%CE%B9%CF%81%CE%B5%CE%AF%CE%B1+%CE%94%CE%B1%CE%BC%CE%BF%CF%85%CE%BB%CE%AE+%CE%A3%CF%84%CE%B5%CF%86%CE%B1%CE%BD%CE%BF%CF%80%CE%BF%CF%8D%CE%BB%CE%BF%CF%85+%CE%91%CE%BD%CF%84%CF%89%CE%BD%CE%BF%CF%80%CE%BF%CF%8D%CE%BB%CE%BF%CF%85+%CE%BA%CE%B1%CE%B9+%CE%A3%CF%85%CE%BD%CE%B5%CF%81%CE%B3%CE%AC%CF%84%CE%B5%CF%82/@37.9922869,23.7598793,17z/data=!3m1!4b1!4m6!3m5!1s0x14a1a2a9e8e91a5b:0xd3567c995783841e!8m2!3d37.9922827!4d23.7624542!16s%2Fg%2F11bzsgp_ht?entry=ttu'
 
 const Footer = () => {
   const t = useTranslations('Footer')
+  const locale = useLocale()
 
   const contactLines = [
     {
@@ -88,6 +91,10 @@ const Footer = () => {
       <div className='border-t border-white/10'>
         <p className='max-w-7xl mx-auto px-6 lg:px-8 py-5 text-center text-xs text-white/40'>
           © {new Date().getFullYear()} {t('brand')}
+          <span className='mx-2' aria-hidden='true'>·</span>
+          <Link href={`/${locale}/${ANNULMENT_PATH}`} className='underline underline-offset-2 hover:text-white transition-colors duration-200'>{t('annulment')}</Link>
+          <span className='mx-2' aria-hidden='true'>·</span>
+          <Link href={`/${locale}/privacy`} className='underline underline-offset-2 hover:text-white transition-colors duration-200'>{t('privacy')}</Link>
         </p>
       </div>
     </footer>

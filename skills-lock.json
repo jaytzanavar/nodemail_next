@@ -1,11 +1,18 @@
 {
-  "version": 1,
   "skills": {
+    "design-taste-frontend": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "885144af31d84c86a175239f5afed5a1873440fb5238efd2c8ea100b48f9d445",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
     "maestro": {
-      "source": "xenitV1/claude-code-maestro",
-      "sourceType": "github",
+      "computedHash": "faca1d2af01723b4b0ef0a366ae2de60fd50f9fc8eb652c5ba5e21e7495f9890",
       "skillPath": "SKILL.md",
-      "computedHash": "ca4bc14b96f26b422b8d4994bcc8a0eeb41b16982d76d7e812d47ed9fbcb3f5a"
+      "source": "xenitV1/claude-code-maestro",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

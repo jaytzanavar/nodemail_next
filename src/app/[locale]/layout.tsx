@@ -1,4 +1,4 @@
-import { Inter, Playfair_Display, Hanken_Grotesk } from "next/font/google";
+import { Commissioner, Noto_Serif_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import './globals.css'
@@ -9,44 +9,38 @@ import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { Suspense } from "react";
 import Loading from "@/components/Loader/Loader";
 import { getTranslations } from "next-intl/server";
+import { SITE_URL, languageTag } from "@/lib/seo";
 
-// Fallback font — covers Latin, French accents and Greek
-const inter = Inter({
+// Both faces cover Latin (incl. French accents) and Greek, so every locale
+// is set in the same typefaces.
+
+// Text face
+const sans = Commissioner({
   subsets: ['latin', 'latin-ext', 'greek'],
-  variable: '--font-inter'
-})
-
-// Design-system text face (no Greek support — Greek glyphs fall back to Inter)
-const hanken = Hanken_Grotesk({
-  subsets: ['latin', 'latin-ext'],
-  variable: '--font-hanken'
-})
-
-// Display serif, opt-in via the `font-display` Tailwind utility (no Greek support)
-const playfair = Playfair_Display({
-  weight: ["400", "600", "700", "800"],
-  style: ["normal", "italic"],
-  subsets: ['latin'],
   display: 'swap',
-  variable: '--font-playfair'
+  variable: '--font-sans'
+})
+
+// Display serif for headings, via the `font-display` Tailwind utility
+const display = Noto_Serif_Display({
+  subsets: ['latin', 'latin-ext', 'greek'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-display'
 })
 
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
 
-  const t = await getTranslations('Metadata'); // here use your way to get translation string
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
 
+  // Canonical and hreflang are set per page (see buildPageMetadata), because
+  // a layout cannot know which page it is wrapping.
   return {
-    metadataBase: new URL('https://damoulilawfirm.com'),
+    metadataBase: new URL(SITE_URL),
     title: t("title"),
     description: t("description"),
     keywords: t("keywords"),
-    alternates: {
-      canonical: 'https://damoulilawfirm.com',
-      languages: {
-        [locale]: `https://${process.env.API_ENDPOINT}/${locale}`,
-      },
-    },
     icons: { icon: '/favicon.ico' },
   }
 }
@@ -67,9 +61,9 @@ export default function RootLayout({
 
 
   return (
-    <html lang={locale}>
+    <html lang={languageTag(locale)}>
 
-      <body className={`${hanken.className} ${hanken.variable} ${inter.variable} ${playfair.variable} font-sans bg-paper min-h-screen overflow-x-hidden`}>
+      <body className={`${sans.className} ${sans.variable} ${display.variable} font-sans bg-paper min-h-screen overflow-x-hidden`}>
         <Suspense fallback={<Loading />}>
           <NextIntlClientProvider locale={locale} messages={messages} >
             <UtilityBar />

@@ -1,30 +1,31 @@
 import React from 'react'
-import Button from '../Button/Button'
 import Link from 'next/link'
+import Icon from '@/components/Icon/Icon'
 
+// Inner-page hero: navy band with the page title on the left and its
+// introduction on the right. Shares its colours with the home hero.
 const Hero = ({ locale, heroTitle, heroSub, return_btn, heroText, linkEnabled = true }: { locale: string, heroTitle: string, heroSub: string, return_btn: string, heroText: string, linkEnabled: boolean }) => {
 
+    const paragraphs = heroText.split('\n').map(p => p.trim()).filter(Boolean)
 
     return (
-        <div className='md:h-[65vh] bg-slate-50/90 w-screen'>
-            <div className='flex md:flex-row flex-col justify-center px-auto '>
-
-                <div className='md:w-[35%] w-full pt-[2rem] flex flex-col '>
-                    {linkEnabled && <Link locale={locale} className='mt-[2rem] mb-[2rem] pl-[5rem] hover:text-gray-500/40 text-gray-600/90 transition-all duration-500 ease-in-out' href="/">{return_btn}</Link>}
-                    <div id="divider" className=" h-0.5 mb-3 ml-3 w-[50%] pr-10 border-t-0 bg-black opacity-100 dark:opacity-50"></div>
-                    <h1 className='font-extrabold text-3xl sm:text-4xl px-[5%] sm:px-[10%] text-black/90'> {heroTitle} <span className='text-gray-500/80'> {heroSub}</span></h1></div>
-                <div className='md:w-[65%] w-full'>
-                    <div className='flex flex-col justify-center items-start p-10 px-[15%]'>
-                        <div className='text-gray-600 text-base sm:text-lg pt-[15%] leading-relaxed max-w-2xl space-y-4'>
-                            {heroText.split('\n').map((paragraph, idx) => (
-                                paragraph.trim() && <p key={idx}>{paragraph}</p>
-                            ))}
-                        </div>
-
-                        {/* <Button type='button' disabled={false} label={"Read more"} size='lg' /> */}
-                    </div>
-
-
+        <div className='w-full bg-navy-900'>
+            <div className='mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16 lg:py-20'>
+                <div>
+                    {linkEnabled &&
+                        <Link href={`/${locale}`}
+                            className='inline-flex items-center gap-2 text-sm font-medium text-brass-300 transition-colors duration-200 hover:text-brass-200'>
+                            <Icon name='arrow-right' className='h-4 w-4 rotate-180' />
+                            {return_btn}
+                        </Link>}
+                    <h1 className={linkEnabled ? 'mt-6' : ''}>
+                        <span className='block text-balance font-display text-[32px] sm:text-[40px] lg:text-[46px] font-extrabold leading-[1.08] tracking-tight text-[#FBF7EF]'>{heroTitle}</span>
+                        {heroSub &&
+                            <span className='mt-3 block text-lg sm:text-xl font-medium leading-snug text-brass-200'>{heroSub}</span>}
+                    </h1>
+                </div>
+                <div className='max-w-xl space-y-4 text-[17px] sm:text-lg leading-relaxed text-[#EAF1F5]/80'>
+                    {paragraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)}
                 </div>
             </div>
         </div>

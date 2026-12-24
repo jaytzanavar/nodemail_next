@@ -4,16 +4,19 @@ import Content from "@/components/Content/Content";
 import { getTranslations } from 'next-intl/server';
 import { PropsInterface } from "../common/PropsInterface";
 import dynamic from "next/dynamic";
+import { buildPageMetadata } from "@/lib/seo";
+import AnnulmentTeaser from "@/components/AnnulmentTeaser/AnnulmentTeaser";
 
 
 export async function generateMetadata({ params: { locale } }: any) {
 
   const t = await getTranslations({ locale, namespace: 'Metadata' });
 
-  return {
+  return buildPageMetadata({
+    locale,
     title: t('title'),
-    description: t('subtitle')
-  };
+    description: t('description')
+  });
 
 }
 
@@ -87,14 +90,19 @@ export default async function Home(props: PropsInterface) {
         <DynamicAreas title={ar('title')} card0={{ title: ar('card0.title'), text: ar('card0.text') }} card1={{ title: ar('card1.title'), text: ar('card1.text') }} card2={{ title: ar('card2.title'), text: ar('card2.text') }} card3={{ title: ar('card3.title'), text: ar('card3.text') }} card4={{ title: ar('card4.title'), text: ar('card4.text') }} card5={{ title: ar('card5.title'), text: ar('card5.text') }} card6={{ title: ar('card6.title'), text: ar('card6.text') }} cardStyle="'green'" />
       </section>
 
-      {/* ── Sector 5: Reviews — only rendered when Google reviews are available ── */}
+      {/* ── Sector 5: Annulment cases — links to the dedicated page ── */}
+      <section id="annulment" className="w-full scroll-mt-24">
+        <AnnulmentTeaser locale={locale} />
+      </section>
+
+      {/* ── Sector 6: Reviews — only rendered when Google reviews are available ── */}
       {reviews.reviews && reviews.reviews.length > 0 &&
         <section id="reviews" className="w-full scroll-mt-24">
           <DynamicReviews title={rev('title')} googleVerUser={rev('gvu')} userReview={rev('userR')} reviewsA={{ rating: reviews.rating ?? 0, reviews: reviews.reviews }} />
         </section>
       }
 
-      {/* ── Sector 6: Contact — lead form posting to /api/mail ── */}
+      {/* ── Sector 7: Contact — lead form posting to /api/mail ── */}
       <section id="contact" className="w-full scroll-mt-24">
         <DynamicForms title={com('title')} name={com('name')} email={com('email')} phone={com('phone')} subject={com('subject')} message={com('message')} btn={com('btn')} success={com('success')} error={com('error')} required={com('required')} invalidEmail={com('invalid_email')} />
       </section>

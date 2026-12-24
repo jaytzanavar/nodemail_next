@@ -36,9 +36,6 @@ const CareersPage = async (props: PropsInterface) => {
         />
       </section>
 
-      {/* Divider */}
-      <div className="w-full h-0.5 bg-stone-200"></div>
-
       {/* Open positions */}
       <section
         id="open-positions"
@@ -46,8 +43,8 @@ const CareersPage = async (props: PropsInterface) => {
       >
         <div className="max-w-4xl mx-auto">
           <div className="mb-14 text-center">
-            <div className="h-1.5 w-16 bg-brass-rule rounded-full mx-auto mb-6"></div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-4">
+            
+            <h2 className="font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-900 mb-4">
               {car("openings.title")}
             </h2>
             <p className="text-ink-600 text-base leading-relaxed max-w-xl mx-auto">
@@ -103,14 +100,11 @@ const CareersPage = async (props: PropsInterface) => {
         </div>
       </section>
 
-      {/* Divider */}
-      <div className="w-full h-0.5 bg-stone-200"></div>
-
       {/* Why work with us */}
       <section className="w-full bg-paper py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12 text-center">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-900">
+            <h2 className="font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-900">
               {car("perks.title")}
             </h2>
             <p className="mt-4 text-ink-600 text-base leading-relaxed max-w-2xl mx-auto">
@@ -141,13 +135,10 @@ const CareersPage = async (props: PropsInterface) => {
         </div>
       </section>
 
-      {/* Divider */}
-      <div className="w-full h-0.5 bg-stone-200"></div>
-
       {/* Spontaneous application CTA */}
       <section className="w-full bg-navy-900 py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center text-white">
-          <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
+          <h2 className="font-display text-[28px] sm:text-[34px] font-extrabold leading-[1.15] tracking-tight text-[#FBF7EF] mb-4">
             {car("cta.title")}
           </h2>
           <p className="text-white/85 text-sm sm:text-base mb-8 leading-relaxed">
@@ -157,7 +148,7 @@ const CareersPage = async (props: PropsInterface) => {
             href={`mailto:${FIRM_EMAIL}?subject=${encodeURIComponent(
               car("cta.subject"),
             )}`}
-            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-brass-500 px-7 py-3.5 text-base font-bold text-navy-950 shadow-md transition hover:-translate-y-0.5 hover:bg-brass-600"
+            className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-brass-500 px-6 py-3.5 text-base font-semibold text-navy-950 transition-colors duration-200 hover:bg-brass-400"
           >
             <Icon name="mail" className="h-5 w-5" />
             {car("cta.btn")}

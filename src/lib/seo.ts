@@ -1,0 +1,69 @@
+import type { Metadata } from 'next'
+
+export const SITE_URL = 'https://damoulilawfirm.com'
+
+// URL segments used for routing
+export const LOCALES = ['en', 'gr', 'fr'] as const
+
+// URL segment → BCP 47 language tag. The Greek pages live under /gr, but "gr"
+// is not a language code: browsers, screen readers and search engines expect "el".
+const LANGUAGE_TAGS: { [locale: string]: string } = {
+    en: 'en',
+    gr: 'el',
+    fr: 'fr'
+}
+
+const OG_LOCALES: { [locale: string]: string } = {
+    en: 'en_GB',
+    gr: 'el_GR',
+    fr: 'fr_FR'
+}
+
+export function languageTag(locale: string): string {
+    return LANGUAGE_TAGS[locale] ?? locale
+}
+
+/**
+ * Canonical URL plus the full set of hreflang alternates for one page.
+ * `path` is the part after the locale, without slashes ('' for the home page).
+ */
+export function buildAlternates(locale: string, path = ''): NonNullable<Metadata['alternates']> {
+    const suffix = path ? `/${path}` : ''
+    const languages: { [tag: string]: string } = {}
+
+    for (const l of LOCALES) {
+        languages[languageTag(l)] = `${SITE_URL}/${l}${suffix}`
+    }
+    // The bare domain picks a language for the visitor, so it is the right
+    // fallback for the home page; inner pages fall back to English.
+    languages['x-default'] = path ? `${SITE_URL}/en${suffix}` : SITE_URL
+
+    return {
+        canonical: `${SITE_URL}/${locale}${suffix}`,
+        languages
+    }
+}
+
+/** Title, description, canonical, hreflang and Open Graph tags for one page. */
+export function buildPageMetadata({ locale, path = '', title, description }: {
+    locale: string,
+    path?: string,
+    title: string,
+    description: string
+}): Metadata {
+    const alternates = buildAlternates(locale, path)
+
+    return {
+        title,
+        description,
+        alternates,
+        openGraph: {
+            title,
+            description,
+            url: alternates.canonical as string,
+            siteName: 'Damouli Stefanopoulou Antonopoulou & Associates',
+            locale: OG_LOCALES[locale],
+            type: 'website'
+        }
+    }
+}

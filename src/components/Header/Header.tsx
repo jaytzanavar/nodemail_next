@@ -9,6 +9,7 @@ import ReactCountryFlag from 'react-country-flag'
 import { AnimatePresence, useAnimation, motion } from "framer-motion";
 import { useRouter, usePathname } from 'next/navigation';
 import Icon from '@/components/Icon/Icon';
+import { ANNULMENT_PATH } from '@/lib/routes';
 
 type countryType = { [key: string]: string }
 
@@ -23,8 +24,8 @@ const Header = ({ locale }: { locale: string }) => {
   const t = useTranslations('Header')
   const navItems: { key: string; children?: string[] }[] = [
     { key: 'responsibilities' },
-    { key: 'advisory' },
-    { key: 'communication', children: ['careers'] },
+    { key: 'advisory', children: [ANNULMENT_PATH] },
+    { key: 'careers' },
   ];
   const router = useRouter();
   const pathname = usePathname();
@@ -145,22 +146,22 @@ const Header = ({ locale }: { locale: string }) => {
 
   return (
     <header className='sticky top-0 z-50 bg-paper border-b border-stone-200 shadow-header'>
-      <nav className='relative z-20 mx-auto flex h-16 md:h-[78px] max-w-[1200px] items-center justify-between gap-3 md:gap-6 px-4 sm:px-6 lg:px-10'>
+      <nav className='relative z-20 mx-auto flex h-16 lg:h-[78px] max-w-[1200px] items-center justify-between gap-3 lg:gap-6 px-4 sm:px-6 lg:px-10'>
         {/* Logo + Business Name */}
-        <Link locale={locale} href={'/' + locale} className='flex shrink-0 items-center gap-3'>
-          <Image className='h-9 md:h-[42px] w-auto' placeholder='blur' src={logo} alt='Damouli & Associates logo' />
-          <span className='hidden md:flex flex-col leading-none'>
-            <span className='whitespace-nowrap font-display text-lg font-bold text-navy-900'>{t('firmName')}</span>
-            <span className='mt-[5px] whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.26em] text-brass-600'>{t('firmType')}</span>
+        <Link locale={locale} href={'/' + locale} aria-label={`${t('firmLine1')} ${t('firmLine2')}`} className='flex shrink-0 items-center gap-3'>
+          <Image className='h-9 lg:h-[42px] w-auto' placeholder='blur' src={logo} alt='' />
+          <span className='hidden min-[480px]:flex flex-col text-[15px] xl:text-[17px] font-bold leading-[1.25] tracking-[-0.01em] text-navy-900'>
+            <span className='whitespace-nowrap'>{t('firmLine1')}</span>
+            <span className='whitespace-nowrap'>{t('firmLine2')}</span>
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <ul className='hidden md:flex items-center gap-8'>
+        <ul className='hidden lg:flex items-center gap-7'>
           {navItems.map((item) => (
             <li key={locale + '/' + item.key} className='relative group'>
               <Link locale={locale} aria-current={isActive(item.key) ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-1 py-1.5 text-[14.5px] transition-colors duration-200 hover:text-navy-900
+                className={`relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[15px] transition-colors duration-200 hover:text-navy-900
                   after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:bg-brass-500 after:transition-transform after:duration-300 after:ease-lift
                   ${isActive(item.key) ? 'font-semibold text-navy-900 after:scale-x-100' : 'font-medium text-ink-700 after:scale-x-0 hover:after:scale-x-100'}`}
                 href={`/${locale}/${item.key}`}>
@@ -188,17 +189,16 @@ const Header = ({ locale }: { locale: string }) => {
         </ul>
 
         {/* Desktop actions: language pill + CTA */}
-        <div className='hidden md:flex items-center gap-4'>
+        <div className='hidden lg:flex items-center gap-4'>
           <LangDropdown flagSize='1.1rem' />
           <Link locale={locale} href={`/${locale}/communication`}
-            className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-5 py-3 text-[15px] font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 hover:shadow-[0_10px_24px_-12px_rgba(176,141,91,0.8)]'>
-            <Icon name='scale' className='h-[17px] w-[17px]' />
+            className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-5 py-3 text-[15px] font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 '>
             {t('cta')}
           </Link>
         </div>
 
         {/* Mobile: language pill + burger */}
-        <div className='md:hidden flex items-center gap-2'>
+        <div className='lg:hidden flex items-center gap-2'>
           <LangDropdown flagSize='20px' />
           <button
             type='button'
@@ -226,7 +226,7 @@ const Header = ({ locale }: { locale: string }) => {
         transition={{ duration: .65 }}
         initial="hidden"
         animate={burgerControls}
-        className={`absolute md:hidden top-16 z-60 left-0 ${openBurger && 'w-screen gap-8'} h-screen bg-paper flex flex-col items-center justify-center`}>
+        className={`absolute lg:hidden top-16 z-60 left-0 ${openBurger && 'w-screen gap-8'} h-screen bg-paper flex flex-col items-center justify-center`}>
         {openBurger &&
           <motion.ul
             className='flex flex-col items-center gap-10 font-medium'

@@ -55,8 +55,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-hanken)", "var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-playfair)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
       },
       letterSpacing: {
         eyebrow: "0.22em",

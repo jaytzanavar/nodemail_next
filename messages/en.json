@@ -1,47 +1,72 @@
 {
   "NotFound": {
     "title": "Page not found",
-    "text": "The content you are searching cannot be found this web page"
+    "text": "The page you are looking for could not be found."
   },
   "UtilityBar": {
     "address": "3 Karystou & Iteas, Panormou Metro Station, Athens, 11523"
   },
   "Header": {
-    "cta": "Communication",
+    "cta": "Contact us",
     "responsibilities": {
-      "title": "Responsibilities",
+      "title": "Our approach",
       "value": "responsibilities"
     },
     "advisory": {
-      "title": "Advisory",
+      "title": "Practice areas",
       "value": "advisory"
     },
     "communication": {
       "title": "Communication",
       "value": "communication"
     },
-    "firmName": "DAMOULI STEFANOPOULOU ANTONOPOULOU & ASSOCIATES",
-    "firmType": "Lawyer & Law Office - Firm",
+    "firmLine1": "Damouli Stefanopoulou",
+    "firmLine2": "Antonopoulou & Associates",
     "gb": "English",
     "gr": "Ελληνικά",
     "fr": "Français",
     "careers": {
       "title": "Careers",
       "value": "careers"
+    },
+    "akyrotikes-ypotheseis": {
+      "title": "Annulment Cases"
     }
   },
   "Metadata": {
-    "title": "Damouli Stefanopoulou Antonopoulou and associates Law Firm official website",
+    "title": "Damouli Stefanopoulou Antonopoulou & Associates | Law Firm in Athens",
     "subtitle": "We are the law firm that you are searching for when in legal trouble",
-    "description": "Discover unparalleled legal expertise and personalized solutions at Damouli Stefanopoulou Antonopoulou and associates Law Firm. With a legacy of excellence, our dedicated team ensures unwavering support, strategic counsel, and successful outcomes for your legal challenges. From business law to civil litigation and insurance defense, trust Damouli Stefanopoulou Antonopoulou and associates Law Firm to safeguard your interests with precision and integrity.",
-    "keywords": "Law firm, Legal counsel,Business law,Civil litigation,Insurance defense,Legal expertise,Legal solutions,Trusted attorneys,Client success,Damouli Stefanopoulou Antonopoulou and associates Law Firm"
+    "description": "Athens law firm established in 2010. Advice and court representation in civil, administrative, contract, employment, insurance and real estate law.",
+    "keywords": "Law firm, Legal counsel,Business law,Civil litigation,Insurance defense,Legal expertise,Legal solutions,Trusted attorneys,Client success,Damouli Stefanopoulou Antonopoulou and associates Law Firm",
+    "pages": {
+      "advisory": {
+        "title": "Practice Areas & Legal Advisory | Damouli Law Firm",
+        "description": "Legal advice and representation in civil, administrative, contract, insurance, employment, corporate and real estate law from our Athens office."
+      },
+      "responsibilities": {
+        "title": "Our Approach & Expertise | Damouli Law Firm",
+        "description": "How we work: strategic thinking, thorough research and expert execution on every case we take on."
+      },
+      "communication": {
+        "title": "Contact Us | Damouli Law Firm, Athens",
+        "description": "Contact Damouli Law Firm in Athens by phone, email or our contact form. We reply to enquiries within 24 hours."
+      },
+      "careers": {
+        "title": "Careers | Damouli Law Firm",
+        "description": "Join Damouli Law Firm. Explore our open positions and build your legal career with our team."
+      },
+      "privacy": {
+        "title": "Privacy Policy | Damouli Law Firm",
+        "description": "How Damouli Stefanopoulou Antonopoulou & Associates collects, uses and protects personal data sent through this website."
+      }
+    }
   },
   "Content": {
     "title": "hello title ",
     "eyebrow": "Attorneys at Law",
     "scroll": "Scroll down",
     "prompt": "Reputation. Respect. Result.",
-    "hero": "We know what is to defend rights. We work with people, for people and with the full respect to the law. Contact for more details!",
+    "hero": "We know what it means to defend your rights. We work with people, for people, and with full respect for the law. Contact us for more details.",
     "sub": "",
     "button-c": "Consult us",
     "button-areas": "Our Practice Areas",
@@ -51,7 +76,7 @@
       "s2_n": "98%",
       "s2_l": "Cases won",
       "s3_n": "9,000+",
-      "s3_l": "Matters handled"
+      "s3_l": "Cases handled"
     },
     "alt_img": "Damouli Stefanopoulou Antonopoulou and associates law firm background image in content"
   },
@@ -61,15 +86,15 @@
     "description": "We value justice, honesty and time. We are always at your service as we are in charge of your defence. Any detail will be noticed and it can be essential for your case. During our work we gathered a team of devoted experts with rich experience in juridical help. We put a great emphasis on business law, because in today’s rapidly-changing environment, people require assistance in business spheres. Our experience allows us to be confident and stand by our words. Our company was established in 2010. Our members and associates are litigation lawyers with extensive experience, each in their respective field, primarily in civil and administrative law. We have proved our competence and had many satisfied clients. We expanded our activity and started providing many other juridical services to meet wider clients needs.",
     "card1": {
       "title": "Business Law",
-      "text": "Business requires strong legislative background to operate well."
+      "text": "Businesses need a solid legal foundation to operate well."
     },
     "card2": {
       "title": "Civil Litigation",
-      "text": "We advocate for our clients, seeking a fair resolution within a timeframe.'"
+      "text": "We advocate for our clients, seeking a fair resolution within a reasonable timeframe."
     },
     "card3": {
       "title": "Insurance Defence",
-      "text": "Insurance issues require excellent knowledge and great intuition."
+      "text": "Insurance matters require excellent knowledge and sound judgement."
     },
     "read_more": "Read more",
     "badge_n": "Est. 2010",
@@ -82,8 +107,8 @@
     "alt_img": "Law library bookshelves at Damouli Stefanopoulou Antonopoulou and associates law firm office"
   },
   "Experience": {
-    "title": "20 Years Of Experience In Various Cases ",
-    "subtitle": "At our law firm, we are committed to providing high-standard services at affordable prices, serving clients throughout the country. Instead of impersonal treatment, we offer honesty and clear terms of cooperation. With an exceptional success rate of 98%, we work tirelessly and methodically to secure the winning outcome you deserve.",
+    "title": "20 Years Of Experience In Various Cases",
+    "subtitle": "At our law firm, we are committed to providing high-standard services at affordable prices, serving clients throughout the country. Instead of impersonal treatment, we offer honesty and clear terms of cooperation. Every case receives the same care and method, from the first meeting to the final outcome.",
     "est": "Company Established ",
     "cases_won": "Cases won",
     "business_partners": "Business Partners",
@@ -143,7 +168,7 @@
     "cta_section": {
       "title": "Need Immediate Assistance?",
       "text": "For urgent matters, don't hesitate to reach out. Our team is ready to help you navigate your legal challenges.",
-      "availability": "Available Monday to Friday, 9:00 AM - 6:00 PM"
+      "availability": "Available Monday to Friday, 9:00 – 19:00"
     },
     "title": "Send us a Message",
     "name": "Full Name",
@@ -164,13 +189,15 @@
   },
   "Footer": {
     "brand": "Damouli Stefanopoulou Antonopoulou and associates Law Firm",
-    "text": "Your reliable protection in jurisprudence. Our qualification provides the opportunity solve the problems of any complexity.",
+    "text": "Your reliable protection in legal matters. Our expertise allows us to solve problems of any complexity.",
     "contact": "Contact Info",
     "email": "Email",
     "wh": "Working Hours",
     "days": "Mon – Fri",
     "address": "Address",
-    "addr_name": "Karystou 3 & Iteas, Athens"
+    "addr_name": "Karystou 3 & Iteas, Athens",
+    "privacy": "Privacy Policy",
+    "annulment": "Annulment Cases"
   },
   "Responsibilities": {
     "hero": {
@@ -205,7 +232,7 @@
       "title": "Your Trusted Advocate Always",
       "title_b": "Your Protector",
       "return_btn": "Return Home",
-      "text": "While the yearly number of cases which we take totals to an insurmountable number, unparalleled by any other Athens law firm, our percentage of wins is record-breaking too… Just to drop some statistics here, in more than 9000 cases that we have ever taken on, a whopping 98% of those (which is 9800+) were the cases which we eventually won…"
+      "text": "Each year we take on a volume of cases that few Athens law firms match, and our record of wins is just as strong. Of the more than 9,000 cases we have handled, 98% ended in our clients' favour."
     }
   },
   "Careers": {
@@ -243,7 +270,7 @@
         "title": "Associate Lawyer — Civil & Administrative Law",
         "type": "Full-time",
         "location": "3 Karystou St., Athens, Greece",
-        "summary": "We are seeking a lawyer with at least 10 years of experience for in-house collaboration on civil, administrative, and commercial cases. Letters of recommendation are appreciated at the interview. Hours: 9:30 a.m. – 7:00 p.m. Applications accepted until 30/06/2026."
+        "summary": "We are seeking a lawyer with at least 10 years of experience for in-house collaboration on civil, administrative, and commercial cases. Letters of recommendation are appreciated at the interview. Hours: 9:30 a.m. – 7:00 p.m."
       }
     ],
     "apply_btn": "Apply Now",
@@ -254,5 +281,76 @@
       "btn": "Send Your CV",
       "subject": "Spontaneous Application"
     }
+  },
+  "Privacy": {
+    "hero": {
+      "return_btn": "Return Home",
+      "title": "Privacy Policy",
+      "title_b": "Your Data, Protected",
+      "text": "This page explains which personal data we collect through this website, why we collect it, and the rights you have under the General Data Protection Regulation (GDPR)."
+    },
+    "updated": "Last updated: December 2026",
+    "sections": [
+      {
+        "title": "Who is responsible for your data",
+        "paragraphs": [
+          "The data controller is the law firm Damouli Stefanopoulou Antonopoulou & Associates, 3 Karystou & Iteas, 11523 Athens, Greece.",
+          "For any question about this policy or your personal data, write to info@damoulilawfirm.com or call +30 210 6930376."
+        ]
+      },
+      {
+        "title": "What data we collect",
+        "paragraphs": [
+          "Contact form: your name, email address, phone number (if you provide it), the subject and the content of your message.",
+          "Job applications: the CV and any other information you choose to send us by email.",
+          "Technical data: when you visit the website, our hosting provider processes your IP address and basic request information in order to deliver the pages and keep the service secure."
+        ]
+      },
+      {
+        "title": "Why we use it and on what legal basis",
+        "paragraphs": [
+          "We use the data you send us to answer your enquiry and, where relevant, to take steps at your request before entering into an engagement (Article 6(1)(b) GDPR).",
+          "We also rely on our legitimate interest in responding to people who contact us and in operating a secure, working website (Article 6(1)(f) GDPR).",
+          "We do not use your data for advertising and we do not sell it."
+        ]
+      },
+      {
+        "title": "Cookies and analytics",
+        "paragraphs": [
+          "This website does not use advertising or tracking cookies, which is why you are not shown a cookie banner.",
+          "We measure visits and page performance with Vercel Web Analytics and Vercel Speed Insights. These tools work without cookies, do not follow you across other websites and only give us aggregated statistics."
+        ]
+      },
+      {
+        "title": "Who receives your data",
+        "paragraphs": [
+          "Vercel Inc. hosts the website and provides the statistics described above.",
+          "Google provides the email service through which contact form messages reach us. The client reviews shown on the home page, and the reviewers' profile pictures, are loaded from Google.",
+          "The map in the footer loads its images from OpenStreetMap, and the language flags are loaded from the jsDelivr content network. Your browser connects to these services directly, so they receive your IP address.",
+          "Some of these providers may process data outside the European Economic Area. In that case the transfer is covered by the safeguards the GDPR requires, such as the European Commission's standard contractual clauses."
+        ]
+      },
+      {
+        "title": "How long we keep it",
+        "paragraphs": [
+          "We keep enquiries only for as long as needed to handle them. If you become a client, your data is then kept for the period required by the legal and professional rules that apply to lawyers.",
+          "Job applications are kept for as long as the recruitment process requires, unless you agree that we may keep them longer."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "paragraphs": [
+          "You have the right to access your data, to have it corrected or erased, to restrict or object to its processing, and to receive it in a portable format.",
+          "To exercise any of these rights, write to info@damoulilawfirm.com. We will reply within one month.",
+          "You also have the right to lodge a complaint with the Hellenic Data Protection Authority (www.dpa.gr)."
+        ]
+      },
+      {
+        "title": "Changes to this policy",
+        "paragraphs": [
+          "We may update this policy when the website or the law changes. The date at the top of the page shows the latest version."
+        ]
+      }
+    ]
   }
 }

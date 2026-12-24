@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next'
+import { ANNULMENT_PATH } from '@/lib/routes'
 
 const BASE_URL = 'https://damoulilawfirm.com'
 const locales = ['en', 'gr', 'fr'] as const
-const pages = ['advisory', 'responsibilities', 'communication', 'careers'] as const
+const pages = ['advisory', 'responsibilities', 'communication', 'careers', 'privacy', ANNULMENT_PATH] as const
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const lastModified = new Date()

@@ -55,13 +55,13 @@ The app uses Next.js App Router with locale-based routing handled by `next-intl`
 Components are organized by feature/section in `src/components/`:
 - **Content**: Hero/landing section
 - **SubContent**: Secondary content sections
-- **Areas**: Practice areas cards (6 cards, green styling)
+- **Areas**: Practice areas cards (7 cards)
 - **Experience**: Stats/metrics (established date, cases won, partners, clients)
 - **Forms**: Contact form with nodemailer integration
 - **Reviews**: Google reviews display
 - **Header/Footer**: Navigation and footer
 - **Map**: Google Maps integration (react-leaflet and @react-google-maps/api)
-- **Utility Components**: Button, Cards, Loader, Spinner, SmoothScroll, Strategy, RatingCard
+- **Utility Components**: Button, Loader, Spinner, SmoothScroll, Strategy, RatingCard
 
 **Dynamic Imports**: Heavy components (SubContent, Areas, Experience, Reviews, Forms) are dynamically imported in the home page for performance.
 
@@ -107,7 +107,7 @@ The `API_URL` is hard-coded in `next.config.mjs` for Vercel deployments.
 
 ### Styling & Configuration
 
-- **Tailwind CSS** with custom gradients (`gradient-radial`, `gradient-conic`)
+- **Tailwind CSS**; the design tokens (navy, brass, paper, stone, ink) and the two typefaces live in `tailwind.config.ts` and `src/app/[locale]/layout.tsx`. Both typefaces (Commissioner, Noto Serif Display) cover Greek
 - **PostCSS** for CSS processing
 - **FontAwesome** icons (@fortawesome/react-fontawesome)
 - **Animations**: Framer Motion, React Spring for smooth transitions

@@ -37,7 +37,12 @@ export default function middleware(request: NextRequest) {
 
         // The locale comes from the URL prefix, the saved cookie or
         // geolocation — never from the browser's Accept-Language header
-        localeDetection: false
+        localeDetection: false,
+
+        // next-intl would emit hreflang="gr" in a Link header, which is not a
+        // valid language code. The pages set their own hreflang tags instead
+        // (see src/lib/seo.ts), mapping /gr to "el".
+        alternateLinks: false
     })(request);
 }
 

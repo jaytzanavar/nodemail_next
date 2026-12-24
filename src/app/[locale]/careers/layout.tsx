@@ -1,10 +1,17 @@
-import { Metadata } from 'next';
 import React from 'react'
+import { getTranslations } from 'next-intl/server';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-    title: "Careers — Damouli Law Firm",
-    description: "Join Damouli Law Firm. Explore our open positions and build your legal career with our team.",
-};
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
+    const t = await getTranslations({ locale, namespace: 'Metadata.pages.careers' });
+
+    return buildPageMetadata({
+        locale,
+        path: 'careers',
+        title: t('title'),
+        description: t('description')
+    });
+}
 
 const CareersLayout = ({ children }: { children: React.ReactNode }) => {
     return (
