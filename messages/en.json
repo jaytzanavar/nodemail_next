@@ -22,7 +22,7 @@
       "value": "advisory"
     },
     "communication": {
-      "title": "Communication",
+      "title": "Contact",
       "value": "communication"
     },
     "firmLine1": "Damouli Stefanopoulou",
@@ -36,17 +36,23 @@
     },
     "akyrotikes-ypotheseis": {
       "title": "Annulment Cases"
+    },
+    "evropaiko-dikaio": {
+      "title": "European Law"
+    },
+    "dikaio-ktimatologiou": {
+      "title": "Cadastre Law"
     }
   },
   "Metadata": {
     "title": "Damouli Stefanopoulou Antonopoulou & Associates | Law Firm in Athens",
     "subtitle": "We are the law firm that you are searching for when in legal trouble",
-    "description": "Athens law firm established in 2010. Advice and court representation in civil, administrative, contract, employment, insurance and real estate law.",
-    "keywords": "Law firm, Legal counsel,Business law,Civil litigation,Insurance defense,Legal expertise,Legal solutions,Trusted attorneys,Client success,Damouli Stefanopoulou Antonopoulou and associates Law Firm",
+    "description": "Athens law firm established in 2010. Advice and court representation in civil, administrative, contract, employment and real estate law.",
+    "keywords": "Law firm, Legal counsel,Business law,Civil litigation,Legal expertise,Legal solutions,Trusted attorneys,Client success,Damouli Stefanopoulou Antonopoulou and associates Law Firm",
     "pages": {
       "advisory": {
         "title": "Practice Areas & Legal Advisory | Damouli Law Firm",
-        "description": "Legal advice and representation in civil, administrative, contract, insurance, employment, corporate and real estate law from our Athens office."
+        "description": "Legal advice and representation in civil, administrative, contract, employment, corporate and real estate law from our Athens office."
       },
       "responsibilities": {
         "title": "Our Approach & Expertise | Damouli Law Firm",
@@ -71,13 +77,12 @@
     "eyebrow": "Attorneys at Law",
     "scroll": "Scroll down",
     "prompt": "Reputation. Respect. Result.",
-    "hero": "We know what it means to defend your rights. We work with people, for people, and with full respect for the law. Contact us for more details.",
-    "sub": "",
-    "button-c": "Consult us",
+    "hero": "Civil and administrative litigation lawyers in Athens. We tell you plainly where your case stands and what it will take to defend your rights.",
+    "button-c": "Book a consultation",
     "button-areas": "Our Practice Areas",
     "stats": {
       "s1_n": "20+",
-      "s1_l": "Years of counsel",
+      "s1_l": "Years of legal practice",
       "s2_n": "98%",
       "s2_l": "Cases won",
       "s3_n": "9,000+",
@@ -86,7 +91,7 @@
     "alt_img": "Damouli Stefanopoulou Antonopoulou and associates law firm background image in content"
   },
   "SubContent": {
-    "title": "Why You Can Trust Damouli Stefanopoulou Antonopoulou and associates Law Firm,",
+    "title": "Why clients trust us",
     "title_strong": "Our Values",
     "description": "We value justice, honesty and time. We are always at your service as we are in charge of your defence. Any detail will be noticed and it can be essential for your case. During our work we gathered a team of devoted experts with rich experience in juridical help. We put a great emphasis on business law, because in today’s rapidly-changing environment, people require assistance in business spheres. Our experience allows us to be confident and stand by our words. Our company was established in 2010. Our members and associates are litigation lawyers with extensive experience, each in their respective field, primarily in civil and administrative law. We have proved our competence and had many satisfied clients. We expanded our activity and started providing many other juridical services to meet wider clients needs.",
     "card1": {
@@ -97,30 +102,37 @@
       "title": "Civil Litigation",
       "text": "We advocate for our clients, seeking a fair resolution within a reasonable timeframe."
     },
-    "card3": {
-      "title": "Insurance Defence",
-      "text": "Insurance matters require excellent knowledge and sound judgement."
-    },
     "read_more": "Read more",
     "badge_n": "Est. 2010",
     "badge_l": "Athens, Greece",
-    "lead": "We value justice, honesty and time. Any detail will be noticed — and it can prove essential to your case. Our associates are litigation lawyers with deep experience, each in their field, primarily in civil and administrative law.",
-    "pill1": "Civil & Administrative",
-    "pill2": "Business Law",
-    "pill3": "Insurance Defence",
+    "lead": "Every case is, first of all, a person’s story. We speak to you honestly and give your case the time it needs, because a small detail often makes the difference. Our associates are litigation lawyers with deep experience, each in their own field, primarily in civil and administrative law.",
+    "pill1": "Civil Law",
+    "pill2": "Administrative Law",
+    "pill3": "Commercial Law",
+    "pill4": "Land Registry Law",
+    "pill5": "European Law",
     "eyebrow": "About Us",
     "alt_img": "Law library bookshelves at Damouli Stefanopoulou Antonopoulou and associates law firm office"
   },
+  "Philosophy": {
+    "eyebrow": "Our philosophy",
+    "quote": "κρατίστη τῶν ἀρετῶν εἶναι δοκεῖ ἡ δικαιοσύνη",
+    "translation": "Justice is held to be the greatest of the virtues.",
+    "source": "Aristotle, Nicomachean Ethics, Book V",
+    "btn": "Our approach"
+  },
   "Experience": {
-    "title": "20 Years Of Experience In Various Cases",
-    "subtitle": "At our law firm, we are committed to providing high-standard services at affordable prices, serving clients throughout the country. Instead of impersonal treatment, we offer honesty and clear terms of cooperation. Every case receives the same care and method, from the first meeting to the final outcome.",
-    "est": "Company Established ",
+    "title": "Over 20 years in practice, a firm since 2010",
+    "subtitle": "At our law firm, we are committed to providing high-standard services for reasonable fees, serving clients throughout the country. Instead of impersonal treatment, we offer honesty and clear terms of cooperation. Every case receives the same care and method, from the first meeting to the final outcome.",
+    "est": "Founded",
     "cases_won": "Cases won",
-    "business_partners": "Business Partners",
-    "trusting_clients": "Trusting clients"
+    "business_partners": "Business partners",
+    "trusting_clients": "Clients who trust us"
   },
   "Areas": {
     "title": "Practice Areas",
+    "group0": "Private law",
+    "group1": "State, work and business",
     "card0": {
       "title": "Civil Law",
       "text": "Comprehensive legal support in family, contract, and property law matters, dedicated to the full protection of your rights."
@@ -134,20 +146,16 @@
       "text": "Secure drafting, review, and negotiation of private agreements and property contracts, tailored to your interests."
     },
     "card3": {
-      "title": "Insurance Defence",
-      "text": "Comprehensive defence strategies for insurance-related claims"
+      "title": "Employment Law",
+      "text": "Drafting and review of employment agreements, representation in disputes, and workplace compliance advice."
     },
     "card4": {
-      "title": "Employment Law",
-      "text": "Employment agreements, disputes, and workplace compliance solutions"
+      "title": "Corporate Transactions",
+      "text": "Guidance on mergers, acquisitions, and corporate restructuring, from the first negotiation to signing."
     },
     "card5": {
-      "title": "Corporate Transactions",
-      "text": "M&A guidance, acquisitions, and corporate restructuring expertise"
-    },
-    "card6": {
       "title": "Real Estate Law",
-      "text": "Property transactions, leasing, and real estate dispute resolution"
+      "text": "Support in property transactions and leases, and resolution of real estate disputes."
     }
   },
   "Communication": {
@@ -178,29 +186,37 @@
     "title": "Send us a Message",
     "name": "Full Name",
     "email": "Email Address",
-    "phone": "Phone Number",
+    "phone": "Phone Number (optional)",
     "subject": "Subject",
     "message": "Message",
     "btn": "Send Message",
-    "success": "Message sent successfully!",
-    "error": "Error sending message",
+    "success": "Thank you. Your message has been sent and we will reply within 24 hours, Monday to Friday.",
+    "error": "Your message could not be sent. Please try again, or call us on +30 210 6930376.",
     "required": "This field is required",
-    "invalid_email": "Invalid email address"
+    "invalid_email": "Invalid email address",
+    "home_subtitle": "Tell us briefly about your matter. What you write stays confidential."
   },
   "Reviews": {
     "title": "Client reviews",
     "gvu": "Google Verified User",
-    "userR": "User Rating"
+    "userR": "User Rating",
+    "based_on": "Based on {count} ratings on Google",
+    "all": "All reviews on Google",
+    "more": "Read the full review",
+    "less": "Show less",
+    "rating_label": "Rated {rating} out of 5",
+    "load_more": "More reviews",
+    "shown": "Showing {shown} of {total}"
   },
   "Footer": {
-    "brand": "Damouli Stefanopoulou Antonopoulou and associates Law Firm",
-    "text": "Your reliable protection in legal matters. Our expertise allows us to solve problems of any complexity.",
+    "brand": "Damouli Stefanopoulou Antonopoulou & Associates Law Firm",
+    "text": "Law firm in Athens. Advice and court representation in civil, administrative and commercial law since 2010.",
     "contact": "Contact Info",
     "email": "Email",
     "wh": "Working Hours",
     "days": "Mon – Fri",
     "address": "Address",
-    "addr_name": "Karystou 3 & Iteas, Athens",
+    "addr_name": "3 Karystou & Iteas, Athens",
     "privacy": "Privacy Policy",
     "annulment": "Annulment Cases"
   },
@@ -275,7 +291,7 @@
         "title": "Associate Lawyer — Civil & Administrative Law",
         "type": "Full-time",
         "location": "3 Karystou St., Athens, Greece",
-        "summary": "We are seeking a lawyer with at least 10 years of experience for in-house collaboration on civil, administrative, and commercial cases. Letters of recommendation are appreciated at the interview. Hours: 9:30 a.m. – 7:00 p.m."
+        "summary": "We are seeking a lawyer with at least 10 years of experience for in-house collaboration on civil, administrative, and commercial cases. Letters of recommendation are appreciated at the interview."
       }
     ],
     "apply_btn": "Apply Now",

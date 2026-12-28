@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Handle -->
+  <path d="M96,92 L96,68 L160,68 L160,92" fill="none" stroke="#A68059" stroke-width="12" stroke-linejoin="round"/>
+  <!-- Case Front & Side -->
+  <polygon points="44,104 148,156 148,218 44,166" fill="#061B30"/>
+  <polygon points="148,156 212,124 212,186 148,218" fill="#0B2C4D"/>
+  <polygon points="44,104 108,72 212,124 148,156" fill="#174673"/>
+  <!-- Straps & Clasps -->
+  <polygon points="88,126 100,132 100,194 88,188" fill="#A68059"/>
+  <polygon points="172,144 184,138 184,200 172,206" fill="#C8A47E"/>
+  <rect x="86" y="152" width="16" height="16" fill="#C8A47E"/>
+  <rect x="170" y="164" width="16" height="16" fill="#A68059"/>
+
+</svg>

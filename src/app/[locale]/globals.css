@@ -1,6 +1,7 @@
 /* Leaflet styles must load globally: the map component is lazy-loaded
    client-side and TS rejects css side-effect imports in .tsx files. */
 @import 'leaflet/dist/leaflet.css';
+@import 'lenis/dist/lenis.css';
 
 @tailwind base;
 @tailwind components;
@@ -14,6 +15,11 @@
 
   html.loaded {
     scroll-behavior: smooth;
+  }
+
+  /* Lenis eases the scroll itself; the native easing on top of it would lag */
+  html.lenis {
+    scroll-behavior: auto;
   }
 
   body {
@@ -40,4 +46,15 @@
 
 .no-scroll {
   overflow: hidden;
+}
+
+/* Timer bar of the home page practice carousel */
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }

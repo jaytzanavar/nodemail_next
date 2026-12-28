@@ -2,8 +2,8 @@ import React from 'react'
 import { useTranslations } from 'next-intl'
 import { buildFirmJsonLd, jsonLdScript } from '@/lib/seo'
 
-// The practice area cards shown on the home page (Areas.card0 … card6)
-const AREA_CARDS = [0, 1, 2, 3, 4, 5, 6]
+// The practice area cards shown on the home page (Areas.card0 … card5)
+const AREA_CARDS = [0, 1, 2, 3, 4, 5]
 
 /** Firm and website structured data, rendered on every page by the layout. */
 const FirmJsonLd = ({ locale }: { locale: string }) => {

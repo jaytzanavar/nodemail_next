@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <g id="laurel-left" fill="none" stroke-linecap="round">
+    <path d="M112 210 C60 198, 36 150, 44 96" stroke="#7D5D3C" stroke-width="5"/>
+    <path d="M108 202 C60 190, 40 146, 46 98" stroke="#A68059" stroke-width="3"/>
+    <path d="M98 196 L84 176 L94 180 Z" fill="#C8A47E"/>
+    <path d="M84 186 L68 164 L78 168 Z" fill="#A68059"/>
+    <path d="M72 172 L56 148 L66 154 Z" fill="#C8A47E"/>
+    <path d="M62 154 L46 130 L58 138 Z" fill="#A68059"/>
+    <path d="M54 134 L42 110 L52 120 Z" fill="#C8A47E"/>
+    <path d="M48 114 L42 94 L50 104 Z" fill="#A68059"/>
+  </g>
+  <g id="laurel-right" fill="none" stroke-linecap="round">
+    <path d="M144 210 C196 198, 220 150, 212 96" stroke="#7D5D3C" stroke-width="5"/>
+    <path d="M148 202 C196 190, 216 146, 210 98" stroke="#A68059" stroke-width="3"/>
+    <path d="M158 196 L172 176 L162 180 Z" fill="#C8A47E"/>
+    <path d="M172 186 L188 164 L178 168 Z" fill="#A68059"/>
+    <path d="M184 172 L200 148 L190 154 Z" fill="#C8A47E"/>
+    <path d="M194 154 L210 130 L198 138 Z" fill="#A68059"/>
+    <path d="M202 134 L214 110 L204 120 Z" fill="#C8A47E"/>
+    <path d="M208 114 L214 94 L206 104 Z" fill="#A68059"/>
+  </g>
+  <g id="scales-isometric">
+    <!-- Base -->
+    <polygon points="128,180 162,196 128,212 94,196" fill="#174673"/>
+    <polygon points="94,196 128,212 128,220 94,204" fill="#061B30"/>
+    <polygon points="128,212 162,196 162,204 128,220" fill="#0B2C4D"/>
+    <!-- Central Pillar -->
+    <polygon points="120,66 128,70 128,194 120,190" fill="#061B30"/>
+    <polygon points="128,70 136,66 136,190 128,194" fill="#174673"/>
+    <!-- Finial -->
+    <polygon points="128,36 136,56 128,66 120,56" fill="#0B2C4D"/>
+    <polygon points="128,36 136,56 128,66" fill="#174673"/>
+    <!-- Beam -->
+    <path d="M68,94 L128,64 L188,94 L188,104 L128,74 L68,104 Z" fill="#0B2C4D"/>
+    <path d="M68,94 L128,64 L128,74 L68,104 Z" fill="#061B30"/>
+    <path d="M128,64 L188,94 L188,104 L128,74 Z" fill="#174673"/>
+    <!-- Left Pan -->
+    <line x1="76" y1="98" x2="54" y2="148" stroke="#061B30" stroke-width="3"/>
+    <line x1="76" y1="98" x2="98" y2="148" stroke="#174673" stroke-width="3"/>
+    <polygon points="76,138 104,150 76,162 48,150" fill="#174673"/>
+    <polygon points="48,150 76,162 76,168 48,156" fill="#061B30"/>
+    <polygon points="76,162 104,150 104,156 76,168" fill="#0B2C4D"/>
+    <!-- Right Pan -->
+    <line x1="180" y1="98" x2="158" y2="148" stroke="#061B30" stroke-width="3"/>
+    <line x1="180" y1="98" x2="202" y2="148" stroke="#174673" stroke-width="3"/>
+    <polygon points="180,138 208,150 180,162 152,150" fill="#174673"/>
+    <polygon points="152,150 180,162 180,168 152,156" fill="#061B30"/>
+    <polygon points="180,162 208,150 208,156 180,168" fill="#0B2C4D"/>
+  </g>
+
+</svg>

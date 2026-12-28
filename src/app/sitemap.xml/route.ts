@@ -1,6 +1,7 @@
 import { LOCALES, SITE_URL, languageTag } from '@/lib/seo'
-import { ANNULMENT_PATH } from '@/lib/routes'
+import { ANNULMENT_PATH, AREA_PATHS, CADASTRE_PATH, EU_LAW_PATH } from '@/lib/routes'
 import { getAnnulmentContent } from '@/content/annulment'
+import { getPracticeContent } from '@/content/practice'
 
 // Written by hand instead of with app/sitemap.ts because the installed Next.js
 // (14.1) cannot emit the hreflang links that tie the three language versions
@@ -15,6 +16,9 @@ const PAGES: { path: string, priority: string, lastModified?: string }[] = [
     { path: '', priority: '1.0' },
     { path: 'advisory', priority: '0.9' },
     { path: ANNULMENT_PATH, priority: '0.9', lastModified: getAnnulmentContent('gr').updatedISO },
+    { path: EU_LAW_PATH, priority: '0.9', lastModified: getPracticeContent(EU_LAW_PATH, 'gr').updatedISO },
+    { path: CADASTRE_PATH, priority: '0.9', lastModified: getPracticeContent(CADASTRE_PATH, 'gr').updatedISO },
+    ...AREA_PATHS.map((path) => ({ path, priority: '0.8', lastModified: getPracticeContent(path, 'gr').updatedISO })),
     { path: 'communication', priority: '0.8' },
     { path: 'responsibilities', priority: '0.7' },
     { path: 'careers', priority: '0.4' },

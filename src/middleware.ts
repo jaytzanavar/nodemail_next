@@ -1,5 +1,6 @@
 import createMiddleware from 'next-intl/middleware';
-import type { NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
+import { ADVISORY_PATH, AREA_PATHS } from '@/lib/routes';
 
 // A list of all locales that are supported
 const locales = ['en', 'gr', 'fr'];
@@ -11,6 +12,10 @@ const COUNTRY_LOCALES: { [country: string]: string } = {
     FR: 'fr',
     CH: 'fr'
 };
+
+// Slugs that exist under /[locale]/advisory/
+const AREA_SLUGS = AREA_PATHS.map((path) => path.slice(ADVISORY_PATH.length + 1));
+const AREA_URL = new RegExp(`^/(?:${locales.join('|')})/${ADVISORY_PATH}/([^/]+)/?$`);
 
 function detectLocale(request: NextRequest): string {
     // A locale the user explicitly picked earlier wins over geolocation
@@ -29,6 +34,14 @@ function detectLocale(request: NextRequest): string {
 }
 
 export default function middleware(request: NextRequest) {
+    // An unknown practice area is sent to the catch-all route, which answers
+    // with a 404 status. Left to the page, notFound() would run after
+    // loading.tsx has started the response, and the status would stay 200.
+    const area = request.nextUrl.pathname.match(AREA_URL)?.[1];
+    if (area && !AREA_SLUGS.includes(area)) {
+        return NextResponse.rewrite(new URL('/not-found/practice-area', request.url));
+    }
+
     return createMiddleware({
         locales,
 

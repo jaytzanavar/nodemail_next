@@ -1,37 +1,56 @@
 import React from 'react'
-import Link from 'next/link'
-import Icon from '@/components/Icon/Icon'
+import { getTranslations } from 'next-intl/server'
+import FeaturedCarousel, { FeaturedSlide } from './FeaturedCarousel'
 import { getAnnulmentContent } from '@/content/annulment'
-import { ANNULMENT_PATH } from '@/lib/routes'
+import { getFeaturedContent } from '@/content/featured'
+import { getPracticeContent } from '@/content/practice'
+import { ANNULMENT_PATH, CADASTRE_PATH, CIVIL_PATH, EU_LAW_PATH } from '@/lib/routes'
 
-// Home page section that introduces, and links to, the annulment page
-const AnnulmentTeaser = ({ locale }: { locale: string }) => {
-    const { teaser } = getAnnulmentContent(locale)
+// Slide for a practice page: its hero copy and its first four service groups
+function practiceSlide(path: string, locale: string): FeaturedSlide {
+    const { hero, services } = getPracticeContent(path, locale)
+    return {
+        tab: hero.title,
+        eyebrow: hero.title_b,
+        title: hero.title,
+        text: hero.text,
+        points: services.groups.slice(0, 4).map(({ icon, title }) => ({ icon, label: title })),
+        btn: services.title,
+        href: `/${locale}/${path}`,
+    }
+}
 
-    return (
-        <div className='w-full bg-navy-900 px-4 sm:px-6 lg:px-10 py-16 lg:py-20'>
-            <div className='mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16'>
-                <div>
-                    <p className='mb-4 text-base font-semibold text-brass-300'>{teaser.eyebrow}</p>
-                    <h2 className='font-display text-[28px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.15] tracking-tight text-white'>{teaser.title}</h2>
-                    <p className='mt-5 max-w-xl text-[18px] leading-relaxed text-white/80'>{teaser.text}</p>
-                    <Link href={`/${locale}/${ANNULMENT_PATH}`}
-                        className='mt-8 inline-flex items-center gap-2 rounded-lg bg-brass-500 px-6 py-3.5 text-[17px] font-semibold text-navy-950 transition-colors duration-200 hover:bg-brass-400'>
-                        {teaser.btn}
-                        <Icon name='arrow-right' className='h-[17px] w-[17px]' />
-                    </Link>
-                </div>
-                <ul className='divide-y divide-white/15 border-y border-white/15'>
-                    {teaser.points.map(({ icon, label }) => (
-                        <li key={label} className='flex items-center gap-4 py-4 text-[19px] font-medium text-white'>
-                            <Icon name={icon} className='h-5 w-5 text-brass-300' />
-                            {label}
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        </div>
-    )
+// Home page section that introduces the annulment page and, in turn, cadastre
+// law, civil law and European law. The slides change every 30 seconds.
+const AnnulmentTeaser = async ({ locale }: { locale: string }) => {
+    const annulment = getAnnulmentContent(locale)
+    const featured = getFeaturedContent(locale)
+    const areas = await getTranslations({ locale, namespace: 'Areas' })
+
+    const slides: FeaturedSlide[] = [
+        {
+            tab: annulment.hero.title,
+            eyebrow: annulment.teaser.eyebrow,
+            title: annulment.teaser.title,
+            text: annulment.teaser.text,
+            points: annulment.teaser.points,
+            btn: annulment.teaser.btn,
+            href: `/${locale}/${ANNULMENT_PATH}`,
+        },
+        practiceSlide(CADASTRE_PATH, locale),
+        {
+            tab: areas('card0.title'),
+            eyebrow: featured.civil.eyebrow,
+            title: areas('card0.title'),
+            text: featured.civil.text,
+            points: featured.civil.points,
+            btn: featured.civil.btn,
+            href: `/${locale}/${CIVIL_PATH}`,
+        },
+        practiceSlide(EU_LAW_PATH, locale),
+    ]
+
+    return <FeaturedCarousel slides={slides} label={featured.label} pause={featured.pause} play={featured.play} />
 }
 
 export default AnnulmentTeaser

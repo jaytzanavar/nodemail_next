@@ -6,10 +6,10 @@ import logo from '../../../public/design/logo-mark.png';
 import styles from './Header.module.css';
 import { useTranslations } from "next-intl";
 import ReactCountryFlag from 'react-country-flag'
-import { AnimatePresence, useAnimation, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useRouter, usePathname } from 'next/navigation';
 import Icon from '@/components/Icon/Icon';
-import { ANNULMENT_PATH } from '@/lib/routes';
+import { ANNULMENT_PATH, CADASTRE_PATH, EU_LAW_PATH } from '@/lib/routes';
 
 type countryType = { [key: string]: string }
 
@@ -24,32 +24,35 @@ const Header = ({ locale }: { locale: string }) => {
   const t = useTranslations('Header')
   const navItems: { key: string; children?: string[] }[] = [
     { key: 'responsibilities' },
-    { key: 'advisory', children: [ANNULMENT_PATH] },
+    { key: 'advisory', children: [ANNULMENT_PATH, EU_LAW_PATH, CADASTRE_PATH] },
     { key: 'communication', children: ['careers'] },
   ];
   const router = useRouter();
   const pathname = usePathname();
-  const burgerControls = useAnimation();
 
   const isActive = (key: string) =>
     pathname === `/${locale}/${key}` || pathname?.startsWith(`/${locale}/${key}/`);
 
 
   useEffect(() => {
-    if (openBurger) {
-      burgerControls.start("visible")
+    document.body.classList.toggle('no-scroll', openBurger);
+    return () => document.body.classList.remove('no-scroll');
+  }, [openBurger]);
 
-      document.body.classList.add('no-scroll');
-    }
-    else {
-      burgerControls.start("hidden")
-
-      document.body.classList.remove('no-scroll');
-    }
-
-  }, [openBurger, burgerControls]);
-
-
+  // The burger menu only exists below the lg breakpoint; close it if the
+  // window grows past that, and let Escape dismiss it.
+  useEffect(() => {
+    if (!openBurger) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => desktop.matches && setOpenBurger(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenBurger(false);
+    desktop.addEventListener('change', onChange);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      desktop.removeEventListener('change', onChange);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [openBurger]);
 
   const selectLocale = (loc: string) => {
     const newLocale = loc === 'gb' ? 'en' : loc;
@@ -62,48 +65,48 @@ const Header = ({ locale }: { locale: string }) => {
   }
 
   const listVariants = {
-    closed: {
-      x: "100vw"
-    },
-    opened: {
-      x: 0,
-      transition: {
-        staggerChildren: 0.25
-      }
-    }
+    closed: {},
+    opened: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } }
   }
 
   const itemListVariant = {
-    closed: {
-      x: -10,
-      opacity: 0
-    },
-    opened: {
-      x: 0,
-      opacity: 1
-    }
+    closed: { y: -6, opacity: 0 },
+    opened: { y: 0, opacity: 1 }
   }
 
-  const langPillClass = 'inline-flex items-center gap-2 rounded-full border border-stone-200 bg-paper px-4 py-[7px] text-[15px] font-semibold text-ink-700 transition-colors duration-200 hover:border-stone-300 hover:bg-white'
+  // One row style for every dropdown (page sub-menus and languages)
+  const dropdownPanelClass = 'min-w-[12rem] rounded-lg border border-stone-200 bg-white py-1.5 shadow-lg'
+  const dropdownItemClass = 'flex w-full items-center gap-2.5 whitespace-nowrap px-4 py-2.5 text-base transition-colors duration-150 hover:bg-paper focus-visible:bg-paper focus-visible:outline-none'
+
+  // At rest the language button is a 44px circle holding only the round flag
+  // (9px padding + 1px border each side of a 24px flag). On hover, keyboard
+  // focus, or while its menu is open, the label and caret slide out and it
+  // becomes a pill.
+  const langPillClass = 'group inline-flex h-11 items-center rounded-full border border-stone-200 bg-paper px-[9px] text-[15px] font-semibold text-ink-700 transition-colors duration-200 hover:border-stone-300 hover:bg-white'
+  const langLabelOpen = 'ml-2 max-w-[5rem] pr-1.5 opacity-100'
+  const langLabelClosed = 'ml-0 max-w-0 pr-0 opacity-0 group-hover:ml-2 group-hover:max-w-[5rem] group-hover:pr-1.5 group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[5rem] group-focus-visible:pr-1.5 group-focus-visible:opacity-100'
 
   const LangDropdown = ({ flagSize }: { flagSize: string }) => (
     <div className='relative'>
-      <button className={langPillClass} onClick={() => setCountryToggle(prev => !prev)}>
+      <button type='button' aria-expanded={countryToggle} aria-label={t(currentLocale.toLocaleLowerCase())} className={langPillClass} onClick={() => setCountryToggle(prev => !prev)}>
         <ReactCountryFlag
           countryCode={currentLocale === 'en' ? 'gb' : currentLocale}
           svg
           style={{
             width: flagSize,
             height: flagSize,
-            borderRadius: '3px',
-            objectFit: 'cover'
+            borderRadius: '9999px',
+            objectFit: 'cover',
+            flexShrink: 0
           }}
           title={t(currentLocale.toLocaleLowerCase())}
         />
-        <span className='uppercase'>
-          {currentLocale === 'FR' ? 'Fr' : currentLocale === 'GR' ? 'El' : 'En'}
+        <span className={`flex items-center gap-2 overflow-hidden transition-all duration-300 ease-out motion-reduce:transition-none ${countryToggle ? langLabelOpen : langLabelClosed}`}>
+          <span className='uppercase'>
+            {currentLocale === 'FR' ? 'Fr' : currentLocale === 'GR' ? 'ΕΛ' : 'En'}
+          </span>
+          <Icon name='chevron-down' className={`h-3 w-3 shrink-0 text-ink-500 transition-transform duration-200 ${countryToggle ? 'rotate-180' : ''}`} />
         </span>
-        <Icon name='chevron-down' className={`h-3 w-3 text-ink-500 transition-transform duration-200 ${countryToggle ? 'rotate-180' : ''}`} />
       </button>
 
       <AnimatePresence>
@@ -115,11 +118,11 @@ const Header = ({ locale }: { locale: string }) => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.95 }}
               transition={{ duration: 0.15, ease: "easeOut" }}
-              className='absolute top-full right-0 z-50 mt-2 min-w-[9rem] origin-top-right rounded-lg border border-stone-200 bg-white py-1 shadow-lg'>
+              className={`absolute top-full right-0 z-50 mt-2 origin-top-right ${dropdownPanelClass}`}>
               <ul className='w-full'>{
                 Object.keys(DEFAULT_COUNTRIES).filter(ct => ct.toLocaleLowerCase() !== currentLocale.toLocaleLowerCase()).map(loc => (
                   <li key={loc}>
-                    <button className='flex w-full items-center gap-2 px-5 py-2 text-base font-medium text-ink-700 hover:bg-paper transition-colors duration-150' onClick={() => selectLocale(loc)}>
+                    <button type='button' className={`${dropdownItemClass} font-medium text-ink-700`} onClick={() => selectLocale(loc)}>
                       <ReactCountryFlag
                         countryCode={loc}
                         svg
@@ -146,36 +149,43 @@ const Header = ({ locale }: { locale: string }) => {
 
   return (
     <header className='sticky top-0 z-50 bg-paper border-b border-stone-200 shadow-header'>
-      <nav className='relative z-20 mx-auto flex h-16 lg:h-[78px] max-w-[1200px] items-center justify-between gap-3 lg:gap-6 px-4 sm:px-6 lg:px-10'>
+      <nav className='relative z-20 mx-auto flex h-[72px] lg:h-24 max-w-[1440px] items-center justify-between gap-3 lg:gap-6 px-4 sm:px-6 lg:px-10'>
         {/* Logo + Business Name */}
-        <Link locale={locale} href={'/' + locale} aria-label={`${t('firmLine1')} ${t('firmLine2')}`} className='flex shrink-0 items-center gap-3'>
-          <Image className='h-9 lg:h-[42px] w-auto' placeholder='blur' src={logo} alt='' />
-          <span className='hidden min-[480px]:flex flex-col text-[17px] xl:text-[19px] font-bold leading-[1.25] tracking-[-0.01em] text-navy-900'>
-            <span className='whitespace-nowrap'>{t('firmLine1')}</span>
-            <span className='whitespace-nowrap'>{t('firmLine2')}</span>
-          </span>
-        </Link>
+        {/* On desktop the logo and the actions each take an equal share of
+            the row (lg:flex-1), which keeps the nav links centred. */}
+        <div className='flex shrink-0 lg:flex-1'>
+          <Link locale={locale} href={'/' + locale} aria-label={`${t('firmLine1')} ${t('firmLine2')}`} className='flex shrink-0 items-center gap-3'>
+            <Image className='h-9 lg:h-[42px] w-auto' placeholder='blur' src={logo} alt='' />
+            <span className='hidden min-[480px]:flex flex-col text-[17px] xl:text-[19px] font-bold leading-[1.25] tracking-[-0.01em] text-navy-900'>
+              <span className='whitespace-nowrap'>{t('firmLine1')}</span>
+              <span className='whitespace-nowrap'>{t('firmLine2')}</span>
+            </span>
+          </Link>
+        </div>
 
-        {/* Desktop nav */}
-        <ul className='hidden lg:flex items-center gap-7'>
+        {/* Desktop nav, centred. Each link carries its own 12px side padding
+            (a wider hover target). */}
+        <ul className='hidden lg:flex items-center gap-1'>
           {navItems.map((item) => (
             <li key={locale + '/' + item.key} className='relative group'>
               <Link locale={locale} aria-current={isActive(item.key) ? 'page' : undefined}
-                className={`relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[17px] transition-colors duration-200 hover:text-navy-900
-                  after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:bg-brass-500 after:transition-transform after:duration-300 after:ease-lift
-                  ${isActive(item.key) ? 'font-semibold text-navy-900 after:scale-x-100' : 'font-medium text-ink-700 after:scale-x-0 hover:after:scale-x-100'}`}
+                className={`relative inline-flex h-11 items-center gap-1.5 whitespace-nowrap px-3 text-[17px] transition-colors duration-200 hover:text-navy-900
+                  after:absolute after:bottom-1.5 after:left-3 after:right-3 after:h-0.5 after:origin-left after:bg-brass-500 after:transition-transform after:duration-300 after:ease-lift
+                  ${isActive(item.key) ? 'font-semibold text-navy-900 after:scale-x-100' : 'font-medium text-ink-700 after:scale-x-0 hover:after:scale-x-100 group-focus-within:after:scale-x-100'}`}
                 href={`/${locale}/${item.key}`}>
                 {t(`${item.key}.title`)}
-                {item.children && <Icon name='chevron-down' className='h-3 w-3 text-ink-500 transition-transform duration-200 group-hover:rotate-180' />}
+                {item.children && <Icon name='chevron-down' className='h-3 w-3 text-ink-500 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180' />}
               </Link>
 
+              {/* -left-[5px] + 1px border + 16px row padding = the link's 12px,
+                  so the sub-menu text lines up under its parent label */}
               {item.children &&
-                <div className='invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100'>
-                  <ul className='min-w-[12rem] rounded-lg border border-stone-200 bg-white py-1 shadow-lg'>
+                <div className='invisible absolute -left-[5px] top-full z-50 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100'>
+                  <ul className={dropdownPanelClass}>
                     {item.children.map((child) => (
                       <li key={child}>
                         <Link locale={locale} aria-current={isActive(child) ? 'page' : undefined}
-                          className={`block px-5 py-2.5 text-base transition-colors duration-150 hover:bg-paper ${isActive(child) ? 'font-semibold text-navy-900' : 'font-medium text-ink-700'}`}
+                          className={`${dropdownItemClass} ${isActive(child) ? 'font-semibold text-navy-900' : 'font-medium text-ink-700'}`}
                           href={`/${locale}/${child}`}>
                           {t(`${child}.title`)}
                         </Link>
@@ -188,24 +198,26 @@ const Header = ({ locale }: { locale: string }) => {
           ))}
         </ul>
 
-        {/* Desktop actions: language pill + CTA */}
-        <div className='hidden lg:flex items-center gap-4'>
-          <LangDropdown flagSize='1.1rem' />
+        {/* Desktop actions: language pill + CTA (same 44px height) */}
+        <div className='hidden lg:flex lg:flex-1 items-center justify-end gap-3'>
+          <LangDropdown flagSize='1.5rem' />
           <Link locale={locale} href={`/${locale}/communication`}
-            className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-5 py-3 text-[17px] font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 '>
+            className='inline-flex h-11 items-center whitespace-nowrap rounded-lg bg-brass-500 px-5 text-[17px] font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600'>
             {t('cta')}
           </Link>
         </div>
 
-        {/* Mobile: language pill + burger */}
-        <div className='lg:hidden flex items-center gap-2'>
-          <LangDropdown flagSize='20px' />
+        {/* Mobile: language pill + burger. The burger is a 44px target; its
+            negative margin puts the icon itself on the page gutter. */}
+        <div className='lg:hidden flex items-center gap-1'>
+          <LangDropdown flagSize='1.5rem' />
           <button
             type='button'
             aria-label='Toggle menu'
             aria-expanded={openBurger}
+            aria-controls='mobile-menu'
             onClick={() => setOpenBurger(prev => !prev)}
-            className='relative -mr-2 p-2 text-navy-900 transition-colors duration-200 hover:text-brass-600'>
+            className='-mr-[9px] flex h-11 w-11 items-center justify-center text-navy-900 transition-colors duration-200 hover:text-brass-600'>
             <span className='relative block h-[18px] w-[26px]'>
               <span className={`${styles.menu_button_line} ${styles.top} ${openBurger ? styles.on_menu_top : ''}`}></span>
               <span className={`${styles.menu_button_line} ${styles.mid} ${openBurger ? styles.on_menu_mid : ''}`}></span>
@@ -216,47 +228,53 @@ const Header = ({ locale }: { locale: string }) => {
       </nav>
 
 
-      {/* Mobile slide-in menu */}
-      <motion.div
-        variants={{
-          hidden: { opacity: 0, x: 105, },
-
-          visible: { opacity: 1, x: 0, zIndex: 100 }
-        }}
-        transition={{ duration: .65 }}
-        initial="hidden"
-        animate={burgerControls}
-        className={`absolute lg:hidden top-16 z-60 left-0 ${openBurger && 'w-screen gap-8'} h-screen bg-paper flex flex-col items-center justify-center`}>
+      {/* Mobile menu: drops from under the header and fills the rest of the
+          screen. It scrolls on its own when the list is taller than the
+          viewport; the bottom padding keeps the last row clear of the edge. */}
+      <AnimatePresence>
         {openBurger &&
-          <motion.ul
-            className='flex flex-col items-center gap-10 font-medium'
-            variants={listVariants}
-            initial="closed"
-            animate="opened"
-            transition={{ duration: .55 }}>
-            {
-              navItems.map((item) =>
-                <motion.li variants={itemListVariant} key={locale + '/' + item.key} className='flex flex-col items-center gap-5'>
-                  <Link locale={locale} aria-current={isActive(item.key) ? 'page' : undefined} onClick={() => setOpenBurger(false)}
-                    className={`font-display text-3xl ${isActive(item.key) ? 'font-semibold text-navy-900' : 'text-ink-700'} hover:text-brass-600 transition-colors duration-200`}
-                    href={`/${locale}/${item.key}`}>{t(`${item.key}.title`)}</Link>
-                  {item.children && item.children.map((child) =>
-                    <Link key={child} locale={locale} aria-current={isActive(child) ? 'page' : undefined} onClick={() => setOpenBurger(false)}
-                      className={`font-display text-xl ${isActive(child) ? 'font-semibold text-navy-900' : 'text-ink-500'} hover:text-brass-600 transition-colors duration-200`}
-                      href={`/${locale}/${child}`}>{t(`${child}.title`)}</Link>
-                  )}
-                </motion.li>
-              )
-            }
-            <motion.li variants={itemListVariant}>
-              <Link locale={locale} href={`/${locale}/communication`} onClick={() => setOpenBurger(false)}
-                className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-6 py-3.5 text-lg font-semibold text-navy-950 shadow-sm'>
-                <Icon name='scale' className='h-[17px] w-[17px]' />
-                {t('cta')}
-              </Link>
-            </motion.li>
-          </motion.ul>}
-      </motion.div>
+          <motion.div
+            id='mobile-menu'
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className='absolute inset-x-0 top-full z-10 h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-stone-200 bg-paper lg:hidden'>
+            <motion.ul
+              className='mx-auto flex max-w-[1200px] flex-col px-4 pb-16 pt-2 sm:px-6'
+              variants={listVariants}
+              initial="closed"
+              animate="opened">
+              {
+                navItems.map((item) =>
+                  <motion.li variants={itemListVariant} key={locale + '/' + item.key} className='border-b border-stone-200 py-3'>
+                    <Link locale={locale} aria-current={isActive(item.key) ? 'page' : undefined} onClick={() => setOpenBurger(false)}
+                      className={`block py-2 font-display text-2xl leading-tight ${isActive(item.key) ? 'font-semibold text-navy-900' : 'font-medium text-ink-700'} hover:text-brass-600 transition-colors duration-200`}
+                      href={`/${locale}/${item.key}`}>{t(`${item.key}.title`)}</Link>
+                    {item.children &&
+                      <ul className='mb-1 mt-1 border-l border-stone-300 pl-4'>
+                        {item.children.map((child) =>
+                          <li key={child}>
+                            <Link locale={locale} aria-current={isActive(child) ? 'page' : undefined} onClick={() => setOpenBurger(false)}
+                              className={`block py-2.5 text-lg leading-snug ${isActive(child) ? 'font-semibold text-navy-900' : 'font-medium text-ink-600'} hover:text-brass-600 transition-colors duration-200`}
+                              href={`/${locale}/${child}`}>{t(`${child}.title`)}</Link>
+                          </li>
+                        )}
+                      </ul>
+                    }
+                  </motion.li>
+                )
+              }
+              <motion.li variants={itemListVariant} className='pt-6'>
+                <Link locale={locale} href={`/${locale}/communication`} onClick={() => setOpenBurger(false)}
+                  className='flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brass-500 px-5 text-[17px] font-semibold text-navy-950 shadow-sm transition-colors duration-200 hover:bg-brass-600'>
+                  <Icon name='scale' className='h-[17px] w-[17px]' />
+                  {t('cta')}
+                </Link>
+              </motion.li>
+            </motion.ul>
+          </motion.div>}
+      </AnimatePresence>
     </header>
 
   )

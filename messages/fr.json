@@ -12,7 +12,7 @@
     "message": "Envoyez-nous un message"
   },
   "Header": {
-    "cta": "Contact",
+    "cta": "Nous contacter",
     "responsibilities": {
       "title": "Notre approche",
       "value": "responsabilités"
@@ -22,7 +22,7 @@
       "value": "conseil"
     },
     "communication": {
-      "title": "Communication",
+      "title": "Contact",
       "value": "communication"
     },
     "firmLine1": "Damouli Stefanopoulou",
@@ -36,17 +36,23 @@
     },
     "akyrotikes-ypotheseis": {
       "title": "Contentieux de l’annulation"
+    },
+    "evropaiko-dikaio": {
+      "title": "Droit européen"
+    },
+    "dikaio-ktimatologiou": {
+      "title": "Droit du cadastre"
     }
   },
   "Metadata": {
     "title": "Damouli Stefanopoulou Antonopoulou & Associés | Cabinet d'avocats à Athènes",
     "subtitle": "Nous sommes le cabinet d'avocats que vous recherchez en cas de problèmes juridiques",
-    "description": "Cabinet d'avocats à Athènes, fondé en 2010. Conseil et représentation en justice en droit civil, administratif, des contrats, du travail, des assurances et immobilier.",
-    "keywords": "Cabinet d'avocats, Conseiller juridique, Droit des affaires, Litiges civils, Défense en matière d'assurances, Expertise juridique, Solutions juridiques, Avocats de confiance, Réussite des clients, Cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés",
+    "description": "Cabinet d'avocats à Athènes, fondé en 2010. Conseil et représentation en justice en droit civil, administratif, des contrats, du travail et immobilier.",
+    "keywords": "Cabinet d'avocats, Conseiller juridique, Droit des affaires, Litiges civils, Expertise juridique, Solutions juridiques, Avocats de confiance, Réussite des clients, Cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés",
     "pages": {
       "advisory": {
         "title": "Domaines de compétence et conseil | Cabinet Damouli",
-        "description": "Conseil juridique et représentation en droit civil, administratif, des contrats, des assurances, du travail, des sociétés et immobilier, depuis notre cabinet d'Athènes."
+        "description": "Conseil juridique et représentation en droit civil, administratif, des contrats, du travail, des sociétés et immobilier, depuis notre cabinet d'Athènes."
       },
       "responsibilities": {
         "title": "Notre approche et notre expertise | Cabinet Damouli",
@@ -71,13 +77,12 @@
     "eyebrow": "Avocats",
     "scroll": "Faire défiler vers le bas",
     "prompt": "Réputation. Respect. Résultat.",
-    "hero": "Nous savons ce que signifie défendre des droits. Nous travaillons avec les gens, pour les gens et dans le respect total de la loi. Contactez-nous pour plus de détails !",
-    "sub": "",
+    "hero": "Avocats à Athènes, rompus au contentieux civil et administratif. Nous vous disons clairement où en est votre dossier et ce qu’il faut pour défendre vos droits.",
     "button-c": "Consultez-nous",
-    "button-areas": "Nos Domaines d'Expertise",
+    "button-areas": "Nos domaines d’expertise",
     "stats": {
       "s1_n": "20+",
-      "s1_l": "Années de conseil",
+      "s1_l": "Années d’exercice",
       "s2_n": "98%",
       "s2_l": "Affaires gagnées",
       "s3_n": "9 000+",
@@ -86,7 +91,7 @@
     "alt_img": "Image d'arrière-plan du contenu du cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés"
   },
   "SubContent": {
-    "title": "Pourquoi vous pouvez faire confiance au cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés,",
+    "title": "Pourquoi nos clients nous font confiance",
     "title_strong": "Nos Valeurs",
     "description": "Nous valorisons la justice, l'honnêteté et le temps. Nous sommes toujours à votre service puisque nous avons la charge de votre défense. Le moindre détail sera remarqué et peut être essentiel pour votre affaire. Au cours de notre activité, nous avons réuni une équipe d'experts dévoués possédant une riche expérience en assistance juridique. Nous accordons une grande importance au droit des affaires, car dans l'environnement actuel qui évolue rapidement, les gens ont besoin d'aide dans les domaines commerciaux. Notre expérience nous permet d'être confiants et de tenir nos promesses. Notre société a été créée en 2010. Nos membres et collaborateurs sont des avocats plaidants possédant une vaste expérience, chacun dans son domaine respectif, principalement en droit civil et administratif. Nous avons prouvé nos compétences et comptons de nombreux clients satisfaits. Nous avons élargi notre activité et commencé à fournir de nombreux autres services juridiques pour répondre aux besoins plus larges de nos clients.",
     "card1": {
@@ -97,30 +102,37 @@
       "title": "Litiges Civils",
       "text": "Nous défendons nos clients, en recherchant une résolution équitable dans un délai imparti."
     },
-    "card3": {
-      "title": "Défense en Matière d'Assurances",
-      "text": "Les questions d'assurance nécessitent d'excellentes connaissances et une grande intuition."
-    },
     "read_more": "Lire la suite",
     "badge_n": "Fondé en 2010",
     "badge_l": "Athènes, Grèce",
-    "lead": "Nous valorisons la justice, l'honnêteté et le temps. Le moindre détail sera remarqué — et il peut s'avérer essentiel à votre dossier. Nos collaborateurs sont des avocats plaidants possédant une solide expérience, chacun dans son domaine, principalement en droit civil et administratif.",
-    "pill1": "Civil & Administratif",
-    "pill2": "Droit des Affaires",
-    "pill3": "Défense en Matière d'Assurances",
+    "lead": "Chaque dossier est d’abord l’histoire d’une personne. Nous vous parlons avec franchise et consacrons à votre dossier le temps qu’il faut, car un petit détail fait souvent la différence. Nos collaborateurs sont des avocats plaidants possédant une solide expérience, chacun dans son domaine, principalement en droit civil et administratif.",
+    "pill1": "Droit Civil",
+    "pill2": "Droit Administratif",
+    "pill3": "Droit Commercial",
+    "pill4": "Droit du Cadastre",
+    "pill5": "Droit Européen",
     "eyebrow": "À Propos De Nous",
     "alt_img": "Étagères de bibliothèque juridique au cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés"
   },
+  "Philosophy": {
+    "eyebrow": "Notre philosophie",
+    "quote": "κρατίστη τῶν ἀρετῶν εἶναι δοκεῖ ἡ δικαιοσύνη",
+    "translation": "La justice est tenue pour la plus grande des vertus.",
+    "source": "Aristote, Éthique à Nicomaque, livre V",
+    "btn": "Notre approche"
+  },
   "Experience": {
-    "title": "20 Ans d'Expérience Dans Diverses Affaires",
-    "subtitle": "Au sein de notre cabinet d'avocats, nous nous engageons à fournir des services de haut niveau à des tarifs abordables, au service de clients dans tout le pays. Plutôt qu'un traitement impersonnel, nous offrons l'honnêteté et des conditions de collaboration claires. Chaque dossier est traité avec le même soin et la même méthode, du premier rendez-vous jusqu'à l'issue finale.",
-    "est": "Société Fondée",
-    "cases_won": "Affaires Gagnées",
-    "business_partners": "Partenaires Commerciaux",
-    "trusting_clients": "Clients de Confiance"
+    "title": "Plus de 20 ans d’exercice, un cabinet depuis 2010",
+    "subtitle": "Au sein de notre cabinet d’avocats, nous nous engageons à fournir des services de haut niveau pour des honoraires raisonnables, au service de clients dans tout le pays. Plutôt qu’un traitement impersonnel, nous offrons l’honnêteté et des conditions de collaboration claires. Chaque dossier est traité avec le même soin et la même méthode, du premier rendez-vous jusqu’à l’issue finale.",
+    "est": "Année de fondation",
+    "cases_won": "Affaires gagnées",
+    "business_partners": "Partenaires d’affaires",
+    "trusting_clients": "Clients qui nous font confiance"
   },
   "Areas": {
-    "title": "Domaines de Compétence",
+    "title": "Domaines d’expertise",
+    "group0": "Droit privé",
+    "group1": "État, travail et entreprises",
     "card0": {
       "title": "Droit Civil",
       "text": "Soutien juridique complet en matière de droit de la famille, des obligations et des biens, dédié à la pleine protection de vos droits."
@@ -134,20 +146,16 @@
       "text": "Rédaction, examen et négociation sécurisés d'accords privés et de contrats immobiliers, adaptés à vos intérêts."
     },
     "card3": {
-      "title": "Défense Assurance",
-      "text": "Stratégies de défense complètes pour les réclamations d'assurance"
+      "title": "Droit du Travail",
+      "text": "Rédaction et examen des contrats de travail, représentation dans les litiges et conseil en conformité au travail."
     },
     "card4": {
-      "title": "Droit du Travail",
-      "text": "Contrats de travail, litiges et solutions de conformité en milieu professionnel"
+      "title": "Opérations de Sociétés",
+      "text": "Accompagnement des fusions, acquisitions et restructurations d’entreprises, de la première négociation à la signature."
     },
     "card5": {
-      "title": "Transactions Professionnelles",
-      "text": "Assistance en fusions-acquisitions et restructurations d'entreprises"
-    },
-    "card6": {
       "title": "Droit Immobilier",
-      "text": "Transactions immobilières et résolution des litiges immobiliers"
+      "text": "Accompagnement des transactions et des baux immobiliers, et résolution des litiges immobiliers."
     }
   },
   "Communication": {
@@ -178,29 +186,37 @@
     "title": "Envoyez-nous un Message",
     "name": "Nom Complet",
     "email": "Adresse Email",
-    "phone": "Numéro de Téléphone",
+    "phone": "Numéro de Téléphone (facultatif)",
     "subject": "Objet",
     "message": "Message",
     "btn": "Envoyer le Message",
-    "success": "Message envoyé avec succès!",
-    "error": "Erreur lors de l'envoi du message",
+    "success": "Merci. Votre message a bien été envoyé ; nous vous répondrons sous 24 heures, du lundi au vendredi.",
+    "error": "Votre message n’a pas pu être envoyé. Veuillez réessayer ou nous appeler au +30 210 6930376.",
     "required": "Ce champ est obligatoire",
-    "invalid_email": "Adresse email invalide"
+    "invalid_email": "Adresse email invalide",
+    "home_subtitle": "Décrivez-nous brièvement votre affaire. Ce que vous nous écrivez reste confidentiel."
   },
   "Reviews": {
     "title": "Avis clients",
     "gvu": "Utilisateur vérifié par Google",
-    "userR": "Note de l'utilisateur"
+    "userR": "Note de l'utilisateur",
+    "based_on": "D'après {count} avis sur Google",
+    "all": "Tous les avis sur Google",
+    "more": "Lire l'avis complet",
+    "less": "Réduire",
+    "rating_label": "Note de {rating} sur 5",
+    "load_more": "Plus d'avis",
+    "shown": "{shown} sur {total} affichés"
   },
   "Footer": {
-    "brand": "Cabinet d'Avocats Damouli Stefanopoulou Antonopoulou et Collaborateurs",
-    "text": "Votre protection fiable en matière juridique. Notre expertise nous permet de résoudre des problèmes de toute complexité.",
+    "brand": "Cabinet d’avocats Damouli Stefanopoulou Antonopoulou & Associés",
+    "text": "Cabinet d’avocats à Athènes. Conseil et représentation en justice en droit civil, administratif et commercial depuis 2010.",
     "contact": "Coordonnées",
     "email": "E-mail",
     "wh": "Heures d'ouverture",
     "days": "Lun – Ven",
     "address": "Adresse",
-    "addr_name": "Karystou 3 & Iteas, Athènes",
+    "addr_name": "3 Karystou & Iteas, Athènes",
     "privacy": "Politique de confidentialité",
     "annulment": "Contentieux de l’annulation"
   },
@@ -275,7 +291,7 @@
         "title": "Avocat Collaborateur — Droit Civil et Administratif",
         "type": "Temps plein",
         "location": "3 rue Karystou, Athènes, Grèce",
-        "summary": "Nous recherchons un avocat justifiant d'au moins 10 ans d'expérience pour une collaboration interne sur des affaires civiles, administratives et commerciales. Lettres de recommandation appréciées lors de l'entretien. Horaires : 9h30 – 19h00."
+        "summary": "Nous recherchons un avocat justifiant d'au moins 10 ans d'expérience pour une collaboration interne sur des affaires civiles, administratives et commerciales. Lettres de recommandation appréciées lors de l'entretien."
       }
     ],
     "apply_btn": "Postuler",

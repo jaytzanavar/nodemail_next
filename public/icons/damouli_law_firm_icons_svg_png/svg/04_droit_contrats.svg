@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Scroll body -->
+  <polygon points="130,52 198,86 116,196 48,162" fill="#C8A47E"/>
+  <polygon points="48,162 116,196 116,208 48,174" fill="#7D5D3C"/>
+  <!-- Top curl -->
+  <ellipse cx="164" cy="69" rx="40" ry="16" transform="rotate(26 164 69)" fill="#A68059"/>
+  <ellipse cx="164" cy="69" rx="22" ry="8" transform="rotate(26 164 69)" fill="#7D5D3C"/>
+  <!-- Lines on scroll -->
+  <line x1="126" y1="88" x2="170" y2="110" stroke="#061B30" stroke-width="5" stroke-linecap="round"/>
+  <line x1="112" y1="108" x2="156" y2="130" stroke="#0B2C4D" stroke-width="5" stroke-linecap="round"/>
+  <line x1="98" y1="128" x2="142" y2="150" stroke="#0B2C4D" stroke-width="5" stroke-linecap="round"/>
+  <!-- Wax Seal -->
+  <circle cx="96" cy="172" r="20" fill="#7D5D3C"/>
+  <circle cx="96" cy="170" r="16" fill="#A68059"/>
+  <circle cx="96" cy="170" r="11" fill="none" stroke="#C8A47E" stroke-width="2"/>
+  <!-- Fountain Pen -->
+  <g transform="rotate(35 190 155)">
+    <rect x="178" y="96" width="16" height="90" rx="4" fill="#0B2C4D"/>
+    <rect x="186" y="96" width="8" height="90" rx="2" fill="#174673"/>
+    <rect x="176" y="136" width="20" height="8" fill="#C8A47E"/>
+    <polygon points="178,186 194,186 186,216" fill="#A68059"/>
+    <circle cx="186" cy="198" r="2.5" fill="#061B30"/>
+  </g>
+
+</svg>

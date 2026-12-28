@@ -103,7 +103,7 @@ const gr: AnnulmentContent = {
     },
     teaser: {
         eyebrow: 'Διοικητικό Δίκαιο',
-        title: 'Ακυρωτικές Υποθέσεις – Αίτηση Ακύρωσης',
+        title: 'Αίτηση ακύρωσης διοικητικών πράξεων',
         text: 'Αναλαμβάνουμε την προσβολή παράνομων διοικητικών πράξεων ενώπιον του Συμβουλίου της Επικρατείας, των διοικητικών δικαστηρίων και των αρμόδιων αρχών.',
         points: [
             { icon: 'briefcase', label: 'Υπηρεσιακή κατάσταση υπαλλήλων' },
@@ -187,7 +187,7 @@ const en: AnnulmentContent = {
     },
     teaser: {
         eyebrow: 'Administrative Law',
-        title: 'Annulment Cases – Application for Annulment',
+        title: 'Applications to annul administrative acts',
         text: 'We challenge unlawful administrative acts before the Council of State, the administrative courts and the competent authorities.',
         points: [
             { icon: 'briefcase', label: 'Public employees’ service status' },
@@ -271,7 +271,7 @@ const fr: AnnulmentContent = {
     },
     teaser: {
         eyebrow: 'Droit administratif',
-        title: 'Contentieux de l’annulation – Recours en annulation',
+        title: 'Recours en annulation des actes administratifs',
         text: 'Nous contestons les actes administratifs illégaux devant le Conseil d’État, les juridictions administratives et les autorités compétentes.',
         points: [
             { icon: 'briefcase', label: 'Situation des agents publics' },

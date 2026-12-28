@@ -13,10 +13,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     });
 }
 
-const AdvisoryLayout = ({ children }: { children: React.ReactNode }) => {
-    return (
-        <main>{children}</main>
-    )
-}
+// No <main> here: the pages render their own (the /advisory/<area> pages get
+// theirs from PracticePage)
+const AdvisoryLayout = ({ children }: { children: React.ReactNode }) => children
 
 export default AdvisoryLayout

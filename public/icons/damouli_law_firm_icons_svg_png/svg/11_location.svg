@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Ground tile -->
+  <polygon points="128,168 208,208 128,248 48,208" fill="#C8A47E"/>
+  <!-- Pin -->
+  <path d="M128,212 C98,170 74,138 74,98 A54,54 0 1 1 182,98 C182,138 158,170 128,212 Z" fill="#0B2C4D"/>
+  <path d="M128,212 C98,170 74,138 74,98 A54,54 0 0 1 128,44 Z" fill="#061B30"/>
+  <circle cx="128" cy="98" r="21" fill="#C8A47E"/>
+
+</svg>

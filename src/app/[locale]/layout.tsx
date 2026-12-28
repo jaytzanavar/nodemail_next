@@ -1,4 +1,4 @@
-import { Hanken_Grotesk, Inter, Playfair_Display, Noto_Serif } from "next/font/google";
+import { Hanken_Grotesk, Inter, Lato, Playfair_Display, Noto_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import './globals.css'
@@ -12,6 +12,7 @@ import Loading from "@/components/Loader/Loader";
 import { getTranslations } from "next-intl/server";
 import { SITE_URL, languageTag } from "@/lib/seo";
 import FirmJsonLd from "@/components/FirmJsonLd/FirmJsonLd";
+import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
 
 // Latin (English, French) is set in Hanken Grotesk and Playfair Display.
 // Neither has Greek glyphs, so each is paired with a Greek-capable face that
@@ -43,12 +44,21 @@ const playfair = Playfair_Display({
   variable: '--font-display'
 })
 
-// Heading face (Greek)
+// Heading face (Greek). `greek-ext` carries the polytonic accents of the
+// ancient Greek quote in the Philosophy section.
 const notoSerif = Noto_Serif({
-  subsets: ['greek'],
+  subsets: ['greek', 'greek-ext'],
   style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-display-greek'
+})
+
+// Figures (stats, years, counters), via the `font-numeric` Tailwind utility
+const lato = Lato({
+  subsets: ['latin'],
+  weight: ['700', '900'],
+  display: 'swap',
+  variable: '--font-numeric'
 })
 
 
@@ -89,8 +99,9 @@ export default function RootLayout({
   return (
     <html lang={languageTag(locale)}>
 
-      <body className={`${hanken.variable} ${inter.variable} ${playfair.variable} ${notoSerif.variable} font-sans bg-paper min-h-screen overflow-x-hidden`}>
+      <body className={`${hanken.variable} ${inter.variable} ${playfair.variable} ${notoSerif.variable} ${lato.variable} font-sans bg-paper min-h-screen overflow-x-hidden`}>
         <FirmJsonLd locale={locale} />
+        <SmoothScroll />
         <Suspense fallback={<Loading />}>
           <NextIntlClientProvider locale={locale} messages={messages} >
             <UtilityBar />

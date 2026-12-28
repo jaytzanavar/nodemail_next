@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import Hero from '@/components/Hero/Hero'
 import Icon from '@/components/Icon/Icon'
+import BrandIcon from '@/components/Icon/BrandIcon'
 import StepPanel from '@/components/StepPanel/StepPanel'
 import { PropsInterface } from '@/app/common/PropsInterface'
 import { getAnnulmentContent, AnnulmentContent } from '@/content/annulment'
@@ -90,6 +91,8 @@ export default function AnnulmentPage(props: PropsInterface) {
                 heroSub={c.hero.title_b}
                 heroText={c.hero.text}
                 linkEnabled={true}
+                image='/gavel_on_wood.jpg'
+                imagePosition='50% 76%'
             />
 
             <section className='bg-paper py-16 lg:py-20'>
@@ -99,7 +102,7 @@ export default function AnnulmentPage(props: PropsInterface) {
                         {c.cases.items.map((item) => (
                             <li key={item.title} className='flex gap-4'>
                                 <span className='inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-800'>
-                                    <Icon name={item.icon} className='h-5 w-5' />
+                                    <BrandIcon name={item.icon} />
                                 </span>
                                 <div>
                                     <h3 className='text-xl font-bold text-ink-900'>{item.title}</h3>

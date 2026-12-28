@@ -21,6 +21,8 @@ const CommunicationPage = async (props: PropsInterface) => {
                     heroSub={com('hero.title_b')}
                     heroText={com('hero.text')}
                     linkEnabled={true}
+                    image='/clients.webp'
+                    imagePosition='50% 58%'
                 />
             </section>
 

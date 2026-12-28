@@ -1,81 +1,101 @@
 import React from 'react'
-import Icon, { IconName } from '@/components/Icon/Icon';
+import Link from 'next/link';
+import Icon from '@/components/Icon/Icon';
+import Reveal from '@/components/Reveal/Reveal';
+import BrandIcon, { BrandIconName } from '@/components/Icon/BrandIcon';
+import { ANNULMENT_PATH, CADASTRE_PATH, CIVIL_PATH, CONTRACT_PATH, CORPORATE_PATH, EMPLOYMENT_PATH } from '@/lib/routes';
 
 type AreaCard = { title: string, text: string }
 
 interface AreasProps {
+    locale: string
     title: string
+    // Row headings, one per entry of GROUPS
+    groups: string[]
     card0: AreaCard
     card1: AreaCard
     card2: AreaCard
     card3: AreaCard
     card4: AreaCard
     card5: AreaCard
-    card6: AreaCard
-    cardStyle?: string
-    // Optional intro column (homepage). When omitted the bento spans full width.
     eyebrow?: string
-    intro?: string
-    ctaLabel?: string
     ctaHref?: string
-    learnMore?: string
 }
 
-const CARD_ICONS: IconName[] = ['scale', 'landmark', 'file', 'shield', 'users', 'briefcase', 'building']
+// Civil, Administrative, Contract, Employment, Corporate Transactions, Real Estate
+const CARD_ICONS: BrandIconName[] = ['civil', 'administrative', 'contracts', 'employment', 'transactions', 'real-estate']
 
-const Areas = ({ title, card0, card1, card2, card3, card4, card5, card6, eyebrow, intro, ctaLabel, ctaHref = '#contact', learnMore }: AreasProps) => {
+// The page each card opens. Administrative and real-estate law lead to the
+// annulment and cadastre pages; the rest to their page under /advisory.
+// A card without an entry here falls back to `ctaHref`.
+const CARD_PAGES: { [idx: number]: string } = {
+    0: CIVIL_PATH,
+    1: ANNULMENT_PATH,
+    2: CONTRACT_PATH,
+    3: EMPLOYMENT_PATH,
+    4: CORPORATE_PATH,
+    5: CADASTRE_PATH,
+}
 
-    const cards = [card0, card1, card2, card3, card4, card5, card6]
-    const hasIntro = Boolean(intro)
+// Card indexes per row: private law (civil, contract, real estate),
+// then state, work and business (administrative, employment, corporate)
+const GROUPS = [[0, 2, 5], [1, 3, 4]]
 
-    const areaCard = (card: AreaCard, idx: number) => {
-        const feature = idx === 0
+const Areas = ({ locale, title, groups, card0, card1, card2, card3, card4, card5, eyebrow, ctaHref = '#contact' }: AreasProps) => {
+
+    const cards = [card0, card1, card2, card3, card4, card5]
+
+    const areaCard = (idx: number, position: number) => {
+        const card = cards[idx]
+        const page = CARD_PAGES[idx]
+        const className = `group relative flex h-full items-start gap-5 overflow-hidden rounded-2xl border border-stone-100 bg-white p-6 transition-all duration-300 ease-lift hover:-translate-y-1.5 hover:border-brass-200 hover:shadow-card md:flex-col
+            before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:origin-left before:scale-x-0 before:bg-brass-rule before:transition-transform before:duration-500 before:ease-lift hover:before:scale-x-100`
+        const body = (
+            <>
+                <span className='inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-xl bg-navy-50 transition-all duration-300 group-hover:-rotate-6 group-hover:scale-105 group-hover:bg-brass-100'>
+                    <BrandIcon name={CARD_ICONS[idx]} className='h-10 w-10' />
+                </span>
+                <span className='flex flex-1 flex-col md:w-full'>
+                    <span className='flex items-start justify-between gap-3'>
+                        <h4 className='font-display text-[21px] font-bold leading-snug text-ink-900'>{card.title}</h4>
+                        <Icon name='arrow-right' className='mt-1.5 h-[17px] w-[17px] text-brass-600 transition-transform duration-300 group-hover:translate-x-1' />
+                    </span>
+                    <p className='mt-2 text-[16px] leading-relaxed text-ink-700'>{card.text}</p>
+                </span>
+            </>
+        )
         return (
-            <a key={card.title} href={ctaHref}
-                className={`group relative flex overflow-hidden rounded-2xl border p-6 transition-all duration-300 ease-lift hover:-translate-y-1.5
-                    before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:origin-left before:scale-x-0 before:bg-brass-rule before:transition-transform before:duration-500 before:ease-lift hover:before:scale-x-100
-                    ${feature
-                        ? 'sm:col-span-2 flex-col sm:flex-row items-start sm:items-center gap-5 border-transparent bg-navy-900 hover:shadow-card'
-                        : 'min-h-[196px] flex-col border-stone-100 bg-white hover:border-brass-200 hover:shadow-card'}`}>
-                <span className={`inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-xl transition-all duration-300
-                    ${feature
-                        ? 'bg-brass-500/15 text-brass-400 group-hover:bg-brass-500 group-hover:text-navy-950'
-                        : 'bg-navy-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-brass-300 group-hover:-rotate-6 group-hover:scale-105'}`}>
-                    <Icon name={CARD_ICONS[idx]} className='h-6 w-6' />
-                </span>
-                <span className={feature ? 'flex-1' : 'mt-auto pt-4'}>
-                    <h3 className={`font-display font-bold ${feature ? 'text-2xl text-[#FBF7EF]' : 'text-[21px] text-ink-900'}`}>{card.title}</h3>
-                    <p className={`mt-2 text-[16px] leading-relaxed ${feature ? 'text-[#EAF1F5]/80' : 'text-ink-700'}`}>{card.text}</p>
-                    {learnMore &&
-                        <span className={`mt-4 inline-flex items-center gap-[7px] text-[15px] font-semibold ${feature ? 'text-brass-400' : 'text-brass-700'}`}>
-                            {learnMore}
-                            <Icon name='arrow-right' className='h-[15px] w-[15px] transition-transform duration-300 group-hover:translate-x-1' />
-                        </span>}
-                </span>
-            </a>
+            <Reveal as='li' key={card.title} delay={position * 0.12}>
+                {page
+                    ? <Link href={`/${locale}/${page}`} className={className}>{body}</Link>
+                    : <a href={ctaHref} className={className}>{body}</a>}
+            </Reveal>
         )
     }
 
     return (
         <div className='w-full border-y border-stone-100 bg-white px-4 sm:px-6 lg:px-10 py-16 lg:py-24'>
-            <div className={`mx-auto max-w-[1200px] ${hasIntro ? 'grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16' : ''}`}>
-                <div className={hasIntro ? '' : 'mx-auto mb-12 max-w-2xl text-center'}>
+            <div className='mx-auto max-w-[1200px]'>
+                <Reveal className='mx-auto mb-12 max-w-2xl text-center'>
                     {eyebrow &&
-                        <div className={`mb-4 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-brass-700 ${hasIntro ? '' : 'justify-center'}`}>
+                        <div className='mb-4 flex items-center justify-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-brass-700'>
                             <span className='h-0.5 w-[30px] bg-brass-500'></span>
                             {eyebrow}
                         </div>}
                     <h2 className='font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-ink-900'>{title}</h2>
-                    {intro && <p className='mt-5 max-w-[420px] text-[18px] leading-relaxed text-ink-700'>{intro}</p>}
-                    {ctaLabel &&
-                        <a href={ctaHref}
-                            className='mt-7 inline-flex items-center gap-2 rounded-lg bg-navy-800 px-5 py-3 text-[17px] font-semibold text-brass-100 transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-900'>
-                            {ctaLabel}
-                            <Icon name='arrow-right' className='h-[17px] w-[17px]' />
-                        </a>}
-                </div>
-                <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
-                    {cards.map((card, idx) => areaCard(card, idx))}
+                </Reveal>
+                <div className='space-y-10 lg:space-y-12'>
+                    {GROUPS.map((group, g) => (
+                        <div key={groups[g]}>
+                            <Reveal className='mb-5 flex items-center gap-4'>
+                                <h3 className='text-[17px] font-bold text-brass-700'>{groups[g]}</h3>
+                                <span className='h-px flex-1 bg-stone-200'></span>
+                            </Reveal>
+                            <ul className='grid grid-cols-1 gap-4 md:grid-cols-3'>
+                                {group.map((idx, position) => areaCard(idx, position))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
             </div>
         </div>

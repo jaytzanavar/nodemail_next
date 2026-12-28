@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Sound block -->
+  <ellipse cx="104" cy="186" rx="54" ry="26" fill="#7D5D3C"/>
+  <ellipse cx="104" cy="176" rx="54" ry="26" fill="#A68059"/>
+  <ellipse cx="104" cy="172" rx="40" ry="18" fill="#061B30"/>
+  <ellipse cx="104" cy="166" rx="40" ry="18" fill="#174673"/>
+  <!-- Gavel handle -->
+  <polygon points="42,188 106,132 114,142 50,198" fill="#061B30"/>
+  <polygon points="42,188 106,132 102,126 38,182" fill="#174673"/>
+  <!-- Gavel head -->
+  <polygon points="90,104 128,84 156,118 118,138" fill="#A68059"/>
+  <ellipse cx="104" cy="121" rx="22" ry="12" transform="rotate(50 104 121)" fill="#061B30"/>
+  <ellipse cx="142" cy="101" rx="22" ry="12" transform="rotate(50 142 101)" fill="#C8A47E"/>
+  <!-- Small Isometric Column -->
+  <polygon points="194,166 226,182 194,198 162,182" fill="#174673"/>
+  <polygon points="162,182 194,198 194,208 162,192" fill="#061B30"/>
+  <polygon points="194,198 226,182 226,192 194,208" fill="#0B2C4D"/>
+  <rect x="174" y="102" width="20" height="80" fill="#061B30"/>
+  <rect x="194" y="102" width="20" height="80" fill="#174673"/>
+  <line x1="184" y1="106" x2="184" y2="178" stroke="#A68059" stroke-width="4"/>
+  <line x1="204" y1="106" x2="204" y2="178" stroke="#C8A47E" stroke-width="4"/>
+  <polygon points="194,82 226,98 194,114 162,98" fill="#C8A47E"/>
+  <polygon points="162,98 194,114 194,124 162,108" fill="#7D5D3C"/>
+  <polygon points="194,114 226,98 226,108 194,124" fill="#A68059"/>
+
+</svg>

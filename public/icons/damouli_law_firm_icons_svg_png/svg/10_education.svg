@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Cap -->
+  <polygon points="72,138 128,166 128,216 72,188" fill="#061B30"/>
+  <polygon points="128,166 184,138 184,188 128,216" fill="#0B2C4D"/>
+  <!-- Board -->
+  <polygon points="28,108 128,158 128,172 28,122" fill="#061B30"/>
+  <polygon points="128,158 228,108 228,122 128,172" fill="#0B2C4D"/>
+  <polygon points="128,58 228,108 128,158 28,108" fill="#174673"/>
+  <!-- Tassel -->
+  <path d="M128,108 L190,139 L190,178" fill="none" stroke="#C8A47E" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="182" y="174" width="16" height="30" fill="#A68059"/>
+  <polygon points="128,100 144,108 128,116 112,108" fill="#C8A47E"/>
+
+</svg>
