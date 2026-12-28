@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Base Steps -->
+  <polygon points="128,158 224,206 128,254 32,206" fill="#C8A47E"/>
+  <polygon points="32,206 128,254 128,236 32,188" fill="#7D5D3C"/>
+  <polygon points="128,254 224,206 224,188 128,236" fill="#A68059"/>
+  <!-- Main Building Body -->
+  <polygon points="48,186 128,226 128,128 48,88" fill="#061B30"/>
+  <polygon points="128,226 208,186 208,88 128,128" fill="#0B2C4D"/>
+  <!-- Columns -->
+  <rect x="138" y="128" width="12" height="72" fill="#174673"/>
+  <rect x="162" y="116" width="12" height="72" fill="#174673"/>
+  <rect x="186" y="104" width="12" height="72" fill="#174673"/>
+  <!-- Column Caps -->
+  <rect x="136" y="124" width="16" height="6" fill="#C8A47E"/>
+  <rect x="160" y="112" width="16" height="6" fill="#C8A47E"/>
+  <rect x="184" y="100" width="16" height="6" fill="#C8A47E"/>
+  <!-- Roof / Pediment -->
+  <polygon points="128,44 216,88 128,132 40,88" fill="#174673"/>
+  <polygon points="128,44 216,88 216,100 128,136" fill="#A68059"/>
+  <polygon points="128,60 202,94 128,126" fill="#C8A47E"/>
+  <polygon points="128,74 176,96 128,116" fill="#061B30"/>
+
+</svg>

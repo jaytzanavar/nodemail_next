@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Cube 1 (Left) -->
+  <polygon points="88,120 132,142 88,164 44,142" fill="#174673"/>
+  <polygon points="44,142 88,164 88,214 44,192" fill="#061B30"/>
+  <polygon points="88,164 132,142 132,192 88,214" fill="#0B2C4D"/>
+  <!-- Cube 2 (Right) -->
+  <polygon points="168,94 212,116 168,138 124,116" fill="#C8A47E"/>
+  <polygon points="124,116 168,138 168,188 124,166" fill="#7D5D3C"/>
+  <polygon points="168,138 212,116 212,166 168,188" fill="#A68059"/>
+  <!-- Exchange Arrows -->
+  <path d="M96,94 L126,64 L138,76 L146,48 L118,56 L130,68" fill="#A68059"/>
+  <path d="M160,204 L130,234 L118,222 L110,250 L138,242 L126,230" fill="#174673"/>
+
+</svg>

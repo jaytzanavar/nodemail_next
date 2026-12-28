@@ -6,7 +6,13 @@ import dynamic from 'next/dynamic'
 // in server components like Footer.
 const LeafletMap = dynamic(() => import('./LeafletMap'), {
     ssr: false,
-    loading: () => <p className='text-sm text-white/50'>Map is loading...</p>
+    // A spinner, not words: this text would show in English on every language
+    loading: () => (
+        <span
+            aria-hidden
+            className='block h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-white/60'
+        />
+    )
 })
 
 export default LeafletMap

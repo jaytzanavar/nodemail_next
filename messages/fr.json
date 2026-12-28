@@ -1,62 +1,97 @@
 {
   "NotFound": {
     "title": "Page non trouvée",
-    "text": "Le contenu que vous recherchez ne peut pas être trouvé sur cette page Web"
+    "text": "La page que vous recherchez est introuvable."
   },
   "UtilityBar": {
     "address": "3 Karystou & Iteas, Station de métro Panormou, Athènes, 11523"
   },
+  "FloatingContact": {
+    "label": "Coordonnées",
+    "title": "Contactez-nous directement",
+    "message": "Envoyez-nous un message"
+  },
   "Header": {
-    "cta": "Consultation",
+    "cta": "Nous contacter",
     "responsibilities": {
-      "title": "Responsabilités",
+      "title": "Notre approche",
       "value": "responsabilités"
     },
     "advisory": {
-      "title": "Conseil",
+      "title": "Domaines d'expertise",
       "value": "conseil"
     },
     "communication": {
-      "title": "Communication",
+      "title": "Contact",
       "value": "communication"
     },
-    "firmName": "DAMOULI STEFANOPOULOU ANTONOPOULOU & ASSOCIÉS",
-    "firmType": "Avocat & Cabinet d'Avocats",
+    "firmLine1": "Damouli Stefanopoulou",
+    "firmLine2": "Antonopoulou & Associés",
     "gb": "Anglais",
     "gr": "Grec",
     "fr": "Français",
     "careers": {
       "title": "Carrières",
       "value": "careers"
+    },
+    "akyrotikes-ypotheseis": {
+      "title": "Contentieux de l’annulation"
+    },
+    "evropaiko-dikaio": {
+      "title": "Droit européen"
+    },
+    "dikaio-ktimatologiou": {
+      "title": "Droit du cadastre"
     }
   },
   "Metadata": {
-    "title": "Site officiel du cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés",
+    "title": "Damouli Stefanopoulou Antonopoulou & Associés | Cabinet d'avocats à Athènes",
     "subtitle": "Nous sommes le cabinet d'avocats que vous recherchez en cas de problèmes juridiques",
-    "description": "Découvrez une expertise juridique inégalée et des solutions personnalisées au sein du cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés. Forts d'un héritage d'excellence, notre équipe dévouée vous assure un soutien indéfectible, des conseils stratégiques et des résultats fructueux pour vos défis juridiques. Du droit des affaires aux litiges civils et à la défense en matière d'assurances, faites confiance au cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés pour protéger vos intérêts avec précision et intégrité.",
-    "keywords": "Cabinet d'avocats, Conseiller juridique, Droit des affaires, Litiges civils, Défense en matière d'assurances, Expertise juridique, Solutions juridiques, Avocats de confiance, Réussite des clients, Cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés"
+    "description": "Cabinet d'avocats à Athènes, fondé en 2010. Conseil et représentation en justice en droit civil, administratif, des contrats, du travail et immobilier.",
+    "keywords": "Cabinet d'avocats, Conseiller juridique, Droit des affaires, Litiges civils, Expertise juridique, Solutions juridiques, Avocats de confiance, Réussite des clients, Cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés",
+    "pages": {
+      "advisory": {
+        "title": "Domaines de compétence et conseil | Cabinet Damouli",
+        "description": "Conseil juridique et représentation en droit civil, administratif, des contrats, du travail, des sociétés et immobilier, depuis notre cabinet d'Athènes."
+      },
+      "responsibilities": {
+        "title": "Notre approche et notre expertise | Cabinet Damouli",
+        "description": "Notre méthode : réflexion stratégique, recherche approfondie et exécution experte pour chaque dossier que nous prenons en charge."
+      },
+      "communication": {
+        "title": "Contact | Cabinet Damouli, Athènes",
+        "description": "Contactez le Cabinet Damouli à Athènes par téléphone, par e-mail ou via notre formulaire. Nous répondons aux demandes sous 24 heures."
+      },
+      "careers": {
+        "title": "Carrières | Cabinet Damouli",
+        "description": "Rejoignez le Cabinet Damouli. Découvrez nos postes ouverts et construisez votre carrière juridique au sein de notre équipe."
+      },
+      "privacy": {
+        "title": "Politique de confidentialité | Cabinet Damouli",
+        "description": "Comment le cabinet Damouli Stefanopoulou Antonopoulou & Associés collecte, utilise et protège les données personnelles transmises via ce site."
+      }
+    }
   },
   "Content": {
     "title": "bonjour titre ",
     "eyebrow": "Avocats",
     "scroll": "Faire défiler vers le bas",
     "prompt": "Réputation. Respect. Résultat.",
-    "hero": "Nous savons ce que signifie défendre des droits. Nous travaillons avec les gens, pour les gens et dans le respect total de la loi. Contactez-nous pour plus de détails !",
-    "sub": "",
+    "hero": "Avocats à Athènes, rompus au contentieux civil et administratif. Nous vous disons clairement où en est votre dossier et ce qu’il faut pour défendre vos droits.",
     "button-c": "Consultez-nous",
-    "button-areas": "Nos Domaines d'Expertise",
+    "button-areas": "Nos domaines d’expertise",
     "stats": {
       "s1_n": "20+",
-      "s1_l": "Années de conseil",
+      "s1_l": "Années d’exercice",
       "s2_n": "98%",
       "s2_l": "Affaires gagnées",
       "s3_n": "9 000+",
-      "s3_l": "Dossiers traités"
+      "s3_l": "Affaires traitées"
     },
     "alt_img": "Image d'arrière-plan du contenu du cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés"
   },
   "SubContent": {
-    "title": "Pourquoi vous pouvez faire confiance au cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés,",
+    "title": "Pourquoi nos clients nous font confiance",
     "title_strong": "Nos Valeurs",
     "description": "Nous valorisons la justice, l'honnêteté et le temps. Nous sommes toujours à votre service puisque nous avons la charge de votre défense. Le moindre détail sera remarqué et peut être essentiel pour votre affaire. Au cours de notre activité, nous avons réuni une équipe d'experts dévoués possédant une riche expérience en assistance juridique. Nous accordons une grande importance au droit des affaires, car dans l'environnement actuel qui évolue rapidement, les gens ont besoin d'aide dans les domaines commerciaux. Notre expérience nous permet d'être confiants et de tenir nos promesses. Notre société a été créée en 2010. Nos membres et collaborateurs sont des avocats plaidants possédant une vaste expérience, chacun dans son domaine respectif, principalement en droit civil et administratif. Nous avons prouvé nos compétences et comptons de nombreux clients satisfaits. Nous avons élargi notre activité et commencé à fournir de nombreux autres services juridiques pour répondre aux besoins plus larges de nos clients.",
     "card1": {
@@ -67,30 +102,37 @@
       "title": "Litiges Civils",
       "text": "Nous défendons nos clients, en recherchant une résolution équitable dans un délai imparti."
     },
-    "card3": {
-      "title": "Défense en Matière d'Assurances",
-      "text": "Les questions d'assurance nécessitent d'excellentes connaissances et une grande intuition."
-    },
     "read_more": "Lire la suite",
     "badge_n": "Fondé en 2010",
     "badge_l": "Athènes, Grèce",
-    "lead": "Nous valorisons la justice, l'honnêteté et le temps. Le moindre détail sera remarqué — et il peut s'avérer essentiel à votre dossier. Nos collaborateurs sont des avocats plaidants possédant une solide expérience, chacun dans son domaine, principalement en droit civil et administratif.",
-    "pill1": "Civil & Administratif",
-    "pill2": "Droit des Affaires",
-    "pill3": "Défense en Matière d'Assurances",
+    "lead": "Chaque dossier est d’abord l’histoire d’une personne. Nous vous parlons avec franchise et consacrons à votre dossier le temps qu’il faut, car un petit détail fait souvent la différence. Nos collaborateurs sont des avocats plaidants possédant une solide expérience, chacun dans son domaine, principalement en droit civil et administratif.",
+    "pill1": "Droit Civil",
+    "pill2": "Droit Administratif",
+    "pill3": "Droit Commercial",
+    "pill4": "Droit du Cadastre",
+    "pill5": "Droit Européen",
     "eyebrow": "À Propos De Nous",
     "alt_img": "Étagères de bibliothèque juridique au cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés"
   },
+  "Philosophy": {
+    "eyebrow": "Notre philosophie",
+    "quote": "κρατίστη τῶν ἀρετῶν εἶναι δοκεῖ ἡ δικαιοσύνη",
+    "translation": "La justice est tenue pour la plus grande des vertus.",
+    "source": "Aristote, Éthique à Nicomaque, livre V",
+    "btn": "Notre approche"
+  },
   "Experience": {
-    "title": "20 Ans d'Expérience Dans Diverses Affaires ",
-    "subtitle": "Au sein de notre cabinet d'avocats, nous nous engageons à fournir des services de haut niveau à des tarifs abordables, au service de clients dans tout le pays. Plutôt qu'un traitement impersonnel, nous offrons l'honnêteté et des conditions de collaboration claires. Avec un taux de réussite exceptionnel de 98%, nous travaillons sans relâche et avec méthode pour garantir le résultat victorieux que vous méritez.",
-    "est": "Société Fondée",
-    "cases_won": "Affaires Gagnées",
-    "business_partners": "Partenaires Commerciaux",
-    "trusting_clients": "Clients de Confiance"
+    "title": "Plus de 20 ans d’exercice, un cabinet depuis 2010",
+    "subtitle": "Au sein de notre cabinet d’avocats, nous nous engageons à fournir des services de haut niveau pour des honoraires raisonnables, au service de clients dans tout le pays. Plutôt qu’un traitement impersonnel, nous offrons l’honnêteté et des conditions de collaboration claires. Chaque dossier est traité avec le même soin et la même méthode, du premier rendez-vous jusqu’à l’issue finale.",
+    "est": "Année de fondation",
+    "cases_won": "Affaires gagnées",
+    "business_partners": "Partenaires d’affaires",
+    "trusting_clients": "Clients qui nous font confiance"
   },
   "Areas": {
-    "title": "Domaines de Compétence",
+    "title": "Domaines d’expertise",
+    "group0": "Droit privé",
+    "group1": "État, travail et entreprises",
     "card0": {
       "title": "Droit Civil",
       "text": "Soutien juridique complet en matière de droit de la famille, des obligations et des biens, dédié à la pleine protection de vos droits."
@@ -104,20 +146,16 @@
       "text": "Rédaction, examen et négociation sécurisés d'accords privés et de contrats immobiliers, adaptés à vos intérêts."
     },
     "card3": {
-      "title": "Défense Assurance",
-      "text": "Stratégies de défense complètes pour les réclamations d'assurance"
+      "title": "Droit du Travail",
+      "text": "Rédaction et examen des contrats de travail, représentation dans les litiges et conseil en conformité au travail."
     },
     "card4": {
-      "title": "Droit du Travail",
-      "text": "Contrats de travail, litiges et solutions de conformité en milieu professionnel"
+      "title": "Opérations de Sociétés",
+      "text": "Accompagnement des fusions, acquisitions et restructurations d’entreprises, de la première négociation à la signature."
     },
     "card5": {
-      "title": "Transactions Professionnelles",
-      "text": "Assistance en fusions-acquisitions et restructurations d'entreprises"
-    },
-    "card6": {
       "title": "Droit Immobilier",
-      "text": "Transactions immobilières et résolution des litiges immobiliers"
+      "text": "Accompagnement des transactions et des baux immobiliers, et résolution des litiges immobiliers."
     }
   },
   "Communication": {
@@ -143,34 +181,44 @@
     "cta_section": {
       "title": "Besoin d'Assistance Immédiate?",
       "text": "Pour les affaires urgentes, n'hésitez pas à nous contacter. Notre équipe est prête à vous aider à naviguer vos défis juridiques.",
-      "availability": "Disponibles du lundi au vendredi, 9:00 AM - 18:00"
+      "availability": "Disponibles du lundi au vendredi, de 9h00 à 19h00"
     },
     "title": "Envoyez-nous un Message",
     "name": "Nom Complet",
     "email": "Adresse Email",
-    "phone": "Numéro de Téléphone",
+    "phone": "Numéro de Téléphone (facultatif)",
     "subject": "Objet",
     "message": "Message",
     "btn": "Envoyer le Message",
-    "success": "Message envoyé avec succès!",
-    "error": "Erreur lors de l'envoi du message",
+    "success": "Merci. Votre message a bien été envoyé ; nous vous répondrons sous 24 heures, du lundi au vendredi.",
+    "error": "Votre message n’a pas pu être envoyé. Veuillez réessayer ou nous appeler au +30 210 6930376.",
     "required": "Ce champ est obligatoire",
-    "invalid_email": "Adresse email invalide"
+    "invalid_email": "Adresse email invalide",
+    "home_subtitle": "Décrivez-nous brièvement votre affaire. Ce que vous nous écrivez reste confidentiel."
   },
   "Reviews": {
     "title": "Avis clients",
     "gvu": "Utilisateur vérifié par Google",
-    "userR": "Note de l'utilisateur"
+    "userR": "Note de l'utilisateur",
+    "based_on": "D'après {count} avis sur Google",
+    "all": "Tous les avis sur Google",
+    "more": "Lire l'avis complet",
+    "less": "Réduire",
+    "rating_label": "Note de {rating} sur 5",
+    "load_more": "Plus d'avis",
+    "shown": "{shown} sur {total} affichés"
   },
   "Footer": {
-    "brand": "Cabinet d'Avocats Damouli Stefanopoulou Antonopoulou et Collaborateurs",
-    "text": "Votre protection fiable en jurisprudence. Notre qualification offre la possibilité de résoudre des problèmes de toute complexité.",
+    "brand": "Cabinet d’avocats Damouli Stefanopoulou Antonopoulou & Associés",
+    "text": "Cabinet d’avocats à Athènes. Conseil et représentation en justice en droit civil, administratif et commercial depuis 2010.",
     "contact": "Coordonnées",
     "email": "E-mail",
     "wh": "Heures d'ouverture",
     "days": "Lun – Ven",
     "address": "Adresse",
-    "addr_name": "Karystou 3 & Iteas, Athènes"
+    "addr_name": "3 Karystou & Iteas, Athènes",
+    "privacy": "Politique de confidentialité",
+    "annulment": "Contentieux de l’annulation"
   },
   "Responsibilities": {
     "hero": {
@@ -202,10 +250,10 @@
   },
   "Advisory": {
     "hero": {
-      "title": "Votre Conseiller de Confiance Toujours",
+      "title": "Votre Conseiller de Confiance, Toujours",
       "title_b": "Votre Protecteur",
-      "return_btn": "Retour à la Maison",
-      "text": "Alors que le nombre annuel de cas que nous prenons totalise un nombre insurmontable, sans égal par aucun autre cabinet d'avocats d'Athènes, notre pourcentage de victoires est également record... Juste pour donner quelques statistiques ici, sur plus de 9000 cas que nous avons jamais pris en charge, un énorme 98% de ceux-ci (soit 9800+) étaient des cas que nous avons finalement remportés..."
+      "return_btn": "Retour à l'accueil",
+      "text": "Chaque année, nous prenons en charge un volume d'affaires que peu de cabinets d'avocats athéniens égalent, et notre bilan est tout aussi solide. Sur plus de 9 000 affaires traitées, 98 % se sont conclues en faveur de nos clients."
     }
   },
   "Careers": {
@@ -243,7 +291,7 @@
         "title": "Avocat Collaborateur — Droit Civil et Administratif",
         "type": "Temps plein",
         "location": "3 rue Karystou, Athènes, Grèce",
-        "summary": "Nous recherchons un avocat justifiant d'au moins 10 ans d'expérience pour une collaboration interne sur des affaires civiles, administratives et commerciales. Lettres de recommandation appréciées lors de l'entretien. Horaires : 9h30 – 19h00. Candidatures jusqu'au 30/06/2026."
+        "summary": "Nous recherchons un avocat justifiant d'au moins 10 ans d'expérience pour une collaboration interne sur des affaires civiles, administratives et commerciales. Lettres de recommandation appréciées lors de l'entretien."
       }
     ],
     "apply_btn": "Postuler",
@@ -254,5 +302,76 @@
       "btn": "Envoyez Votre CV",
       "subject": "Candidature Spontanée"
     }
+  },
+  "Privacy": {
+    "hero": {
+      "return_btn": "Retour à l'accueil",
+      "title": "Politique de confidentialité",
+      "title_b": "Vos données, protégées",
+      "text": "Cette page explique quelles données personnelles nous collectons via ce site, pourquoi nous les collectons et quels sont vos droits au titre du Règlement général sur la protection des données (RGPD)."
+    },
+    "updated": "Dernière mise à jour : décembre 2026",
+    "sections": [
+      {
+        "title": "Qui est responsable de vos données",
+        "paragraphs": [
+          "Le responsable du traitement est le cabinet d'avocats Damouli Stefanopoulou Antonopoulou & Associés, 3 Karystou & Iteas, 11523 Athènes, Grèce.",
+          "Pour toute question sur cette politique ou sur vos données personnelles, écrivez à info@damoulilawfirm.com ou appelez le +30 210 6930376."
+        ]
+      },
+      {
+        "title": "Quelles données nous collectons",
+        "paragraphs": [
+          "Formulaire de contact : votre nom, votre adresse e-mail, votre numéro de téléphone (si vous l'indiquez), l'objet et le contenu de votre message.",
+          "Candidatures : le CV et toute autre information que vous choisissez de nous envoyer par e-mail.",
+          "Données techniques : lorsque vous consultez le site, notre hébergeur traite votre adresse IP et des informations de base sur la requête afin d'afficher les pages et d'assurer la sécurité du service."
+        ]
+      },
+      {
+        "title": "Pourquoi nous les utilisons et sur quelle base légale",
+        "paragraphs": [
+          "Nous utilisons les données que vous nous envoyez pour répondre à votre demande et, le cas échéant, pour prendre des mesures à votre demande avant la conclusion d'un mandat (article 6, paragraphe 1, point b) du RGPD).",
+          "Nous nous fondons également sur notre intérêt légitime à répondre aux personnes qui nous contactent et à exploiter un site sûr et fonctionnel (article 6, paragraphe 1, point f) du RGPD).",
+          "Nous n'utilisons pas vos données à des fins publicitaires et nous ne les vendons pas."
+        ]
+      },
+      {
+        "title": "Cookies et statistiques",
+        "paragraphs": [
+          "Ce site n'utilise pas de cookies publicitaires ni de cookies de suivi ; c'est pourquoi aucun bandeau de cookies ne vous est présenté.",
+          "Nous mesurons la fréquentation et les performances des pages avec Vercel Web Analytics et Vercel Speed Insights. Ces outils fonctionnent sans cookies, ne vous suivent pas sur d'autres sites et ne nous fournissent que des statistiques agrégées."
+        ]
+      },
+      {
+        "title": "Qui reçoit vos données",
+        "paragraphs": [
+          "Vercel Inc. héberge le site et fournit les statistiques décrites ci-dessus.",
+          "Google fournit le service de messagerie par lequel nous parviennent les messages du formulaire de contact. Les avis clients affichés sur la page d'accueil, ainsi que les photos de profil de leurs auteurs, sont chargés depuis Google.",
+          "La carte du pied de page charge ses images depuis OpenStreetMap et les drapeaux des langues sont chargés depuis le réseau jsDelivr. Votre navigateur se connecte directement à ces services, qui reçoivent donc votre adresse IP.",
+          "Certains de ces prestataires peuvent traiter des données en dehors de l'Espace économique européen. Dans ce cas, le transfert est encadré par les garanties exigées par le RGPD, telles que les clauses contractuelles types de la Commission européenne."
+        ]
+      },
+      {
+        "title": "Combien de temps nous les conservons",
+        "paragraphs": [
+          "Nous conservons les demandes uniquement le temps nécessaire à leur traitement. Si vous devenez client, vos données sont ensuite conservées pendant la durée imposée par les règles légales et professionnelles applicables aux avocats.",
+          "Les candidatures sont conservées le temps nécessaire au processus de recrutement, sauf si vous acceptez que nous les gardions plus longtemps."
+        ]
+      },
+      {
+        "title": "Vos droits",
+        "paragraphs": [
+          "Vous avez le droit d'accéder à vos données, de les faire rectifier ou effacer, d'en limiter le traitement ou de vous y opposer, ainsi que le droit à la portabilité.",
+          "Pour exercer l'un de ces droits, écrivez à info@damoulilawfirm.com. Nous vous répondrons dans un délai d'un mois.",
+          "Vous avez également le droit d'introduire une réclamation auprès de l'Autorité hellénique de protection des données (www.dpa.gr)."
+        ]
+      },
+      {
+        "title": "Modifications de cette politique",
+        "paragraphs": [
+          "Nous pouvons mettre à jour cette politique lorsque le site ou la législation évolue. La date indiquée en haut de la page correspond à la dernière version."
+        ]
+      }
+    ]
   }
 }

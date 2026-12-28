@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/seo';
 
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
         userAgent: '*',
         allow: '/',
-        disallow: '/private'
+        disallow: ['/private', '/api/']
     },
-    sitemap: "https://damoulilawfirm.com/sitemap.xml"
+    sitemap: `${SITE_URL}/sitemap.xml`
   }
 }

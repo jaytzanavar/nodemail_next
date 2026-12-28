@@ -1,53 +1,83 @@
-import { Inter, Playfair_Display, Hanken_Grotesk } from "next/font/google";
+import { Hanken_Grotesk, Inter, Lato, Playfair_Display, Noto_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import './globals.css'
 import Header from "@/components/Header/Header";
 import UtilityBar from "@/components/UtilityBar/UtilityBar";
 import Footer from "@/components/Footer/Footer";
+import FloatingContact from "@/components/FloatingContact/FloatingContact";
 import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { Suspense } from "react";
 import Loading from "@/components/Loader/Loader";
 import { getTranslations } from "next-intl/server";
+import { SITE_URL, languageTag } from "@/lib/seo";
+import FirmJsonLd from "@/components/FirmJsonLd/FirmJsonLd";
+import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
 
-// Fallback font — covers Latin, French accents and Greek
-const inter = Inter({
-  subsets: ['latin', 'latin-ext', 'greek'],
-  variable: '--font-inter'
-})
+// Latin (English, French) is set in Hanken Grotesk and Playfair Display.
+// Neither has Greek glyphs, so each is paired with a Greek-capable face that
+// the browser picks per character: Inter for text, Noto Serif for headings.
+// adjustFontFallback is off on the Latin faces because the generated local
+// fallback would otherwise catch the Greek characters before the paired face.
 
-// Design-system text face (no Greek support — Greek glyphs fall back to Inter)
+// Text face (Latin)
 const hanken = Hanken_Grotesk({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-hanken'
+  display: 'swap',
+  adjustFontFallback: false,
+  variable: '--font-sans'
 })
 
-// Display serif, opt-in via the `font-display` Tailwind utility (no Greek support)
-const playfair = Playfair_Display({
-  weight: ["400", "600", "700", "800"],
-  style: ["normal", "italic"],
-  subsets: ['latin'],
+// Text face (Greek)
+const inter = Inter({
+  subsets: ['greek'],
   display: 'swap',
-  variable: '--font-playfair'
+  variable: '--font-sans-greek'
+})
+
+// Heading face (Latin), via the `font-display` Tailwind utility
+const playfair = Playfair_Display({
+  subsets: ['latin', 'latin-ext'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  adjustFontFallback: false,
+  variable: '--font-display'
+})
+
+// Heading face (Greek). `greek-ext` carries the polytonic accents of the
+// ancient Greek quote in the Philosophy section.
+const notoSerif = Noto_Serif({
+  subsets: ['greek', 'greek-ext'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-display-greek'
+})
+
+// Figures (stats, years, counters), via the `font-numeric` Tailwind utility
+const lato = Lato({
+  subsets: ['latin'],
+  weight: ['700', '900'],
+  display: 'swap',
+  variable: '--font-numeric'
 })
 
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
 
-  const t = await getTranslations('Metadata'); // here use your way to get translation string
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
 
+  // Canonical and hreflang are set per page (see buildPageMetadata), because
+  // a layout cannot know which page it is wrapping.
   return {
-    metadataBase: new URL('https://damoulilawfirm.com'),
+    metadataBase: new URL(SITE_URL),
     title: t("title"),
     description: t("description"),
     keywords: t("keywords"),
-    alternates: {
-      canonical: 'https://damoulilawfirm.com',
-      languages: {
-        [locale]: `https://${process.env.API_ENDPOINT}/${locale}`,
-      },
-    },
-    icons: { icon: '/favicon.ico' },
+    icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
+    manifest: '/site.webmanifest',
+    // Google Search Console's "HTML tag" verification. Set the variable in
+    // Vercel to the content value of the tag Google gives you.
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   }
 }
 
@@ -67,14 +97,17 @@ export default function RootLayout({
 
 
   return (
-    <html lang={locale}>
+    <html lang={languageTag(locale)}>
 
-      <body className={`${hanken.className} ${hanken.variable} ${inter.variable} ${playfair.variable} font-sans bg-paper min-h-screen overflow-x-hidden`}>
+      <body className={`${hanken.variable} ${inter.variable} ${playfair.variable} ${notoSerif.variable} ${lato.variable} font-sans bg-paper min-h-screen overflow-x-hidden`}>
+        <FirmJsonLd locale={locale} />
+        <SmoothScroll />
         <Suspense fallback={<Loading />}>
           <NextIntlClientProvider locale={locale} messages={messages} >
             <UtilityBar />
             <Header locale={locale}
             />
+            <FloatingContact locale={locale} />
           </NextIntlClientProvider>
           <section>
             {children}

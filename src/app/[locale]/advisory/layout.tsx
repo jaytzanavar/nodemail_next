@@ -1,15 +1,20 @@
-import { Metadata } from 'next';
 import React from 'react'
+import { getTranslations } from 'next-intl/server';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-    title: "Advisory Damouli Law Firm",
-    description: "Our advisory is top level",
-  };
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
+    const t = await getTranslations({ locale, namespace: 'Metadata.pages.advisory' });
 
-const AdvisoryLayout = ({ children }: { children: React.ReactNode }) => {
-    return (
-        <main>{children}</main>
-    )
+    return buildPageMetadata({
+        locale,
+        path: 'advisory',
+        title: t('title'),
+        description: t('description')
+    });
 }
+
+// No <main> here: the pages render their own (the /advisory/<area> pages get
+// theirs from PracticePage)
+const AdvisoryLayout = ({ children }: { children: React.ReactNode }) => children
 
 export default AdvisoryLayout

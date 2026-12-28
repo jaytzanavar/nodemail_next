@@ -4,16 +4,20 @@ import Content from "@/components/Content/Content";
 import { getTranslations } from 'next-intl/server';
 import { PropsInterface } from "../common/PropsInterface";
 import dynamic from "next/dynamic";
+import { buildPageMetadata } from "@/lib/seo";
+import AnnulmentTeaser from "@/components/AnnulmentTeaser/AnnulmentTeaser";
+import Philosophy from "@/components/Philosophy/Philosophy";
 
 
 export async function generateMetadata({ params: { locale } }: any) {
 
   const t = await getTranslations({ locale, namespace: 'Metadata' });
 
-  return {
+  return buildPageMetadata({
+    locale,
     title: t('title'),
-    description: t('subtitle')
-  };
+    description: t('description')
+  });
 
 }
 
@@ -72,7 +76,7 @@ export default async function Home(props: PropsInterface) {
         <Content />
       </section>
 
-      {/* ── Sector 2: About — highlight cards and firm presentation ── */}
+      {/* ── Sector 2: About — firm presentation and specialisation pills ── */}
       <section id="about" className="w-full scroll-mt-24">
         <DynamicSubcontent />
       </section>
@@ -82,21 +86,31 @@ export default async function Home(props: PropsInterface) {
         <DynamicExperience title={exp('title')} subtitle={exp('subtitle')} est={exp('est')} cases_won={exp('cases_won')} business_partners={exp('business_partners')} trusting_clients={exp('trusting_clients')} />
       </section>
 
-      {/* ── Sector 4: Practice areas — six cards grid ── */}
-      <section id="practice-areas" className="w-full scroll-mt-24">
-        <DynamicAreas title={ar('title')} card0={{ title: ar('card0.title'), text: ar('card0.text') }} card1={{ title: ar('card1.title'), text: ar('card1.text') }} card2={{ title: ar('card2.title'), text: ar('card2.text') }} card3={{ title: ar('card3.title'), text: ar('card3.text') }} card4={{ title: ar('card4.title'), text: ar('card4.text') }} card5={{ title: ar('card5.title'), text: ar('card5.text') }} card6={{ title: ar('card6.title'), text: ar('card6.text') }} cardStyle="'green'" />
+      {/* ── Our philosophy — brass quote band linking to the responsibilities page ── */}
+      <section id="philosophy" className="w-full scroll-mt-24">
+        <Philosophy locale={locale} />
       </section>
 
-      {/* ── Sector 5: Reviews — only rendered when Google reviews are available ── */}
+      {/* ── Sector 4: Practice areas — two labelled rows of three cards ── */}
+      <section id="practice-areas" className="w-full scroll-mt-24">
+        <DynamicAreas locale={locale} title={ar('title')} groups={[ar('group0'), ar('group1')]} card0={{ title: ar('card0.title'), text: ar('card0.text') }} card1={{ title: ar('card1.title'), text: ar('card1.text') }} card2={{ title: ar('card2.title'), text: ar('card2.text') }} card3={{ title: ar('card3.title'), text: ar('card3.text') }} card4={{ title: ar('card4.title'), text: ar('card4.text') }} card5={{ title: ar('card5.title'), text: ar('card5.text') }} />
+      </section>
+
+      {/* ── Sector 5: Featured practices — carousel of annulment, cadastre, civil and EU law ── */}
+      <section id="annulment" className="w-full scroll-mt-24">
+        <AnnulmentTeaser locale={locale} />
+      </section>
+
+      {/* ── Sector 6: Reviews — only rendered when Google reviews are available ── */}
       {reviews.reviews && reviews.reviews.length > 0 &&
         <section id="reviews" className="w-full scroll-mt-24">
           <DynamicReviews title={rev('title')} googleVerUser={rev('gvu')} userReview={rev('userR')} reviewsA={{ rating: reviews.rating ?? 0, reviews: reviews.reviews }} />
         </section>
       }
 
-      {/* ── Sector 6: Contact — lead form posting to /api/mail ── */}
+      {/* ── Sector 7: Contact — lead form posting to /api/mail ── */}
       <section id="contact" className="w-full scroll-mt-24">
-        <DynamicForms title={com('title')} name={com('name')} email={com('email')} phone={com('phone')} subject={com('subject')} message={com('message')} btn={com('btn')} success={com('success')} error={com('error')} required={com('required')} invalidEmail={com('invalid_email')} />
+        <DynamicForms title={com('title')} subtitle={com('home_subtitle')} name={com('name')} email={com('email')} phone={com('phone')} subject={com('subject')} message={com('message')} btn={com('btn')} success={com('success')} error={com('error')} required={com('required')} invalidEmail={com('invalid_email')} />
       </section>
 
     </main>

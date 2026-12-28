@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Base -->
+  <polygon points="116,162 204,206 116,250 28,206" fill="#C8A47E"/>
+  <polygon points="28,206 116,250 116,238 28,194" fill="#7D5D3C"/>
+  <!-- Building Left & Right -->
+  <polygon points="56,192 116,222 116,104 56,74" fill="#061B30"/>
+  <polygon points="116,222 176,192 176,74 116,104" fill="#0B2C4D"/>
+  <!-- Roof -->
+  <polygon points="116,44 176,74 116,104 56,74" fill="#A68059"/>
+  <polygon points="116,54 162,74 116,94 70,74" fill="#174673"/>
+  <!-- Windows -->
+  <polygon points="68,100 84,108 84,132 68,124" fill="#C8A47E"/>
+  <polygon points="92,112 108,120 108,144 92,136" fill="#C8A47E"/>
+  <polygon points="68,140 84,148 84,172 68,164" fill="#A68059"/>
+  <polygon points="92,152 108,160 108,184 92,176" fill="#A68059"/>
+  <polygon points="124,116 140,108 140,132 124,140" fill="#C8A47E"/>
+  <polygon points="148,104 164,96 164,120 148,128" fill="#C8A47E"/>
+  <!-- Key -->
+  <circle cx="192" cy="196" r="24" fill="#A68059"/>
+  <circle cx="192" cy="196" r="10" fill="#061B30"/>
+  <polygon points="172,208 132,236 140,246 180,218" fill="#C8A47E"/>
+  <polygon points="136,232 142,240 150,234 144,226" fill="#7D5D3C"/>
+
+</svg>

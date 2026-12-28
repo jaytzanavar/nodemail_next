@@ -3,29 +3,25 @@ import { useRouter } from 'next/navigation';
 import React from 'react'
 import { usePathname } from 'next/navigation'
 
+// Primary action: flat brass fill with navy text, matching the header and hero CTAs.
 const Button = ({ type, label = '', disabled = false, size = 'md', link }: { type: "button" | "submit" | "reset" | undefined, label: any | string, disabled: boolean, size: string, link: string | null }) => {
     const router = useRouter();
     const path = usePathname()
-
-
 
     const handleClick = () => {
         router.push(`${path}/${link}`)
     }
 
-    const buttonClass = `
-      ${size === 'xl' ? 'h-14 w-40 px-8 m-4' : size === 'lg' ? 'h-12 px-6 m-2' : 'h-10 px-5 m-2'}
-      mt-5 text-white bg-gradient-to-r from-cyan-800 via-cyan-800 to-teal-900
-      hover:bg-gradient-to-br hover:shadow-lg
-      focus:ring-1 focus:outline-none focus:ring-teal-500
-      dark:focus:ring-teal-800
-      shadow-lg shadow-teal-700/40 hover:shadow-teal-500/40
-      dark:shadow-lg dark:shadow-teal-800/80
-      font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2
-      min-h-[45px] min-w-[45px]
-      transition-all duration-200
-      disabled:opacity-50 disabled:cursor-not-allowed
-    `
+    const sizeClass = size === 'xl'
+        ? 'min-h-[56px] min-w-[10rem] px-8 text-lg'
+        : size === 'lg'
+            ? 'min-h-[48px] px-6 text-[17px]'
+            : 'min-h-[44px] px-5 text-base'
+
+    const buttonClass = `inline-flex items-center justify-center gap-2 rounded-lg bg-brass-500 font-semibold text-navy-950
+      transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600 active:translate-y-0
+      disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:bg-brass-500
+      ${sizeClass}`
 
     return type === "submit" ? (
       <button disabled={disabled} type={type} className={buttonClass}>

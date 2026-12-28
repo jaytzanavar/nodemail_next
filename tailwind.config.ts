@@ -55,8 +55,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-hanken)", "var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-playfair)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "var(--font-sans-greek)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-display-greek)", "Georgia", "serif"],
+        // Figures: Lato, falling through to the Greek text face for any Greek words
+        numeric: ["var(--font-numeric)", "var(--font-sans-greek)", "system-ui", "sans-serif"],
       },
       letterSpacing: {
         eyebrow: "0.22em",

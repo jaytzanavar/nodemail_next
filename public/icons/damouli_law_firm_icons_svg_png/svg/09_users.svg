@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Back figure -->
+  <polygon points="128,108 168,128 168,180 128,160" fill="#061B30"/>
+  <polygon points="168,128 208,108 208,160 168,180" fill="#0B2C4D"/>
+  <polygon points="168,88 208,108 168,128 128,108" fill="#174673"/>
+  <circle cx="168" cy="68" r="22" fill="#A68059"/>
+  <!-- Front figure -->
+  <polygon points="56,146 104,170 104,228 56,204" fill="#061B30"/>
+  <polygon points="104,170 152,146 152,204 104,228" fill="#0B2C4D"/>
+  <polygon points="104,122 152,146 104,170 56,146" fill="#174673"/>
+  <circle cx="104" cy="100" r="26" fill="#C8A47E"/>
+
+</svg>

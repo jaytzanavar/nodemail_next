@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+
+  <!-- Isometric Shield -->
+  <path d="M128,42 L208,74 L196,158 C188,196 156,222 128,236 C100,222 68,196 60,158 L48,74 Z" fill="#061B30"/>
+  <path d="M128,42 L208,74 L196,158 C188,196 156,222 128,236 Z" fill="#0B2C4D"/>
+  <path d="M128,58 L192,84 L182,154 C175,186 150,208 128,220 C106,208 81,186 74,154 L64,84 Z" fill="none" stroke="#A68059" stroke-width="8"/>
+  <!-- Checkmark -->
+  <path d="M98,136 L120,158 L164,110" fill="none" stroke="#C8A47E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>
