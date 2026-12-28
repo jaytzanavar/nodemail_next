@@ -7,7 +7,7 @@ import { getPracticeContent } from '@/content/practice'
 import { ANNULMENT_PATH, CADASTRE_PATH, CIVIL_PATH, EU_LAW_PATH } from '@/lib/routes'
 
 // Slide for a practice page: its hero copy and its first four service groups
-function practiceSlide(path: string, locale: string): FeaturedSlide {
+function practiceSlide(path: string, locale: string, btn: string): FeaturedSlide {
     const { hero, services } = getPracticeContent(path, locale)
     return {
         tab: hero.title,
@@ -15,7 +15,7 @@ function practiceSlide(path: string, locale: string): FeaturedSlide {
         title: hero.title,
         text: hero.text,
         points: services.groups.slice(0, 4).map(({ icon, title }) => ({ icon, label: title })),
-        btn: services.title,
+        btn,
         href: `/${locale}/${path}`,
     }
 }
@@ -37,7 +37,7 @@ const AnnulmentTeaser = async ({ locale }: { locale: string }) => {
             btn: annulment.teaser.btn,
             href: `/${locale}/${ANNULMENT_PATH}`,
         },
-        practiceSlide(CADASTRE_PATH, locale),
+        practiceSlide(CADASTRE_PATH, locale, featured.practiceBtn[CADASTRE_PATH]),
         {
             tab: areas('card0.title'),
             eyebrow: featured.civil.eyebrow,
@@ -47,7 +47,7 @@ const AnnulmentTeaser = async ({ locale }: { locale: string }) => {
             btn: featured.civil.btn,
             href: `/${locale}/${CIVIL_PATH}`,
         },
-        practiceSlide(EU_LAW_PATH, locale),
+        practiceSlide(EU_LAW_PATH, locale, featured.practiceBtn[EU_LAW_PATH]),
     ]
 
     return <FeaturedCarousel slides={slides} label={featured.label} pause={featured.pause} play={featured.play} />

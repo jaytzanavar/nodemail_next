@@ -48,6 +48,9 @@ const Areas = ({ locale, title, groups, card0, card1, card2, card3, card4, card5
     const areaCard = (idx: number, position: number) => {
         const card = cards[idx]
         const page = CARD_PAGES[idx]
+        // Only the title is the link's text; its `after` layer stretches over the
+        // card, so the whole card stays clickable.
+        const linkClass = 'after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-brass-500'
         const className = `group relative flex h-full items-start gap-5 overflow-hidden rounded-2xl border border-stone-100 bg-white p-6 transition-all duration-300 ease-lift hover:-translate-y-1.5 hover:border-brass-200 hover:shadow-card md:flex-col
             before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:origin-left before:scale-x-0 before:bg-brass-rule before:transition-transform before:duration-500 before:ease-lift hover:before:scale-x-100`
         const body = (
@@ -57,7 +60,11 @@ const Areas = ({ locale, title, groups, card0, card1, card2, card3, card4, card5
                 </span>
                 <span className='flex flex-1 flex-col md:w-full'>
                     <span className='flex items-start justify-between gap-3'>
-                        <h4 className='font-display text-[21px] font-bold leading-snug text-ink-900'>{card.title}</h4>
+                        <h4 className='font-display text-[21px] font-bold leading-snug text-ink-900'>
+                            {page
+                                ? <Link href={`/${locale}/${page}`} className={linkClass}>{card.title}</Link>
+                                : <a href={ctaHref} className={linkClass}>{card.title}</a>}
+                        </h4>
                         <Icon name='arrow-right' className='mt-1.5 h-[17px] w-[17px] text-brass-600 transition-transform duration-300 group-hover:translate-x-1' />
                     </span>
                     <p className='mt-2 text-[16px] leading-relaxed text-ink-700'>{card.text}</p>
@@ -66,9 +73,7 @@ const Areas = ({ locale, title, groups, card0, card1, card2, card3, card4, card5
         )
         return (
             <Reveal as='li' key={card.title} delay={position * 0.12}>
-                {page
-                    ? <Link href={`/${locale}/${page}`} className={className}>{body}</Link>
-                    : <a href={ctaHref} className={className}>{body}</a>}
+                <div className={className}>{body}</div>
             </Reveal>
         )
     }

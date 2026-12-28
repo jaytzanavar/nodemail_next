@@ -4,13 +4,18 @@
 // of the carousel controls.
 //
 // The civil law points repeat the three fields named in the Areas card text.
+//
+// `practiceBtn` holds the button label of each practice page slide, by path.
+// Each label names its page, so that no two links share the same text.
 import type { IconName } from '@/components/Icon/Icon'
+import { CADASTRE_PATH, EU_LAW_PATH } from '@/lib/routes'
 
 export type FeaturedContent = {
     label: string
     pause: string
     play: string
     civil: { eyebrow: string; text: string; points: { icon: IconName; label: string }[]; btn: string }
+    practiceBtn: { [path: string]: string }
 }
 
 const CONTENT: { [locale: string]: FeaturedContent } = {
@@ -28,6 +33,10 @@ const CONTENT: { [locale: string]: FeaturedContent } = {
             ],
             btn: 'Περισσότερα για το αστικό δίκαιο',
         },
+        practiceBtn: {
+            [CADASTRE_PATH]: 'Περισσότερα για το δίκαιο κτηματολογίου',
+            [EU_LAW_PATH]: 'Περισσότερα για το ευρωπαϊκό δίκαιο',
+        },
     },
     en: {
         label: 'Areas of law',
@@ -43,6 +52,10 @@ const CONTENT: { [locale: string]: FeaturedContent } = {
             ],
             btn: 'More on civil law',
         },
+        practiceBtn: {
+            [CADASTRE_PATH]: 'More on cadastre law',
+            [EU_LAW_PATH]: 'More on European law',
+        },
     },
     fr: {
         label: 'Domaines du droit',
@@ -57,6 +70,10 @@ const CONTENT: { [locale: string]: FeaturedContent } = {
                 { icon: 'building', label: 'Droit des biens' },
             ],
             btn: 'En savoir plus sur le droit civil',
+        },
+        practiceBtn: {
+            [CADASTRE_PATH]: 'En savoir plus sur le droit du cadastre',
+            [EU_LAW_PATH]: 'En savoir plus sur le droit européen',
         },
     },
 }
