@@ -1,10 +1,21 @@
 import type { Metadata } from 'next'
-import { FIRM_EMAIL, FIRM_GEO, FIRM_HOURS, FIRM_MAPS_URL, FIRM_NAME, FIRM_NAME_GREEK, FIRM_PHONE } from '@/lib/firm'
+import { FIRM_EMAIL, FIRM_GEO, FIRM_HOURS, FIRM_LAWYERS,FIRM_MAPS_URL, FIRM_NAME, FIRM_NAME_GREEK, FIRM_PHONE } from '@/lib/firm'
 
 export const SITE_URL = 'https://damoulilawfirm.com'
 
 // Identifier that ties every piece of structured data to the same firm
 export const FIRM_ID = `${SITE_URL}/#firm`
+
+// Identifier of one lawyer in the structured data
+function lawyerId(slug: string): string {
+    return `${SITE_URL}/#${slug}`
+}
+
+const LAWYER_TITLES: { [locale: string]: string } = {
+    en: 'Lawyer',
+    gr: 'Δικηγόρος',
+    fr: 'Avocate'
+}
 
 // Picture shown when a page is shared on social media or in a chat app.
 // The address is absolute so it never points at a preview or local host.
@@ -117,8 +128,17 @@ export function buildFirmJsonLd(locale: string, practiceAreas: string[]) {
                     ...FIRM_HOURS
                 },
                 areaServed: { '@type': 'Country', name: 'Greece' },
-                knowsAbout: practiceAreas
+                knowsAbout: practiceAreas,
+                employee: FIRM_LAWYERS.map((lawyer) => ({ '@id': lawyerId(lawyer.slug) }))
             },
+            ...FIRM_LAWYERS.map((lawyer) => ({
+                '@type': 'Person',
+                '@id': lawyerId(lawyer.slug),
+                name: lawyer.name,
+                alternateName: lawyer.otherNames,
+                jobTitle: LAWYER_TITLES[locale] ?? LAWYER_TITLES.en,
+                worksFor: { '@id': FIRM_ID }
+            })),
             {
                 '@type': 'WebSite',
                 '@id': `${SITE_URL}/#website`,

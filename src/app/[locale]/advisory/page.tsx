@@ -1,7 +1,7 @@
 import React from 'react'
 import Hero from '@/components/Hero/Hero'
 import Areas from '@/components/Areas/Areas'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server'
 import { PropsInterface } from '@/app/common/PropsInterface'
 
 
@@ -11,6 +11,7 @@ export default async function AdvisoryPage(props: PropsInterface) {
 
 
     const { locale } = props.params
+    unstable_setRequestLocale(locale)
     const ar = await getTranslations({ locale, namespace: 'Areas' });
     const adv = await getTranslations({ locale, namespace: 'Advisory' });
 

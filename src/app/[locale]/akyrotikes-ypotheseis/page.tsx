@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { unstable_setRequestLocale } from 'next-intl/server'
 import Hero from '@/components/Hero/Hero'
 import Icon from '@/components/Icon/Icon'
 import BrandIcon from '@/components/Icon/BrandIcon'
@@ -75,6 +76,7 @@ const BulletList = ({ items }: { items: string[] }) => (
 
 export default function AnnulmentPage(props: PropsInterface) {
     const { locale } = props.params
+    unstable_setRequestLocale(locale)
     const c = getAnnulmentContent(locale)
 
     return (

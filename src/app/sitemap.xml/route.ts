@@ -7,11 +7,10 @@ import { getPracticeContent } from '@/content/practice'
 // (14.1) cannot emit the hreflang links that tie the three language versions
 // of a page together.
 
-// The build date stands in for "last changed" on pages with no date of their own.
-const BUILD_DATE = new Date().toISOString().slice(0, 10)
-
 // Path after the locale ('' is the home page), most important first.
 // Add a page here when you add a route under src/app/[locale]/.
+// `lastModified` is given only for pages whose copy carries a real date; a
+// made-up date teaches search engines to ignore the field.
 const PAGES: { path: string, priority: string, lastModified?: string }[] = [
     { path: '', priority: '1.0' },
     { path: 'advisory', priority: '0.9' },
@@ -45,7 +44,7 @@ export function GET() {
             urls.push([
                 '  <url>',
                 `    <loc>${pageUrl(locale, page.path)}</loc>`,
-                `    <lastmod>${page.lastModified ?? BUILD_DATE}</lastmod>`,
+                ...(page.lastModified ? [`    <lastmod>${page.lastModified}</lastmod>`] : []),
                 `    <priority>${page.priority}</priority>`,
                 ...alternates,
                 '  </url>'

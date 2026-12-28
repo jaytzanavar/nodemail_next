@@ -1,6 +1,6 @@
 import React from "react";
 import Hero from "@/components/Hero/Hero";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import { PropsInterface } from "@/app/common/PropsInterface";
 
 type Section = {
@@ -10,6 +10,7 @@ type Section = {
 
 const PrivacyPage = async (props: PropsInterface) => {
   const { locale } = props.params;
+  unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Privacy" });
 
   const sections = t.raw("sections") as Section[];

@@ -2,7 +2,7 @@ import React from "react";
 import Hero from "@/components/Hero/Hero";
 import Icon from "@/components/Icon/Icon";
 import { IconName } from "@/components/Icon/Icon";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import { PropsInterface } from "@/app/common/PropsInterface";
 import { FIRM_EMAIL } from "@/lib/firm";
 
@@ -17,6 +17,7 @@ const PERK_ICONS: IconName[] = ["scale", "users", "building"];
 
 const CareersPage = async (props: PropsInterface) => {
   const { locale } = props.params;
+  unstable_setRequestLocale(locale);
   const car = await getTranslations({ locale, namespace: "Careers" });
 
   const positions = car.raw("positions") as Position[];

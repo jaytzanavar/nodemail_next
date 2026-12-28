@@ -2,6 +2,17 @@
 export const FIRM_NAME = 'Damouli Stefanopoulou Antonopoulou & Associates'
 // The name the firm is listed under on Google Maps
 export const FIRM_NAME_GREEK = 'Δικηγορική Εταιρεία Δαμουλή Στεφανοπούλου Αντωνοπούλου και Συνεργάτες'
+// The firm's lawyers, published in the structured data so that a search for a
+// lawyer's name can lead to the firm. `name` is the name the lawyer is known
+// by; `otherNames` are the formal name and the Greek spellings. `slug` is only
+// used to build an identifier and must be unique.
+export const FIRM_LAWYERS: { slug: string, name: string, otherNames: string[] }[] = [
+    {
+        slug: 'teta-damouli',
+        name: 'Teta Damouli',
+        otherNames: ['Panagiota Damouli', 'Τέτα Δαμουλή', 'Παναγιώτα Δαμουλή']
+    }
+]
 // Pin position of the office, taken from the Google Maps listing below
 export const FIRM_GEO = { latitude: 37.9922827, longitude: 23.7624542 }
 // Monday to Friday, as shown in the footer

@@ -2,12 +2,13 @@ import React from 'react'
 import Forms from '@/components/Forms/Forms'
 import Hero from '@/components/Hero/Hero'
 import Icon from '@/components/Icon/Icon'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server'
 import { PropsInterface } from '@/app/common/PropsInterface'
 import { FIRM_EMAIL, FIRM_PHONE, FIRM_PHONE_HREF } from '@/lib/firm'
 
 const CommunicationPage = async (props: PropsInterface) => {
     const { locale } = props.params
+    unstable_setRequestLocale(locale)
     const com = await getTranslations({ locale, namespace: 'Communication' });
 
     return (

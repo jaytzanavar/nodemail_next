@@ -2,13 +2,18 @@ import React from 'react'
 import Hero from '@/components/Hero/Hero'
 import Strategy from '@/components/Strategy/Strategy'
 import ReviewsWall, { WallReview } from '@/components/ReviewsWall/ReviewsWall'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server'
 import { PropsInterface } from '@/app/common/PropsInterface'
 import { getGoogleReviews } from '@/lib/reviews'
 import { FIRM_MAPS_URL } from '@/lib/firm'
 
+// The page is built ahead of time; it is rebuilt at most once an hour so the
+// Google reviews stay current.
+export const revalidate = 3600
+
 const ResponsibilitiesPage = async (props: PropsInterface) => {
     const { locale } = props.params
+    unstable_setRequestLocale(locale)
     const res = await getTranslations({ locale, namespace: 'Responsibilities' })
     const content = await getTranslations({ locale, namespace: 'Content' })
     const rev = await getTranslations({ locale, namespace: 'Reviews' })

@@ -1,13 +1,17 @@
 
 
 import Content from "@/components/Content/Content";
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { PropsInterface } from "../common/PropsInterface";
 import dynamic from "next/dynamic";
 import { buildPageMetadata } from "@/lib/seo";
 import AnnulmentTeaser from "@/components/AnnulmentTeaser/AnnulmentTeaser";
 import Philosophy from "@/components/Philosophy/Philosophy";
 
+
+// The page is built ahead of time; it is rebuilt at most once an hour so the
+// Google reviews stay current.
+export const revalidate = 3600
 
 export async function generateMetadata({ params: { locale } }: any) {
 
@@ -40,6 +44,7 @@ async function getReviews(): Promise<{ rating?: number, reviews?: Array<any> }> 
 
 export default async function Home(props: PropsInterface) {
   const { locale } = props.params
+  unstable_setRequestLocale(locale)
   const reviews = await getReviews();
 
   const exp = await getTranslations({ locale, namespace: 'Experience' });

@@ -9,8 +9,8 @@ import FloatingContact from "@/components/FloatingContact/FloatingContact";
 import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { Suspense } from "react";
 import Loading from "@/components/Loader/Loader";
-import { getTranslations } from "next-intl/server";
-import { SITE_URL, languageTag } from "@/lib/seo";
+import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
+import { LOCALES, SITE_URL, languageTag } from "@/lib/seo";
 import FirmJsonLd from "@/components/FirmJsonLd/FirmJsonLd";
 import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
 
@@ -62,6 +62,13 @@ const lato = Lato({
 })
 
 
+// Every page is built ahead of time, once per language, instead of being
+// rendered again on each visit. For this to hold, the layout and each page
+// must call unstable_setRequestLocale before using translations.
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }))
+}
+
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
 
   const t = await getTranslations({ locale, namespace: 'Metadata' });
@@ -72,12 +79,12 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     metadataBase: new URL(SITE_URL),
     title: t("title"),
     description: t("description"),
-    keywords: t("keywords"),
     icons: { icon: '/favicon.ico', apple: '/apple-touch-icon.png' },
     manifest: '/site.webmanifest',
-    // Google Search Console's "HTML tag" verification. Set the variable in
-    // Vercel to the content value of the tag Google gives you.
-    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+    // Renders <meta name="google-site-verification" content="..."> on every
+    // page. The token comes from Search Console (Ownership verification,
+    // HTML tag) and is public, so it is written here directly.
+    verification: { google: 'PsXFeILersYB-C80qqsz_LHCfvY-EHpQ7kuIUdt9Fno' },
   }
 }
 
@@ -93,6 +100,7 @@ export default function RootLayout({
   children,
   params: { locale }
 }: Readonly<RootLayoutProps>) {
+  unstable_setRequestLocale(locale)
   const messages = useMessages()
 
 
