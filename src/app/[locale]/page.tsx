@@ -9,10 +9,6 @@ import AnnulmentTeaser from "@/components/AnnulmentTeaser/AnnulmentTeaser";
 import Philosophy from "@/components/Philosophy/Philosophy";
 
 
-// The page is built ahead of time; it is rebuilt at most once an hour so the
-// Google reviews stay current.
-export const revalidate = 3600
-
 export async function generateMetadata({ params: { locale } }: any) {
 
   const t = await getTranslations({ locale, namespace: 'Metadata' });
@@ -29,27 +25,12 @@ export async function generateMetadata({ params: { locale } }: any) {
 
 
 
-async function getReviews(): Promise<{ rating?: number, reviews?: Array<any> }> {
-  if (!process.env.API_ENDPOINT) return {};
-  try {
-    const q = await fetch(`${process.env.API_ENDPOINT}/api/google-info`, {
-      next: { revalidate: 3600 },
-    });
-    if (!q.ok) return {};
-    return await q.json();
-  } catch {
-    return {};
-  }
-}
-
 export default async function Home(props: PropsInterface) {
   const { locale } = props.params
   unstable_setRequestLocale(locale)
-  const reviews = await getReviews();
 
   const exp = await getTranslations({ locale, namespace: 'Experience' });
   const ar = await getTranslations({ locale, namespace: 'Areas' });
-  const rev = await getTranslations({ locale, namespace: 'Reviews' });
   const com = await getTranslations({ locale, namespace: 'Communication' });
 
   const DynamicSubcontent = dynamic(() => import('../../components/SubContent/Subcontent'), {
@@ -61,10 +42,6 @@ export default async function Home(props: PropsInterface) {
   })
 
   const DynamicExperience = dynamic(() => import('../../components/Experience/Experience'), {
-    loading: () => <p>Loading...</p>,
-  })
-
-  const DynamicReviews = dynamic(() => import('../../components/Reviews/Reviews'), {
     loading: () => <p>Loading...</p>,
   })
 
@@ -106,14 +83,7 @@ export default async function Home(props: PropsInterface) {
         <AnnulmentTeaser locale={locale} />
       </section>
 
-      {/* ── Sector 6: Reviews — only rendered when Google reviews are available ── */}
-      {reviews.reviews && reviews.reviews.length > 0 &&
-        <section id="reviews" className="w-full scroll-mt-24">
-          <DynamicReviews title={rev('title')} googleVerUser={rev('gvu')} userReview={rev('userR')} reviewsA={{ rating: reviews.rating ?? 0, reviews: reviews.reviews }} />
-        </section>
-      }
-
-      {/* ── Sector 7: Contact — lead form posting to /api/mail ── */}
+      {/* ── Sector 6: Contact — lead form posting to /api/mail ── */}
       <section id="contact" className="w-full scroll-mt-24">
         <DynamicForms title={com('title')} subtitle={com('home_subtitle')} name={com('name')} email={com('email')} phone={com('phone')} subject={com('subject')} message={com('message')} btn={com('btn')} success={com('success')} error={com('error')} required={com('required')} invalidEmail={com('invalid_email')} />
       </section>
