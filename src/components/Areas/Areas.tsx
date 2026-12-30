@@ -5,7 +5,9 @@ import Reveal from '@/components/Reveal/Reveal';
 import BrandIcon, { BrandIconName } from '@/components/Icon/BrandIcon';
 import { ANNULMENT_PATH, CADASTRE_PATH, CIVIL_PATH, CONTRACT_PATH, CORPORATE_PATH, EMPLOYMENT_PATH } from '@/lib/routes';
 
-type AreaCard = { title: string, text: string }
+// `problem` is one plain line in the client's own words ("Dismissed, unpaid,
+// or in a dispute at work?"); `text` says what the firm does about it.
+type AreaCard = { title: string, problem?: string, text: string }
 
 interface AreasProps {
     locale: string
@@ -67,6 +69,8 @@ const Areas = ({ locale, title, groups, card0, card1, card2, card3, card4, card5
                         </h4>
                         <Icon name='arrow-right' className='mt-1.5 h-[17px] w-[17px] text-brass-600 transition-transform duration-300 group-hover:translate-x-1' />
                     </span>
+                    {card.problem &&
+                        <p className='mt-2 text-[17px] font-semibold leading-snug text-navy-800'>{card.problem}</p>}
                     <p className='mt-2 text-[16px] leading-relaxed text-ink-700'>{card.text}</p>
                 </span>
             </>

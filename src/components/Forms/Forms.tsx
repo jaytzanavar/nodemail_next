@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef, useEffect } from "react";
-import { Formik } from "formik";
+import { Formik, FormikProps } from "formik";
+import Icon from "@/components/Icon/Icon";
 import { sendMailForm } from "../../../lib/api";
 import dynamic from "next/dynamic";
 
@@ -25,9 +26,13 @@ interface FormsProps {
     error: string
     required: string
     invalidEmail: string
+    // One line under the send button: what is written here stays secret
+    confidential?: string
 }
 
-const Forms = ({ title, subtitle, name, email, phone, subject, message, btn, success, error, required, invalidEmail }: FormsProps) => {
+type FormValues = { name: string, email: string, phone: string, subject: string, message: string }
+
+const Forms = ({ title, subtitle, name, email, phone, subject, message, btn, success, error, required, invalidEmail, confidential }: FormsProps) => {
 
     const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
@@ -35,6 +40,16 @@ const Forms = ({ title, subtitle, name, email, phone, subject, message, btn, suc
     // reject submissions that arrive faster than a human could plausibly type.
     const formLoadedAt = useRef<number>(Date.now())
     useEffect(() => { formLoadedAt.current = Date.now() }, [])
+
+    // A link such as /fr/communication?subject=Droit%20européen#contact-form
+    // (the contact buttons of the practice pages) fills the subject in. The
+    // address is read here, after the page has loaded, so the page itself
+    // stays static.
+    const formik = useRef<FormikProps<FormValues>>(null)
+    useEffect(() => {
+        const wanted = new URLSearchParams(window.location.search).get('subject')?.trim().slice(0, 120)
+        if (wanted && !formik.current?.values.subject) formik.current?.setFieldValue('subject', wanted, false)
+    }, [])
 
     return (
         <div className="w-full bg-paper-2 px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
@@ -45,7 +60,8 @@ const Forms = ({ title, subtitle, name, email, phone, subject, message, btn, suc
                     {subtitle && <p className="mx-auto mt-4 max-w-xl text-[19px] leading-relaxed text-ink-700">{subtitle}</p>}
                 </div>
 
-                <Formik
+                <Formik<FormValues>
+                    innerRef={formik}
                     initialValues={{ name: '', email: '', phone: '', subject: '', message: '' }}
                     validate={values => {
                         const errors: any = {};
@@ -145,6 +161,12 @@ const Forms = ({ title, subtitle, name, email, phone, subject, message, btn, suc
                                         ? <span>{btn}</span>
                                         : <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-navy-950/30 border-t-navy-950" role="status" aria-hidden="true"></span>} />
                             </div>
+
+                            {confidential &&
+                                <p className="mt-5 flex items-start justify-center gap-2 text-center text-base leading-snug text-ink-600">
+                                    <Icon name="shield" className="mt-0.5 h-[18px] w-[18px] text-navy-700" />
+                                    {confidential}
+                                </p>}
                         </form>
                     )}
                 </Formik>

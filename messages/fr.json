@@ -11,6 +11,11 @@
     "title": "Contactez-nous directement",
     "message": "Envoyez-nous un message"
   },
+  "MobileBar": {
+    "label": "Contact rapide",
+    "call": "Appeler",
+    "book": "Prendre rendez-vous"
+  },
   "Header": {
     "cta": "Nous contacter",
     "responsibilities": {
@@ -75,6 +80,7 @@
   "Content": {
     "title": "bonjour titre ",
     "eyebrow": "Avocats",
+    "h1": "Cabinet d’avocats à Athènes",
     "scroll": "Faire défiler vers le bas",
     "prompt": "Réputation. Respect. Résultat.",
     "hero": "Avocats à Athènes, rompus au contentieux civil et administratif. Nous vous disons clairement où en est votre dossier et ce qu’il faut pour défendre vos droits.",
@@ -88,7 +94,9 @@
       "s3_n": "9 000+",
       "s3_l": "Affaires traitées"
     },
-    "alt_img": "Image d'arrière-plan du contenu du cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés"
+    "alt_img": "Image d'arrière-plan du contenu du cabinet d'avocats Damouli Stefanopoulou Antonopoulou et associés",
+    "call": "Ou appelez le",
+    "rating": "sur Google · {count} avis"
   },
   "SubContent": {
     "title": "Pourquoi nos clients nous font confiance",
@@ -123,6 +131,7 @@
   },
   "Experience": {
     "title": "Plus de 20 ans d’exercice, un cabinet depuis 2010",
+    "alt_img": "Statue de Thémis, déesse de la justice",
     "subtitle": "Au sein de notre cabinet d’avocats, nous nous engageons à fournir des services de haut niveau pour des honoraires raisonnables, au service de clients dans tout le pays. Plutôt qu’un traitement impersonnel, nous offrons l’honnêteté et des conditions de collaboration claires. Chaque dossier est traité avec le même soin et la même méthode, du premier rendez-vous jusqu’à l’issue finale.",
     "est": "Année de fondation",
     "cases_won": "Affaires gagnées",
@@ -135,28 +144,57 @@
     "group1": "État, travail et entreprises",
     "card0": {
       "title": "Droit Civil",
+      "problem": "Un divorce, une succession ou une dette qui ne vous est pas payée ?",
       "text": "Soutien juridique complet en matière de droit de la famille, des obligations et des biens, dédié à la pleine protection de vos droits."
     },
     "card1": {
       "title": "Droit Administratif",
+      "problem": "L’administration ou le fisc a pris une décision qui vous lèse ?",
       "text": "Représentation efficace et résolution des litiges avec l'État, les organismes publics, les collectivités locales et les autorités fiscales."
     },
     "card2": {
       "title": "Droit des Contrats",
+      "problem": "Un contrat à signer, ou un cocontractant qui ne tient pas ses engagements ?",
       "text": "Rédaction, examen et négociation sécurisés d'accords privés et de contrats immobiliers, adaptés à vos intérêts."
     },
     "card3": {
       "title": "Droit du Travail",
+      "problem": "Un licenciement, des salaires impayés ou un conflit au travail ?",
       "text": "Rédaction et examen des contrats de travail, représentation dans les litiges et conseil en conformité au travail."
     },
     "card4": {
       "title": "Opérations de Sociétés",
+      "problem": "Vous achetez, vendez ou restructurez une entreprise ?",
       "text": "Accompagnement des fusions, acquisitions et restructurations d’entreprises, de la première négociation à la signature."
     },
     "card5": {
       "title": "Droit Immobilier",
+      "problem": "Un achat, un bail ou un litige autour d’un bien immobilier ?",
       "text": "Accompagnement des transactions et des baux immobiliers, et résolution des litiges immobiliers."
     }
+  },
+  "FirstMeeting": {
+    "eyebrow": "Premier rendez-vous",
+    "title": "Votre premier rendez-vous en quatre étapes",
+    "subtitle": "Contacter un avocat ne vous engage à rien. Voici comment cela se passe.",
+    "steps": [
+      {
+        "title": "Vous nous contactez",
+        "text": "Par téléphone ou via le formulaire. Nous répondons sous 24 heures, du lundi au vendredi."
+      },
+      {
+        "title": "Nous fixons un rendez-vous",
+        "text": "Nous convenons avec vous du jour et de l’heure. Apportez les documents que vous avez : contrats, courriers, décisions."
+      },
+      {
+        "title": "Nous vous disons où vous en êtes",
+        "text": "Nous écoutons votre situation, puis nous vous expliquons clairement vos options, les démarches possibles et les honoraires."
+      },
+      {
+        "title": "Vous décidez",
+        "text": "Rien ne vous oblige à poursuivre. Si vous nous confiez votre dossier, nous nous mettons au travail."
+      }
+    ]
   },
   "Communication": {
     "why_choose": "Pourquoi Nous Choisir",
@@ -194,7 +232,8 @@
     "error": "Votre message n’a pas pu être envoyé. Veuillez réessayer ou nous appeler au +30 210 6930376.",
     "required": "Ce champ est obligatoire",
     "invalid_email": "Adresse email invalide",
-    "home_subtitle": "Décrivez-nous brièvement votre affaire. Ce que vous nous écrivez reste confidentiel."
+    "home_subtitle": "Décrivez-nous brièvement votre affaire. Ce que vous nous écrivez reste confidentiel.",
+    "confidential": "Tout ce que vous nous écrivez est couvert par le secret professionnel."
   },
   "Reviews": {
     "title": "Avis clients",
@@ -210,6 +249,7 @@
   },
   "Footer": {
     "brand": "Cabinet d’avocats Damouli Stefanopoulou Antonopoulou & Associés",
+    "logo_alt": "Logo du cabinet d’avocats Damouli",
     "text": "Cabinet d’avocats à Athènes. Conseil et représentation en justice en droit civil, administratif et commercial depuis 2010.",
     "contact": "Coordonnées",
     "email": "E-mail",
@@ -218,7 +258,8 @@
     "address": "Adresse",
     "addr_name": "3 Karystou & Iteas, Athènes",
     "privacy": "Politique de confidentialité",
-    "annulment": "Contentieux de l’annulation"
+    "annulment": "Contentieux de l’annulation",
+    "phone": "Téléphone"
   },
   "Responsibilities": {
     "hero": {
@@ -347,7 +388,7 @@
         "paragraphs": [
           "Vercel Inc. héberge le site et fournit les statistiques décrites ci-dessus.",
           "Google fournit le service de messagerie par lequel nous parviennent les messages du formulaire de contact. Les avis clients affichés sur la page d'accueil, ainsi que les photos de profil de leurs auteurs, sont chargés depuis Google.",
-          "La carte du pied de page charge ses images depuis OpenStreetMap et les drapeaux des langues sont chargés depuis le réseau jsDelivr. Votre navigateur se connecte directement à ces services, qui reçoivent donc votre adresse IP.",
+          "La carte du pied de page charge ses images depuis OpenStreetMap. Elle ne se charge que lorsque vous faites défiler la page jusqu’à elle ; à partir de ce moment, votre navigateur se connecte directement à OpenStreetMap, qui reçoit donc votre adresse IP.",
           "Certains de ces prestataires peuvent traiter des données en dehors de l'Espace économique européen. Dans ce cas, le transfert est encadré par les garanties exigées par le RGPD, telles que les clauses contractuelles types de la Commission européenne."
         ]
       },

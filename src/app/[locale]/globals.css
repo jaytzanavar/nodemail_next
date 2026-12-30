@@ -48,6 +48,12 @@
   overflow: hidden;
 }
 
+/* The phone's call/booking bar steps aside while a form field has focus, so
+   it does not sit between the field and the on-screen keyboard */
+body:has(input:focus, textarea:focus) .mobile-action-bar {
+  display: none;
+}
+
 /* Timer bar of the home page practice carousel */
 @keyframes carousel-progress {
   from {

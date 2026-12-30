@@ -42,6 +42,7 @@ const CommunicationPage = async (props: PropsInterface) => {
                     error={com('error')}
                     required={com('required')}
                     invalidEmail={com('invalid_email')}
+                    confidential={com('confidential')}
                 />
             </section>
 

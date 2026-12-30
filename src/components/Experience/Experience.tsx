@@ -8,7 +8,7 @@ import { ParallaxPicture } from '@/components/Parallax/Parallax';
 
 
 
-const Experience = ({ title, subtitle, est, cases_won, business_partners, trusting_clients }: { title: string, subtitle: string, est: string, cases_won: string, business_partners: string, trusting_clients: string }) => {
+const Experience = ({ title, subtitle, est, business_partners, trusting_clients, alt_img }: { title: string, subtitle: string, est: string, business_partners: string, trusting_clients: string, alt_img: string }) => {
 
     const ref = useRef<null | HTMLDivElement>(null)
     const [intersecting, setIntersecting] = useState(false)
@@ -43,11 +43,11 @@ const Experience = ({ title, subtitle, est, cases_won, business_partners, trusti
     }, [])
 
     const stats = [
-        { end: 2010, suffix: '', label: est },
-        // Same figure as the hero, so the page gives one win rate
-        { end: 98, suffix: '%', label: cases_won },
-        { end: 10, suffix: '+', label: business_partners },
-        { end: 1200, suffix: '+', label: trusting_clients },
+        // A year is a date, not a quantity: it is shown as is, never counted up
+        { end: 2010, suffix: '', label: est, counts: false },
+        // The win rate is in the hero, just above; it is not repeated here
+        { end: 10, suffix: '+', label: business_partners, counts: true },
+        { end: 1200, suffix: '+', label: trusting_clients, counts: true },
     ]
 
     return (
@@ -61,11 +61,11 @@ const Experience = ({ title, subtitle, est, cases_won, business_partners, trusti
                         {subtitle}
                     </p>
 
-                    <div ref={ref} className='mt-11 grid grid-cols-2 gap-8 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4'>
+                    <div ref={ref} className='mt-11 grid grid-cols-2 gap-8 sm:grid-cols-3'>
                         {stats.map(stat => (
                             <div key={stat.label}>
                                 <div className='font-numeric tabular-nums text-[40px] lg:text-[48px] font-bold leading-none text-brass-400'>
-                                    {intersecting ? <CountUp duration={4} end={stat.end} separator={stat.end > 2000 ? '' : ','} /> : 0}{stat.suffix}
+                                    {!stat.counts ? stat.end : intersecting ? <CountUp duration={1.5} end={stat.end} separator=',' /> : 0}{stat.suffix}
                                 </div>
                                 <div className='mt-3 text-lg font-bold leading-snug text-[#EAF1F5]'>{stat.label}</div>
                             </div>
@@ -74,7 +74,7 @@ const Experience = ({ title, subtitle, est, cases_won, business_partners, trusti
                 </div>
                 <div>
                     <ParallaxPicture className='aspect-[3/4] w-full max-h-[560px] rounded-2xl shadow-card-dark'>
-                        <Image placeholder='blur' src={themis_img} alt='Statue of Themis, goddess of justice' sizes='(max-width: 1024px) 100vw, 40vw'
+                        <Image placeholder='blur' src={themis_img} alt={alt_img} sizes='(max-width: 1024px) 100vw, 40vw'
                             fill className='object-cover' />
                     </ParallaxPicture>
                 </div>

@@ -18,7 +18,7 @@ const logoIcon = L.divIcon({
     iconAnchor: [19, 19],
     html: `
         <div style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;overflow:hidden;border-radius:50%;background:rgba(7,32,47,0.6);box-shadow:0 2px 8px rgba(7,32,47,0.45);border:2px solid rgba(176,141,91,0.9);">
-            <img src="${logo.src}" alt="Damouli law firm logo in map" style="width:28px;height:28px;max-width:none;object-fit:cover;border-radius:50%;" />
+            <img src="${logo.src}" alt="" style="width:28px;height:28px;max-width:none;object-fit:cover;border-radius:50%;" />
         </div>
     `
 })

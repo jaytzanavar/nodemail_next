@@ -6,6 +6,7 @@ import Header from "@/components/Header/Header";
 import UtilityBar from "@/components/UtilityBar/UtilityBar";
 import Footer from "@/components/Footer/Footer";
 import FloatingContact from "@/components/FloatingContact/FloatingContact";
+import MobileActionBar from "@/components/MobileActionBar/MobileActionBar";
 import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { Suspense } from "react";
 import Loading from "@/components/Loader/Loader";
@@ -19,10 +20,16 @@ import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
 // the browser picks per character: Inter for text, Noto Serif for headings.
 // adjustFontFallback is off on the Latin faces because the generated local
 // fallback would otherwise catch the Greek characters before the paired face.
+//
+// Only three files are preloaded, the ones the hero needs on every language:
+// Hanken Grotesk, and Playfair Display upright and italic. `subsets` lists
+// what is preloaded, not what is available: the other subsets (latin-ext) and
+// the faces marked `preload: false` still load, but only when the page uses a
+// character from them, so they no longer compete with the hero image.
 
 // Text face (Latin)
 const hanken = Hanken_Grotesk({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   display: 'swap',
   adjustFontFallback: false,
   variable: '--font-sans'
@@ -31,13 +38,14 @@ const hanken = Hanken_Grotesk({
 // Text face (Greek)
 const inter = Inter({
   subsets: ['greek'],
+  preload: false,
   display: 'swap',
   variable: '--font-sans-greek'
 })
 
 // Heading face (Latin), via the `font-display` Tailwind utility
 const playfair = Playfair_Display({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   style: ['normal', 'italic'],
   display: 'swap',
   adjustFontFallback: false,
@@ -49,6 +57,7 @@ const playfair = Playfair_Display({
 const notoSerif = Noto_Serif({
   subsets: ['greek', 'greek-ext'],
   style: ['normal', 'italic'],
+  preload: false,
   display: 'swap',
   variable: '--font-display-greek'
 })
@@ -57,6 +66,7 @@ const notoSerif = Noto_Serif({
 const lato = Lato({
   subsets: ['latin'],
   weight: ['700', '900'],
+  preload: false,
   display: 'swap',
   variable: '--font-numeric'
 })
@@ -121,6 +131,7 @@ export default function RootLayout({
             {children}
           </section>
           <Footer />
+          <MobileActionBar locale={locale} />
         </Suspense>
         <Analytics />
         <SpeedInsights />

@@ -11,6 +11,11 @@
     "title": "Reach us directly",
     "message": "Send us a message"
   },
+  "MobileBar": {
+    "label": "Quick contact",
+    "call": "Call",
+    "book": "Book a consultation"
+  },
   "Header": {
     "cta": "Contact us",
     "responsibilities": {
@@ -75,6 +80,7 @@
   "Content": {
     "title": "hello title ",
     "eyebrow": "Attorneys at Law",
+    "h1": "Law Firm in Athens",
     "scroll": "Scroll down",
     "prompt": "Reputation. Respect. Result.",
     "hero": "Civil and administrative litigation lawyers in Athens. We tell you plainly where your case stands and what it will take to defend your rights.",
@@ -88,7 +94,9 @@
       "s3_n": "9,000+",
       "s3_l": "Cases handled"
     },
-    "alt_img": "Damouli Stefanopoulou Antonopoulou and associates law firm background image in content"
+    "alt_img": "Damouli Stefanopoulou Antonopoulou and associates law firm background image in content",
+    "call": "Or call",
+    "rating": "on Google · {count} ratings"
   },
   "SubContent": {
     "title": "Why clients trust us",
@@ -123,6 +131,7 @@
   },
   "Experience": {
     "title": "Over 20 years in practice, a firm since 2010",
+    "alt_img": "Statue of Themis, goddess of justice",
     "subtitle": "At our law firm, we are committed to providing high-standard services for reasonable fees, serving clients throughout the country. Instead of impersonal treatment, we offer honesty and clear terms of cooperation. Every case receives the same care and method, from the first meeting to the final outcome.",
     "est": "Founded",
     "cases_won": "Cases won",
@@ -135,28 +144,57 @@
     "group1": "State, work and business",
     "card0": {
       "title": "Civil Law",
+      "problem": "A divorce, an inheritance, or money you are owed?",
       "text": "Comprehensive legal support in family, contract, and property law matters, dedicated to the full protection of your rights."
     },
     "card1": {
       "title": "Administrative Law",
+      "problem": "Has a public authority or the tax office decided against you?",
       "text": "Effective representation and dispute resolution with the state, public bodies, local authorities, and tax authorities."
     },
     "card2": {
       "title": "Contract Law",
+      "problem": "A contract to sign, or one the other side is not honouring?",
       "text": "Secure drafting, review, and negotiation of private agreements and property contracts, tailored to your interests."
     },
     "card3": {
       "title": "Employment Law",
+      "problem": "Dismissed, unpaid, or in a dispute at work?",
       "text": "Drafting and review of employment agreements, representation in disputes, and workplace compliance advice."
     },
     "card4": {
       "title": "Corporate Transactions",
+      "problem": "Buying, selling or restructuring a company?",
       "text": "Guidance on mergers, acquisitions, and corporate restructuring, from the first negotiation to signing."
     },
     "card5": {
       "title": "Real Estate Law",
+      "problem": "Buying or renting a property, or in a dispute over one?",
       "text": "Support in property transactions and leases, and resolution of real estate disputes."
     }
+  },
+  "FirstMeeting": {
+    "eyebrow": "First meeting",
+    "title": "Your first meeting in four steps",
+    "subtitle": "Contacting a lawyer commits you to nothing. Here is what happens.",
+    "steps": [
+      {
+        "title": "You contact us",
+        "text": "By phone or through the form. We reply within 24 hours, Monday to Friday."
+      },
+      {
+        "title": "We set a meeting",
+        "text": "We agree a day and time with you. Bring the documents you have: contracts, letters, decisions."
+      },
+      {
+        "title": "We tell you where you stand",
+        "text": "We listen to your situation, then explain your options, the possible steps and the fees in plain terms."
+      },
+      {
+        "title": "You decide",
+        "text": "Nothing obliges you to continue. If you entrust us with your case, we start work."
+      }
+    ]
   },
   "Communication": {
     "why_choose": "Why Choose Us",
@@ -194,7 +232,8 @@
     "error": "Your message could not be sent. Please try again, or call us on +30 210 6930376.",
     "required": "This field is required",
     "invalid_email": "Invalid email address",
-    "home_subtitle": "Tell us briefly about your matter. What you write stays confidential."
+    "home_subtitle": "Tell us briefly about your matter. What you write stays confidential.",
+    "confidential": "Everything you tell us is covered by professional secrecy."
   },
   "Reviews": {
     "title": "Client reviews",
@@ -210,6 +249,7 @@
   },
   "Footer": {
     "brand": "Damouli Stefanopoulou Antonopoulou & Associates Law Firm",
+    "logo_alt": "Damouli law firm logo",
     "text": "Law firm in Athens. Advice and court representation in civil, administrative and commercial law since 2010.",
     "contact": "Contact Info",
     "email": "Email",
@@ -218,7 +258,8 @@
     "address": "Address",
     "addr_name": "3 Karystou & Iteas, Athens",
     "privacy": "Privacy Policy",
-    "annulment": "Annulment Cases"
+    "annulment": "Annulment Cases",
+    "phone": "Phone"
   },
   "Responsibilities": {
     "hero": {
@@ -347,7 +388,7 @@
         "paragraphs": [
           "Vercel Inc. hosts the website and provides the statistics described above.",
           "Google provides the email service through which contact form messages reach us. The client reviews shown on the home page, and the reviewers' profile pictures, are loaded from Google.",
-          "The map in the footer loads its images from OpenStreetMap, and the language flags are loaded from the jsDelivr content network. Your browser connects to these services directly, so they receive your IP address.",
+          "The map in the footer loads its images from OpenStreetMap. It loads only when you scroll down to it; from that moment your browser connects to OpenStreetMap directly, so it receives your IP address.",
           "Some of these providers may process data outside the European Economic Area. In that case the transfer is covered by the safeguards the GDPR requires, such as the European Commission's standard contractual clauses."
         ]
       },

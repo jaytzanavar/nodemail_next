@@ -12,7 +12,7 @@ export default function Loading() {
                 <div className="relative flex h-28 w-28 items-center justify-center">
                     <div className="absolute inset-0 rounded-full border-[3px] border-stone-200"></div>
                     <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-brass-500 motion-safe:animate-spin"></div>
-                    <Image src={logo} alt="" priority sizes="56px"className="h-14 w-14 object-contain" />
+                    <Image src={logo} alt="" sizes="56px" className="h-14 w-14 object-contain" />
                 </div>
 
                 {/* Firm name */}

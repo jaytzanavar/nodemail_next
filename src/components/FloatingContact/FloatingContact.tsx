@@ -8,8 +8,8 @@ import { FIRM_EMAIL, FIRM_PHONE, FIRM_PHONE_HREF } from '@/lib/firm'
 
 // The utility bar with the phone and email scrolls away with the page.
 // Past this point it is out of view, so the floating button takes over.
-// Below md there is no utility bar, so the button is always shown there:
-// that case is plain CSS and server-rendered, so it does not wait for scripts.
+// Below md the button is not shown at all: it sat on top of the body text
+// there, and the fixed call/booking bar (MobileActionBar) does its job.
 const SHOW_AFTER_PX = 80
 
 const rowClass = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-[17px] font-semibold text-ink-900 transition-colors duration-150 hover:bg-paper'
@@ -61,7 +61,7 @@ const FloatingContact = ({ locale }: { locale: string }) => {
     return (
         <div
             ref={rootRef}
-            className={`fixed bottom-5 right-5 z-40 sm:bottom-6 sm:right-6 transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${scrolled ? '' : 'md:invisible md:translate-y-5 md:scale-75 md:opacity-0'}`}
+            className={`hidden md:block fixed bottom-6 right-6 z-40 transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${scrolled ? '' : 'md:invisible md:translate-y-5 md:scale-75 md:opacity-0'}`}
             onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOpen(true) }}
             onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOpen(false) }}
         >

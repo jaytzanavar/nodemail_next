@@ -15,6 +15,10 @@ type countryType = { [key: string]: string }
 
 const DEFAULT_COUNTRIES: countryType = { gb: 'GB', fr: 'FR', gr: 'GR' }
 
+// The flags are served from /public/flags, not from the library's default
+// CDN, so the page makes no request to a third party for them.
+const FLAGS_URL = '/flags/'
+
 
 const Header = ({ locale }: { locale: string }) => {
 
@@ -92,6 +96,7 @@ const Header = ({ locale }: { locale: string }) => {
         <ReactCountryFlag
           countryCode={currentLocale === 'en' ? 'gb' : currentLocale}
           svg
+          cdnUrl={FLAGS_URL}
           style={{
             width: flagSize,
             height: flagSize,
@@ -126,6 +131,7 @@ const Header = ({ locale }: { locale: string }) => {
                       <ReactCountryFlag
                         countryCode={loc}
                         svg
+                        cdnUrl={FLAGS_URL}
                         style={{
                           width: '1.25rem',
                           height: '1.25rem',
@@ -149,14 +155,18 @@ const Header = ({ locale }: { locale: string }) => {
 
   return (
     <header className='sticky top-0 z-50 bg-paper border-b border-stone-200 shadow-header'>
-      <nav className='relative z-20 mx-auto flex h-[72px] lg:h-24 max-w-[1440px] items-center justify-between gap-3 lg:gap-6 px-4 sm:px-6 lg:px-10'>
+      <nav className='relative z-20 mx-auto flex h-[72px] lg:h-24 max-w-[1440px] items-center justify-between gap-3 lg:gap-4 xl:gap-6 px-4 sm:px-6 xl:px-10'>
         {/* Logo + Business Name */}
-        {/* On desktop the logo and the actions each take an equal share of
-            the row (lg:flex-1), which keeps the nav links centred. */}
-        <div className='flex shrink-0 lg:flex-1'>
+        {/* From xl the logo and the actions each take an equal share of the
+            row (flex-1), which keeps the nav links centred. Between lg and xl
+            the row is too narrow for that: an equal share is smaller than the
+            firm name, which then ran into the first link. There the logo
+            keeps its own width, the type is a step smaller, and the actions
+            take what is left. */}
+        <div className='flex shrink-0 xl:flex-1'>
           <Link locale={locale} href={'/' + locale} aria-label={`${t('firmLine1')} ${t('firmLine2')}`} className='flex shrink-0 items-center gap-3'>
             <Image className='h-9 lg:h-[42px] w-auto' placeholder='blur' src={logo} alt='' />
-            <span className='hidden min-[480px]:flex flex-col text-[17px] xl:text-[19px] font-bold leading-[1.25] tracking-[-0.01em] text-navy-900'>
+            <span className='hidden min-[480px]:flex flex-col text-[17px] lg:text-[15px] xl:text-[19px] font-bold leading-[1.25] tracking-[-0.01em] text-navy-900'>
               <span className='whitespace-nowrap'>{t('firmLine1')}</span>
               <span className='whitespace-nowrap'>{t('firmLine2')}</span>
             </span>
@@ -165,22 +175,22 @@ const Header = ({ locale }: { locale: string }) => {
 
         {/* Desktop nav, centred. Each link carries its own 12px side padding
             (a wider hover target). */}
-        <ul className='hidden lg:flex items-center gap-1'>
+        <ul className='hidden lg:flex items-center gap-0.5 xl:gap-1'>
           {navItems.map((item) => (
             <li key={locale + '/' + item.key} className='relative group'>
               <Link locale={locale} aria-current={isActive(item.key) ? 'page' : undefined}
-                className={`relative inline-flex h-11 items-center gap-1.5 whitespace-nowrap px-3 text-[17px] transition-colors duration-200 hover:text-navy-900
-                  after:absolute after:bottom-1.5 after:left-3 after:right-3 after:h-0.5 after:origin-left after:bg-brass-500 after:transition-transform after:duration-300 after:ease-lift
+                className={`relative inline-flex h-11 items-center gap-1.5 whitespace-nowrap px-2.5 xl:px-3 text-base xl:text-[17px] transition-colors duration-200 hover:text-navy-900
+                  after:absolute after:bottom-1.5 after:left-2.5 after:right-2.5 xl:after:left-3 xl:after:right-3 after:h-0.5 after:origin-left after:bg-brass-500 after:transition-transform after:duration-300 after:ease-lift
                   ${isActive(item.key) ? 'font-semibold text-navy-900 after:scale-x-100' : 'font-medium text-ink-700 after:scale-x-0 hover:after:scale-x-100 group-focus-within:after:scale-x-100'}`}
                 href={`/${locale}/${item.key}`}>
                 {t(`${item.key}.title`)}
                 {item.children && <Icon name='chevron-down' className='h-3 w-3 text-ink-500 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180' />}
               </Link>
 
-              {/* -left-[5px] + 1px border + 16px row padding = the link's 12px,
-                  so the sub-menu text lines up under its parent label */}
+              {/* -left-[5px] + 1px border + 16px row padding = the link's 12px
+                  (from xl), so the sub-menu text lines up under its parent label */}
               {item.children &&
-                <div className='invisible absolute -left-[5px] top-full z-50 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100'>
+                <div className='invisible absolute -left-[7px] xl:-left-[5px] top-full z-50 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100'>
                   <ul className={dropdownPanelClass}>
                     {item.children.map((child) => (
                       <li key={child}>
@@ -199,10 +209,10 @@ const Header = ({ locale }: { locale: string }) => {
         </ul>
 
         {/* Desktop actions: language pill + CTA (same 44px height) */}
-        <div className='hidden lg:flex lg:flex-1 items-center justify-end gap-3'>
+        <div className='hidden lg:flex lg:flex-1 items-center justify-end gap-2 xl:gap-3'>
           <LangDropdown flagSize='1.5rem' />
           <Link locale={locale} href={`/${locale}/communication`}
-            className='inline-flex h-11 items-center whitespace-nowrap rounded-lg bg-brass-500 px-5 text-[17px] font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600'>
+            className='inline-flex h-11 items-center whitespace-nowrap rounded-lg bg-brass-500 px-4 xl:px-5 text-base xl:text-[17px] font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brass-600'>
             {t('cta')}
           </Link>
         </div>

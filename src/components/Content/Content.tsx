@@ -4,9 +4,14 @@ import bg_img from '../../../public/design/img-columns.jpg'
 import Image from 'next/image';
 import Icon from '@/components/Icon/Icon';
 import { ParallaxBackdrop } from '@/components/Parallax/Parallax';
+import { FIRM_MAPS_URL, FIRM_PHONE, FIRM_PHONE_HREF } from '@/lib/firm';
 
 
-export default function Content() {
+// `rating` is the firm's score on Google, already formatted for the page's
+// language ("4,6"), and `ratingCount` the number of ratings behind it. Both
+// come from the Google listing itself (see src/lib/reviews.ts); without them
+// the rating is simply left out.
+export default function Content({ rating, ratingCount }: { rating?: string, ratingCount?: number }) {
 
     const t = useTranslations('Content');
 
@@ -31,16 +36,19 @@ export default function Content() {
 
             <div className='mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-10 py-20 md:py-[110px]'>
                 <div className='max-w-[760px]'>
-                    <div className='mb-6 flex items-center gap-3 text-[16px] sm:text-[17px] font-bold uppercase tracking-eyebrow text-brass-400'>
-                        <span className='h-0.5 w-[34px] bg-brass-500'></span>
-                        {t('eyebrow')}
-                    </div>
+                    {/* The page's H1 is the small line that says what the firm is and
+                        where, because that is what people search for. The slogan
+                        below keeps its size but is a plain paragraph. */}
+                    <h1 className='mb-6 flex items-center gap-3 text-[16px] sm:text-[17px] font-bold uppercase tracking-eyebrow text-brass-400'>
+                        <span className='h-0.5 w-[34px] shrink-0 bg-brass-500'></span>
+                        {t('h1')}
+                    </h1>
 
-                    <h1 className='font-display text-[44px] sm:text-[60px] lg:text-[90px] font-extrabold leading-[1.02] tracking-[-0.025em] text-[#FBF7EF]'>
+                    <p className='font-display text-[44px] sm:text-[60px] lg:text-[90px] font-extrabold leading-[1.02] tracking-[-0.025em] text-[#FBF7EF]'>
                         {promptLines.map((line, i) => (
                             <span key={line} className={`block ${i === promptLines.length - 1 ? 'italic text-brass-400' : ''}`}>{line}.</span>
                         ))}
-                    </h1>
+                    </p>
 
                     <p className='mt-6 max-w-[620px] text-[21px] sm:text-2xl leading-relaxed text-[#EAF1F5]/80'>
                         {t('hero')}
@@ -59,7 +67,22 @@ export default function Content() {
                         </a>
                     </div>
 
-                    <div className='mt-14 flex flex-wrap gap-10 border-t border-white/15 pt-8'>
+                    {/* Beside the main action: the Google rating and a number to call */}
+                    <div className='mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-[17px] text-[#EAF1F5]/85'>
+                        {rating && ratingCount &&
+                            <a href={FIRM_MAPS_URL} target='_blank' rel='noopener noreferrer'
+                                className='inline-flex items-center gap-2 transition-colors duration-200 hover:text-white'>
+                                <Icon name='star' className='h-[18px] w-[18px] text-brass-400' />
+                                <span><strong className='font-numeric font-bold text-brass-100'>{rating}</strong> {t('rating', { count: ratingCount })}</span>
+                            </a>}
+                        <a href={FIRM_PHONE_HREF}
+                            className='inline-flex items-center gap-2 transition-colors duration-200 hover:text-white'>
+                            <Icon name='phone' className='h-[17px] w-[17px] text-brass-400' />
+                            <span>{t('call')} <strong className='whitespace-nowrap font-semibold text-brass-100'>{FIRM_PHONE}</strong></span>
+                        </a>
+                    </div>
+
+                    <div className='mt-12 flex flex-wrap gap-10 border-t border-white/15 pt-8'>
                         {stats.map(stat => (
                             <div key={stat.l}>
                                 <div className='font-numeric text-[40px] sm:text-[44px] font-bold leading-none text-brass-100'>{stat.n}</div>

@@ -4,7 +4,7 @@ import logo from '../../../public/logo.jpeg';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import Map from '@/components/Map/Map';
-import { FIRM_EMAIL } from '@/lib/firm';
+import { FIRM_EMAIL, FIRM_PHONE, FIRM_PHONE_HREF } from '@/lib/firm';
 import { ANNULMENT_PATH } from '@/lib/routes';
 
 const MAPS_URL = 'https://www.google.com/maps/place/%CE%94%CE%B9%CE%BA%CE%B7%CE%B3%CE%BF%CF%81%CE%B9%CE%BA%CE%AE+%CE%95%CF%84%CE%B1%CE%B9%CF%81%CE%B5%CE%AF%CE%B1+%CE%94%CE%B1%CE%BC%CE%BF%CF%85%CE%BB%CE%AE+%CE%A3%CF%84%CE%B5%CF%86%CE%B1%CE%BD%CE%BF%CF%80%CE%BF%CF%8D%CE%BB%CE%BF%CF%85+%CE%91%CE%BD%CF%84%CF%89%CE%BD%CE%BF%CF%80%CE%BF%CF%8D%CE%BB%CE%BF%CF%85+%CE%BA%CE%B1%CE%B9+%CE%A3%CF%85%CE%BD%CE%B5%CF%81%CE%B3%CE%AC%CF%84%CE%B5%CF%82/@37.9922869,23.7598793,17z/data=!3m1!4b1!4m6!3m5!1s0x14a1a2a9e8e91a5b:0xd3567c995783841e!8m2!3d37.9922827!4d23.7624542!16s%2Fg%2F11bzsgp_ht?entry=ttu'
@@ -14,6 +14,16 @@ const Footer = () => {
   const locale = useLocale()
 
   const contactLines = [
+    {
+      key: 'phone',
+      label: t('phone'),
+      icon: (
+        <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={1.8}>
+          <path strokeLinecap='round' strokeLinejoin='round' d='M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z' />
+        </svg>
+      ),
+      value: <a className='hover:text-white transition-colors duration-200' href={FIRM_PHONE_HREF}>{FIRM_PHONE}</a>
+    },
     {
       key: 'email',
       label: t('email'),
@@ -54,7 +64,7 @@ const Footer = () => {
         {/* Brand */}
         <div className='flex flex-col gap-5 items-center md:items-start text-center md:text-left'>
           <div className='flex items-center gap-3'>
-            <Image alt='Damouli law office logo' placeholder='blur' className='h-12 w-12 rounded-full object-cover ring-1 ring-brass-500/40' src={logo} />
+            <Image alt={t('logo_alt')} placeholder='blur' className='h-12 w-12 rounded-full object-cover ring-1 ring-brass-500/40' src={logo} />
             <span className='font-display text-lg font-semibold leading-snug max-w-[16rem]'>{t('brand')}</span>
           </div>
           <p className='text-base text-white/60 leading-relaxed max-w-xs'>{t('text')}</p>
@@ -87,8 +97,9 @@ const Footer = () => {
 
       </div>
 
-      {/* Bottom bar */}
-      <div className='border-t border-white/10'>
+      {/* Bottom bar. Below md its padding keeps the last line clear of the
+          fixed call/booking bar (MobileActionBar). */}
+      <div className='border-t border-white/10 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0'>
         <p className='max-w-7xl mx-auto px-6 lg:px-8 py-5 text-center text-sm text-white/40'>
           © {new Date().getFullYear()} {t('brand')}
           <span className='mx-2' aria-hidden='true'>·</span>

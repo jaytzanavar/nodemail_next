@@ -190,7 +190,8 @@ export default function AnnulmentPage(props: PropsInterface) {
                 <h2 className='text-2xl sm:text-3xl font-extrabold text-white'>{c.cta.title}</h2>
                 <p className='mx-auto mt-4 max-w-xl text-lg sm:text-[19px] leading-relaxed text-white/80'>{c.cta.text}</p>
                 <div className='mt-8 flex flex-wrap items-center justify-center gap-4'>
-                    <Link href={`/${locale}/communication`}
+                    {/* The subject of the contact form arrives filled in with this page's title */}
+                    <Link href={`/${locale}/communication?subject=${encodeURIComponent(c.hero.title)}#contact-form`}
                         className='inline-flex items-center gap-2 rounded-lg bg-brass-500 px-6 py-3.5 text-lg font-semibold text-navy-950 transition-colors duration-200 hover:bg-brass-400'>
                         {c.cta.btn}
                         <Icon name='arrow-right' className='h-[17px] w-[17px]' />
