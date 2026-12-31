@@ -3,14 +3,17 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import Icon from '@/components/Icon/Icon'
 
-// Narrow brass band under the Experience section: the firm's philosophy in
-// one quote, linking to the responsibilities ("Our approach") page.
+// Brass card under the Experience section: the firm's philosophy in one
+// quote, linking to the responsibilities ("Our approach") page. The card sits
+// across the seam between that navy section and the paper one below it: the
+// wrapper is navy on its top half and paper on its bottom half, so the two
+// sections are joined by the card and not cut by a third band.
 const Philosophy = ({ locale }: { locale: string }) => {
     const t = useTranslations('Philosophy')
 
     return (
-        <div className='w-full bg-gradient-to-r from-brass-500 via-brass-400 to-brass-300 px-4 sm:px-6 lg:px-10 py-10 lg:py-12 text-navy-950'>
-            <div className='mx-auto flex max-w-[1200px] flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-12'>
+        <div className='w-full bg-[linear-gradient(to_bottom,#0A2C40_50%,#FAF7F1_50%)] px-4 sm:px-6 lg:px-10 text-navy-950'>
+            <div className='mx-auto flex max-w-[1200px] flex-col gap-7 rounded-2xl bg-gradient-to-r from-brass-500 via-brass-400 to-brass-300 px-6 py-9 shadow-card sm:px-10 md:flex-row md:items-center md:justify-between md:gap-12 lg:px-12 lg:py-11'>
                 <figure className='flex gap-4 sm:gap-5'>
                     <Icon name='quote' className='mt-1 h-8 w-8 shrink-0 text-navy-900/40' />
                     <div>

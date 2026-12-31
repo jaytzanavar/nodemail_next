@@ -53,7 +53,7 @@ const Areas = ({ locale, title, groups, card0, card1, card2, card3, card4, card5
         // Only the title is the link's text; its `after` layer stretches over the
         // card, so the whole card stays clickable.
         const linkClass = 'after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-brass-500'
-        const className = `group relative flex h-full items-start gap-5 overflow-hidden rounded-2xl border border-stone-100 bg-white p-6 transition-all duration-300 ease-lift hover:-translate-y-1.5 hover:border-brass-200 hover:shadow-card md:flex-col
+        const className = `group relative flex h-full items-start gap-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-300 ease-lift hover:-translate-y-1.5 hover:border-brass-200 hover:shadow-card md:flex-col
             before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:origin-left before:scale-x-0 before:bg-brass-rule before:transition-transform before:duration-500 before:ease-lift hover:before:scale-x-100`
         const body = (
             <>
@@ -83,7 +83,7 @@ const Areas = ({ locale, title, groups, card0, card1, card2, card3, card4, card5
     }
 
     return (
-        <div className='w-full border-y border-stone-100 bg-white px-4 sm:px-6 lg:px-10 py-16 lg:py-24'>
+        <div className='w-full bg-paper px-4 sm:px-6 lg:px-10 py-16 lg:py-24'>
             <div className='mx-auto max-w-[1200px]'>
                 <Reveal className='mx-auto mb-12 max-w-2xl text-center'>
                     {eyebrow &&

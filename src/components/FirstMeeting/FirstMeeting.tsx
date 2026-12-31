@@ -15,7 +15,7 @@ const FirstMeeting = () => {
     const steps = t.raw('steps') as Step[]
 
     return (
-        <div className='w-full bg-paper px-4 sm:px-6 lg:px-10 py-16 lg:py-24'>
+        <div className='w-full bg-paper px-4 sm:px-6 lg:px-10 pt-16 lg:pt-24 pb-2 lg:pb-4'>
             <div className='mx-auto max-w-[1200px]'>
                 <Reveal className='mx-auto mb-12 max-w-2xl text-center'>
                     <div className='mb-4 flex items-center justify-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-brass-700'>

@@ -58,8 +58,10 @@ const FeaturedCarousel = ({ slides, label, pause, play }: FeaturedCarouselProps)
     }
 
     return (
-        <div data-paused={paused} className='group/carousel w-full bg-navy-900 px-4 sm:px-6 lg:px-10 py-16 lg:py-20'>
-            <div className='mx-auto max-w-[1200px]'>
+        // A navy panel set into the page's paper surface, so the sections
+        // before and after it read as one continuous page
+        <div data-paused={paused} className='group/carousel w-full bg-paper px-4 sm:px-6 lg:px-10'>
+            <div className='mx-auto max-w-[1200px] rounded-3xl bg-navy-900 px-5 py-10 shadow-card sm:px-10 sm:py-14 lg:px-14 lg:py-16'>
                 <div className='grid'>
                     {slides.map((slide, idx) => {
                         const selected = idx === active

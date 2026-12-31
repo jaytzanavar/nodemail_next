@@ -52,7 +52,7 @@ const Forms = ({ title, subtitle, name, email, phone, subject, message, btn, suc
     }, [])
 
     return (
-        <div className="w-full bg-paper-2 px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
+        <div className="w-full bg-paper px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
             <div className="max-w-3xl mx-auto">
 
                 <div className="mb-10 text-center">

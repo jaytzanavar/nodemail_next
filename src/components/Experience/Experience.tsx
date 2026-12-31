@@ -51,7 +51,7 @@ const Experience = ({ title, subtitle, est, business_partners, trusting_clients,
     ]
 
     return (
-        <div className='w-full bg-navy-900 px-4 sm:px-6 lg:px-10 py-16 lg:py-24 text-[#EAF1F5]'>
+        <div className='w-full bg-navy-900 px-4 sm:px-6 lg:px-10 pt-16 lg:pt-24 pb-12 lg:pb-16 text-[#EAF1F5]'>
             <div className='mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16'>
                 <div>
                     <h2 className='font-display text-[34px] lg:text-[44px] font-extrabold leading-[1.08] tracking-tight text-[#FBF7EF]'>

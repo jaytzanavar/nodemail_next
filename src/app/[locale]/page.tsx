@@ -64,7 +64,7 @@ export default async function Home(props: PropsInterface) {
 
 
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-between">
+    <main className="flex min-h-screen w-full flex-col items-center">
 
       {/* ── Sector 1: Hero — full-screen intro with call to action ── */}
       <section id="hero" className="w-full scroll-mt-24">
